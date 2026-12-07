@@ -24,7 +24,7 @@ Pitch line: paste a vague project request, get a draft brief where every line is
 ## Out of scope in Round 2 (planned for Round 3)
 1. Answer-back loop (paste the client's reply, open slots resolve, reply quoted).
 2. Conflict flags ("5 pages" but 7 named).
-3. Reliability report on real, human-labelled requests.
+3. Change-request check (a later client message compared with the saved brief). The real-data reliability report is not promised for Round 3.
 
 ## Labels used on screen and in docs
 MEASURED (ran, output seen), SIMULATED (hand-made data), PLANNED (not built), BUILT.

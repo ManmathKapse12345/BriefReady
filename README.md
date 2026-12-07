@@ -61,10 +61,12 @@ tests/ e2e/ eval/   unit and server tests, browser tests, CLI eval and saved fir
 
 ## What is measured, and what is not
 
-See `/assurance` and `DISCLOSURE.md`. In short: the checks are measured on 21 hand-made requests labelled by the same AI that wrote the rules (SIMULATED). The AI model path is built and tested against a mock server but its accuracy is not measured. Real, human-labelled client requests are a Round 3 item.
+See `/assurance` and `DISCLOSURE.md`. In short: the checks are measured on 21 hand-made requests labelled by the same AI that wrote the rules (SIMULATED). The AI model path is built and tested against a mock server but its accuracy is not measured. Real, human-labelled client requests are still missing.
 
 ## Round 3 plan (not built)
 
 1. Answer-back loop: paste the client's reply, open questions resolve, the reply is quoted.
 2. Conflict flags: for example "5 pages" said but seven named.
-3. Reliability report on real, human-labelled requests, published in the app.
+3. Change-request check: a later client message is compared with the saved brief; each new ask is marked already covered, changes a Confirmed line, or new.
+
+Not promised for Round 3: a reliability report on real, human-labelled requests (it needs people outside the team).

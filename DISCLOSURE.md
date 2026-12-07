@@ -7,7 +7,7 @@
 
 ## What is not claimed
 - No accuracy figure for Smart mode (the AI model path). It is built and tested against a mock server only.
-- No result on real client requests. That is planned for Round 3.
+- No result on real client requests. That is still missing.
 - No claim of independent evaluation or third-party review.
 
 ## Data handling
