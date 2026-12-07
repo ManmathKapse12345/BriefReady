@@ -1,0 +1,27 @@
+# Held-out set, first and only run with the rules frozen (2026-12-07T17:25Z)
+# Command: npx tsx eval/run.ts held   (nothing was tuned after seeing this)
+
+HELD-OUT SET (run once, after the rules were frozen)  (8 requests × 9 decisions = 72 cells)  [SIMULATED: hand-made, AI-authored]
+config                                 agree  falseConf  confPrec  confRecall  unsupported  inventedConf
+All four checks (the app)                89%          0      100%         83%            0          0/45
+Without G1 (quote exists)                89%          0      100%         83%           32         32/45
+Without G2 (concrete wording)            83%         10       73%         93%            0          0/45
+Without G3 (numbers and dates)           89%          0      100%         83%            0          4/45
+Without G4 (about this decision)         89%          0      100%         83%            0          8/45
+No checks (keyword match only)           83%         10       73%         93%           32         45/45
+
+Misses of the full app (gold vs got):
+   h01-ngo          deliverable gold confirmed  got missing
+   h03-brochure     pages       gold confirmed  got unclear
+   h03-brochure     content     gold missing    got unclear
+   h04-bot          content     gold missing    got unclear
+   h04-bot          approver    gold confirmed  got missing
+   h05-webinar      pages       gold confirmed  got unclear
+   h05-webinar      content     gold confirmed  got unclear
+   h05-webinar      done        gold missing    got unclear
+
+NULL TEST: 5 noise texts -> 0 brief lines found, 5/5 all-missing
+BREAK-IT bakery: 6/6 stopped, brief identical: true
+BREAK-IT gym: 6/6 stopped, brief identical: true
+BREAK-IT vague: 6/6 stopped, brief identical: true
+BREAK-IT total: 18/18

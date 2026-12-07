@@ -1,0 +1,11 @@
+import { chromium } from "@playwright/test";
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await b.newPage({ viewport: { width: 1360, height: 900 } });
+await p.goto(process.env.URL ?? "http://localhost:3100");
+await p.waitForTimeout(800);
+await p.screenshot({ path: "shots/home.png" });
+await p.getByRole("tab", { name: "Check the checks" }).click();
+await p.getByRole("button", { name: "Make the model lie" }).click();
+await p.waitForTimeout(1200);
+await p.screenshot({ path: "shots/break.png", fullPage: true });
+await b.close();

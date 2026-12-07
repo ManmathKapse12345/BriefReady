@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #16213a;
+  --color-mute: #4d5870;
+  --color-line: #d5dce8;
+  --color-wash: #eef1f6;
+  --color-paper: #ffffff;
+  --color-ok: #136b53;
+  --color-ok-wash: #e2f2ec;
+  --color-warn: #8a4f03;
+  --color-warn-wash: #fcefd6;
+  --color-bad: #a3231b;
+  --color-bad-wash: #fce8e5;
+  --color-accent: #2740c9;
+}
+
+html { background: var(--color-wash); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); }
+
+/* The client's own words live on ruled paper, in a typewriter face. */
+.ruled {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 28px;
+  padding: 14px 18px 14px 54px;
+  background-color: #fffefb;
+  background-image:
+    linear-gradient(90deg, transparent 40px, #f2c4bf 40px, #f2c4bf 41px, transparent 41px),
+    repeating-linear-gradient(transparent 0, transparent 27px, #e3e9f3 27px, #e3e9f3 28px);
+  background-position: 0 0, 0 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+mark.m { color: inherit; border-radius: 3px; padding: 2px 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color .15s, box-shadow .15s; cursor: pointer; }
+mark.m-ok { background: color-mix(in oklab, var(--color-ok) 20%, transparent); }
+mark.m-warn { background: color-mix(in oklab, #f2a900 34%, transparent); }
+mark.m-on { box-shadow: 0 0 0 2px var(--color-ink); background: color-mix(in oklab, var(--color-ink) 12%, transparent); }
+
+.quote { font-family: var(--font-mono); font-size: 13.5px; line-height: 1.55; }
+
+@keyframes drop-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.drop-in { animation: drop-in .28s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .drop-in { animation: none; } mark.m { transition: none; } }

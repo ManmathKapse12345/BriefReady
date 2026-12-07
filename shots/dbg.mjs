@@ -1,0 +1,16 @@
+import { chromium } from "@playwright/test";
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await b.newPage({ viewport: { width: 1360, height: 900 } });
+p.on("console", m => console.log("console:", m.type(), m.text()));
+p.on("pageerror", e => console.log("pageerror:", e.message));
+await p.goto("http://localhost:3100");
+await p.waitForTimeout(1500);
+const li = p.getByRole("list").filter({ hasText: "What is being built" }).locator("li").first();
+console.log("li count", await p.getByRole("list").filter({ hasText: "What is being built" }).count());
+console.log(await li.innerText().then(t=>t.slice(0,80)));
+await li.hover();
+await p.waitForTimeout(300);
+console.log("m-on:", await p.locator("mark.m-on").count());
+await p.getByRole("tab", { name: "Checklist" }).click();
+console.log("tab ok", await p.getByRole("tab", { name: "Checklist" }).getAttribute("aria-selected"));
+await b.close();

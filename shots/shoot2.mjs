@@ -1,0 +1,11 @@
+import { chromium } from "@playwright/test";
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await b.newPage({ viewport: { width: 1360, height: 900 } });
+await p.goto("http://localhost:3100/assurance");
+await p.waitForTimeout(800);
+await p.screenshot({ path: "shots/assurance.png", fullPage: true });
+const m = await b.newPage({ viewport: { width: 390, height: 844 } });
+await m.goto("http://localhost:3100/");
+await m.waitForTimeout(800);
+await m.screenshot({ path: "shots/mobile.png" });
+await b.close();
