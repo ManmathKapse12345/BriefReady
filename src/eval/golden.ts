@@ -99,6 +99,12 @@ Regards, Arjun`,
     gold: "CMMMMUMMC",
     text: `Looking for a mobile app. Around two hundred users at first. Budget: 1.5 lakh maximum. Android only. Need it by end of March.`,
   },
+  {
+    id: "d13-hinglish",
+    set: "dev",
+    gold: "CUMCUUMMC",
+    text: `Bhai mujhe apni dukaan ke liye ek website chahiye, kuch simple sa. 4-5 pages. Jaldi chahiye, next month tak. Budget 50k tak hai. Photos main bhej dunga.`,
+  },
 ];
 
 /** Written after the dev set and run once after the rules were frozen. Not used to tune anything. */

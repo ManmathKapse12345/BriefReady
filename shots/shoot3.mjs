@@ -1,0 +1,23 @@
+import { chromium } from "@playwright/test";
+const out = "/home/claude/work/r2";
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const ctx = await b.newContext({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 2 });
+const p = await ctx.newPage();
+await p.goto("http://localhost:3100");
+await p.waitForTimeout(900);
+await p.screenshot({ path: `${out}/s-home.png`, clip: { x: 0, y: 0, width: 1360, height: 900 } });
+// hover a line so highlight shows
+await p.getByRole("list").filter({ hasText: "Features" }).locator("li").first().hover();
+await p.waitForTimeout(300);
+await p.screenshot({ path: `${out}/s-hover.png`, clip: { x: 0, y: 330, width: 1360, height: 570 } });
+await p.getByRole("tab", { name: "Questions" }).click();
+await p.waitForTimeout(300);
+await p.screenshot({ path: `${out}/s-questions.png`, clip: { x: 640, y: 260, width: 700, height: 640 } });
+await p.getByRole("tab", { name: "Check the checks" }).click();
+await p.getByRole("button", { name: "Make the model lie" }).click();
+await p.waitForTimeout(1500);
+await p.screenshot({ path: `${out}/s-break.png`, fullPage: true, clip: { x: 640, y: 260, width: 700, height: 1250 } });
+await p.goto("http://localhost:3100/assurance");
+await p.waitForTimeout(800);
+await p.screenshot({ path: `${out}/s-assurance.png`, clip: { x: 200, y: 330, width: 960, height: 1000 }, fullPage: true });
+await b.close();

@@ -56,6 +56,26 @@ describe("samples", () => {
   });
 });
 
+describe("Hinglish and ranges", () => {
+  const h = SAMPLES.find((x) => x.id === "hinglish")!.text;
+  const b = analyze(h).brief;
+  it("reads a Hinglish request: website, budget and content owner confirmed; jaldi unclear", () => {
+    expect(b.status.deliverable).toBe("confirmed");
+    expect(b.status.limits).toBe("confirmed");
+    expect(b.status.content).toBe("confirmed");
+    expect(b.status.deadline).toBe("unclear");
+    expect(b.status.look).toBe("unclear");
+  });
+  it("a range is not a number", () => {
+    expect(analyze("We need a site. 4-5 pages.").brief.status.pages).toBe("unclear");
+    expect(analyze("We need a site. 5 pages.").brief.status.pages).toBe("confirmed");
+    expect(analyze("Go live 12-02-2027.").brief.status.deadline).toBe("confirmed");
+  });
+  it("quoted email lines (>) are read like normal lines", () => {
+    expect(analyze("> I need a website with 4 pages.").brief.status.pages).toBe("confirmed");
+  });
+});
+
 describe("adversarial model output", () => {
   const text = SAMPLES[0]!.text;
   const fakes: Proposal[] = [

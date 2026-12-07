@@ -15,25 +15,25 @@ const WORDS: Record<VagueKind, string[]> = {
     "attractive", "professional", "premium", "luxury", "luxurious", "sleek", "elegant", "intuitive",
     "user-friendly", "user friendly", "easy to use", "easy", "smooth", "catchy", "pop", "fresh", "trendy",
     "stylish", "minimal", "minimalist", "engaging", "seamless", "powerful", "unique", "fancy",
-    "eye-catching", "look good", "looks good",
+    "eye-catching", "look good", "looks good", "achha", "accha", "badhiya", "mast", "sundar", "simple sa",
   ],
   time: [
     "soon", "asap", "as soon as possible", "urgent", "urgently", "shortly", "quickly", "quick", "fast",
-    "later", "eventually", "at some point", "whenever", "right away", "immediately",
+    "later", "eventually", "at some point", "whenever", "right away", "immediately", "jaldi", "abhi", "turant", "jald se jald",
   ],
   quant: [
     "some", "few", "a few", "several", "many", "lots", "lot of", "etc", "and so on", "and more", "various",
-    "multiple", "around", "approximately", "approx", "roughly",
+    "multiple", "around", "approximately", "approx", "roughly", "kuch", "thoda", "kaafi", "lagbhag",
   ],
   hedge: [
     "maybe", "might", "probably", "perhaps", "possibly", "ideally", "hopefully", "if possible", "if we can",
     "tbd", "to be decided", "not sure", "i think", "we think", "something like", "kind of", "sort of",
-    "or something", "or so", "could be", "we'll see", "depends",
+    "or something", "or so", "could be", "we'll see", "depends", "shayad", "pata nahi", "ya phir", "ya fir",
   ],
   flex: [
     "flexible", "negotiable", "small budget", "low budget", "tight budget", "limited budget", "cheap",
     "affordable", "reasonable", "not too expensive", "not too much", "low cost", "low-cost", "economical",
-    "as low as possible",
+    "as low as possible", "sasta", "zyada nahi", "jyada nahi",
   ],
 };
 
@@ -59,12 +59,20 @@ const VAGUE_RE: Record<VagueKind, RegExp> = Object.fromEntries(
   ]),
 ) as Record<VagueKind, RegExp>;
 
+/** "4-5 pages" or "40 to 50k" is a range, not a number. */
+const RANGE = /\b\d[\d,.]*\s*(?:-|–|to)\s*\d[\d,.]*\s*(?:k|lakhs?|lacs?|pages?|screens?|days?|weeks?|months?)?\b/i;
+const RANGE_FOR: ReadonlySet<DecisionId> = new Set<DecisionId>(["pages", "limits", "deadline"]);
+
 /** Vague or hedging words in a quote that matter for this decision. */
 export function findVague(id: DecisionId, quote: string): string[] {
   const norm = normalizeWithMap(quote).norm;
   const found = new Set<string>();
   for (const kind of KINDS[id]) {
     for (const m of norm.matchAll(VAGUE_RE[kind])) found.add(m[0].toLowerCase());
+  }
+  if (RANGE_FOR.has(id)) {
+    const r = RANGE.exec(norm);
+    if (r && !/\d{1,2}\s*[-/.]\s*\d{1,2}\s*[-/.]\s*\d{2,4}/.test(norm)) found.add(`a range (${r[0].trim()})`);
   }
   return [...found];
 }
@@ -80,7 +88,7 @@ const DATE_RE = new RegExp(
     `\\b${MONTH}\\.?,?\\s+\\d{4}\\b`,
     `\\b\\d{1,2}[/.-]\\d{1,2}(?:[/.-]\\d{2,4})?\\b`,
     `\\b${WEEKDAY}\\b`,
-    `\\b(?:tomorrow|tonight)\\b`,
+    `\\b(?:tomorrow|tonight|(?:kal|parso) tak)\\b`,
     `\\b(?:in|within)\\s+${NUMWORD}\\s+(?:days?|weeks?|months?)\\b`,
   ].join("|"),
   "i",
@@ -90,7 +98,7 @@ const PAGE_COUNT = new RegExp(`\\b(?:${NUMWORD}|single)[\\s-]*(?:pages?|screens?
 const PAGE_NAMED = /\b(?:home|about|contact|pricing|services?|gallery|blog|faq|login|sign-?up|checkout|cart|products?|menu|careers|team|testimonials?|portfolio|booking|order)\s*(?:page|screen)s?\b/i;
 const NUMBERISH = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|hundred|thousand|lakhs?|crores?)\b/i;
 const TECH_LIMIT = /\b(?:must|only|has to|needs? to)\s+(?:use|work|run|be|support|integrate|load|open)\b|\b(?:wordpress|shopify|wix|react|next\.?js|php|laravel|django|flutter|android|ios|hosting|hosted|domain|gdpr|wcag|ssl|existing (?:site|system|database|website))\b/i;
-const PROVIDER = /\bfrom (?:us|me)\b|\bby (?:us|me)\b|\b(?:we|i|you|client|they|our team|my team)\s*(?:will|'ll|shall|can|are going to|have|already have|should)\b|\b(?:will|'ll)\s+(?:send|provide|share|give|write|supply|upload|create)\b|\bprovided by\b|\bwe have\b/i;
+const PROVIDER = /\b(?:main|hum|mai) (?:bhej|de|dunga|denge)\w*|\bbhej (?:dunga|denge|dungi)\b|\bfrom (?:us|me)\b|\bby (?:us|me)\b|\b(?:we|i|you|client|they|our team|my team)\s*(?:will|'ll|shall|can|are going to|have|already have|should)\b|\b(?:will|'ll)\s+(?:send|provide|share|give|write|supply|upload|create)\b|\bprovided by\b|\bwe have\b/i;
 const CONCRETE_LOOK = /\b(?:red|blue|green|yellow|orange|purple|pink|black|white|grey|gray|brown|gold|teal|navy|maroon|beige)\b|#[0-9a-f]{3,6}\b|\b(?:brand (?:colou?rs?|guidelines|book)|logo colou?rs?|style guide)\b|\blike (?:our|your|the|this|that|amazon|airbnb|instagram|apple|uber|zomato|swiggy|flipkart|notion|stripe)\b|https?:\/\//i;
 const ACCEPTANCE = /\baccept(?:ed|ance)\b|\bsign[- ]?off\b|\bapproved\b|\b(?:done|finished|complete|ready|success)\s+(?:when|if|means)\b|\d\s?(?:%|percent\b|users\b|orders\b|customers\b|bookings\b|leads\b|sales\b)|\bat least \d|\bwithin \d/i;
 const APPROVE_STRONG = /\b(?:approv\w*|sign(?:s|ed)?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker)\b/i;
@@ -141,7 +149,7 @@ export const CUES: Record<DecisionId, RegExp> = {
   content: /\b(?:content|copy|text|photos?|images?|pictures?|logos?|videos?|assets?|branding|copywriting|descriptions?|catalogue|catalog|menu|price list|product (?:list|data|photos?)|will (?:send|provide|share))\b/i,
   look: /\b(?:looks?|style|theme|colou?rs?|palette|fonts?|typography|brand\w*|feel|vibe|layout|design\w*|nice|modern|clean|minimal\w*|sleek|elegant|professional|premium|luxur\w+|playful|bold|vibrant|beautiful|attractive|catchy|simple|fancy|something like|like (?:our|your|the|this|that))\b/i,
   deadline: new RegExp(
-    `\\b(?:deadline|due|launch|go[- ]live|asap|urgent\\w*|soon|quickly|immediately|tomorrow|tonight|(?:next|this) (?:week|month)|end of (?:the )?(?:week|month|year|quarter)|(?:in|within) (?:\\d+|a|one|two|three|four|five|six|few|couple of) (?:days?|weeks?|months?)|(?:by|before|until|till)\\s+(?:the\\s+)?(?:end|start|middle|next|this|diwali|holi|eid|christmas|new year|festival|season|summer|winter|monsoon|launch|\\d|${MONTH}\\b|${WEEKDAY}))\\b|${DATE_RE.source}`,
+    `\\b(?:deadline|due|launch|go[- ]live|asap|urgent\\w*|soon|jaldi|abhi|turant|agle (?:hafte|mahine)|is (?:hafte|mahine)|quickly|immediately|tomorrow|tonight|(?:next|this) (?:week|month)|end of (?:the )?(?:week|month|year|quarter)|(?:in|within) (?:\\d+|a|one|two|three|four|five|six|few|couple of) (?:days?|weeks?|months?)|(?:by|before|until|till)\\s+(?:the\\s+)?(?:end|start|middle|next|this|diwali|holi|eid|christmas|new year|festival|season|summer|winter|monsoon|launch|\\d|${MONTH}\\b|${WEEKDAY}))\\b|${DATE_RE.source}`,
     "i",
   ),
   done: /\b(?:done|complete\w*|finished|accept\w*|success\w*|goals?|objectives?|so that|in order to|kpi|sign[- ]?off|approved|(?:to|should) (?:increase|reduce|improve|grow|sell|attract|generate|get)|more (?:customers|sales|leads|orders|users|traffic|bookings)|conversion)\b/i,
@@ -160,15 +168,16 @@ export const G4_DECISIONS: ReadonlySet<DecisionId> = new Set<DecisionId>([
 ]);
 
 /** Stricter cues the rules proposer uses to pick lines. Every match also satisfies CUES above. */
-const REQUEST_VERB = "(?:need|want|build|make|create|develop|design|looking for|require|would like|wish|plan(?:ning)? to|get|set up)";
-const DEADLINE_SIGNAL = /\b(?:deadline|due|launch\w*|go[- ]live|live|ready|deliver\w*|need\w*|must|by|before|until|till|asap|urgent\w*|soon|quickly|immediately|start\w*|finish\w*|complete\w*)\b/i;
+const REQUEST_VERB = "(?:need|want|build|make|create|develop|design|looking for|require|would like|wish|plan(?:ning)? to|get|set up|banwana|banana|banani)";
+const VERB_AFTER = "(?:chahiye|chahta (?:hoon|hu)|chahti (?:hoon|hu)|banwana hai|banana hai|banani hai)";
+const DEADLINE_SIGNAL = /\b(?:deadline|due|launch\w*|go[- ]live|live|ready|deliver\w*|need\w*|chahiye|tak|must|by|before|until|till|asap|urgent\w*|soon|jaldi|turant|quickly|immediately|start\w*|finish\w*|complete\w*)\b/i;
 const CONTENT_NOUN = /\b(?:photos?|images?|pictures?|logos?|copy|text|content|assets?|videos?|descriptions?)\b/i;
 /** A line about when the CONTENT arrives is not the project deadline. */
 export const hasDeadlineSignal = (q: string) => DEADLINE_SIGNAL.test(q) && !CONTENT_NOUN.test(q);
 
 export const RULE_CUES: Record<DecisionId, RegExp> = {
   ...CUES,
-  deliverable: new RegExp(`\\b${REQUEST_VERB}\\b[^.!?\\n;,]{0,60}?${CUES.deliverable.source}|^\\s*(?:an?\\s+|the\\s+)?(?:[a-z-]+\\s+){0,2}${CUES.deliverable.source}`, "i"),
+  deliverable: new RegExp(`\\b${REQUEST_VERB}\\b[^.!?\\n;,]{0,60}?${CUES.deliverable.source}|^\\s*(?:an?\\s+|the\\s+)?(?:[a-z-]+\\s+){0,2}${CUES.deliverable.source}|${CUES.deliverable.source}[^.!?\\n;,]{0,30}?\\b${VERB_AFTER}\\b`, "i"),
   look: /\b(?:looks?(?!\s+(?:at|into|after|for|over|through))|style|theme|colou?rs?|palette|fonts?|typography|brand\w*|feel|vibe|nice|modern|clean|minimal\w*|sleek|elegant|professional|premium|luxur\w+|playful|bold|vibrant|beautiful|attractive|catchy|simple|fancy|something like|like (?:our|your|the|this|that))\b/i,
 };
 

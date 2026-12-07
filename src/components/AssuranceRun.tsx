@@ -63,7 +63,7 @@ export function AssuranceRun() {
           rows={[
             ["Confirmed lines that are not word for word in the request", String(lines), `${fullDev.predictedConfirmed + fullHeld.predictedConfirmed} Confirmed lines`],
             ["Invented claims (from a simulated careless model) that reached Confirmed", String(inventedIn), `${invented} claims`],
-            ["“Make the model lie” claims stopped, on the three examples", `${r.breakIt.blocked}`, `${r.breakIt.total} claims`],
+            [`“Make the model lie” claims stopped, on the ${SAMPLES.length} sample requests`, `${r.breakIt.blocked}`, `${r.breakIt.total} claims`],
             ["Examples where the brief changed after the lies went in", r.breakIt.identical ? "0" : "≥1", `${SAMPLES.length} examples`],
             ["Brief lines found in text that contains no request", String(r.nul.linesFound), `${r.nul.texts} noise texts`],
           ]}
@@ -77,13 +77,13 @@ export function AssuranceRun() {
           <Chip tone="warn">SIMULATED</Chip>
         </h2>
         <p className="max-w-[72ch] text-[13px] text-mute">
-          Twenty hand-made requests, each labelled Confirmed, Unclear or Missing for all nine decisions. The labels were written by the same AI that wrote the rules, so this is a smoke test, not proof of accuracy.
+          {DEV.length + HELD_OUT.length} hand-made requests, each labelled Confirmed, Unclear or Missing for all nine decisions. The labels were written by the same AI that wrote the rules, so this is a smoke test, not proof of accuracy.
         </p>
         <Table
           head={["Set", "Agree with labels", "Called Confirmed wrongly", "Of Confirmed, right", "Of true Confirmed, found"]}
           rows={[
-            ["Dev set: 12 requests, used to tune the rules", pct(fullDev.agree, fullDev.cells), `${fullDev.falseConfirmed} of ${fullDev.predictedConfirmed}`, pct(fullDev.confirmedHit, fullDev.predictedConfirmed), pct(fullDev.confirmedHit, fullDev.goldConfirmed)],
-            ["Held-out set: 8 requests, run once after the rules were frozen", pct(fullHeld.agree, fullHeld.cells), `${fullHeld.falseConfirmed} of ${fullHeld.predictedConfirmed}`, pct(fullHeld.confirmedHit, fullHeld.predictedConfirmed), pct(fullHeld.confirmedHit, fullHeld.goldConfirmed)],
+            [`Dev set: ${DEV.length} requests, used to tune the rules`, pct(fullDev.agree, fullDev.cells), `${fullDev.falseConfirmed} of ${fullDev.predictedConfirmed}`, pct(fullDev.confirmedHit, fullDev.predictedConfirmed), pct(fullDev.confirmedHit, fullDev.goldConfirmed)],
+            [`Held-out set: ${HELD_OUT.length} requests, run once after the rules were frozen`, pct(fullHeld.agree, fullHeld.cells), `${fullHeld.falseConfirmed} of ${fullHeld.predictedConfirmed}`, pct(fullHeld.confirmedHit, fullHeld.predictedConfirmed), pct(fullHeld.confirmedHit, fullHeld.goldConfirmed)],
           ]}
           testid="accuracy"
         />
@@ -106,7 +106,7 @@ export function AssuranceRun() {
           <Chip tone="warn">SIMULATED</Chip>
         </h2>
         <p className="max-w-[72ch] text-[13px] text-mute">
-          Each row switches one check off and runs the same twenty requests plus the same invented claims. Bigger numbers mean the check was stopping real problems.
+          Each row switches one check off and runs the same {DEV.length + HELD_OUT.length} requests plus the same invented claims. Bigger numbers mean the check was stopping real problems.
         </p>
         <Table
           head={["Setup", "Called Confirmed wrongly", "Invented claims Confirmed", "Lines not in the request"]}
@@ -126,7 +126,7 @@ export function AssuranceRun() {
         <ul className="list-disc space-y-1 pl-5 text-[14px]">
           <li>Smart mode (the AI model) is not scored here. Its lines go through the same four checks, but its accuracy has not been measured. <Chip tone="neutral">PLANNED</Chip></li>
           <li>No real client requests have been labelled by people yet. A published reliability report on real requests is a Round 3 item. <Chip tone="neutral">PLANNED</Chip></li>
-          <li>The dev set was used to tune the rules, so its score is optimistic. The held-out set is small (8 requests) and was written by the same author as the rules.</li>
+          <li>The dev set was used to tune the rules, so its score is optimistic. The held-out set is small ({HELD_OUT.length} requests) and was written by the same author as the rules.</li>
           <li>“Invented claims” come from a fixed, simulated careless model, not from a real one.</li>
         </ul>
         <p className="pt-1 text-[13px] text-mute">

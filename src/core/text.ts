@@ -124,7 +124,7 @@ export function numericTokens(s: string): Set<string> {
 }
 
 const ABBREV = new Set(["rs", "inr", "no", "e.g", "i.e", "vs", "approx", "mr", "mrs", "ms", "dr", "st", "min", "max"]);
-const BULLET = /^\s*(?:[-•*·]|\d{1,2}[.)])\s+/;
+const BULLET = /^\s*(?:[-•*·>]+|\d{1,2}[.)])\s+/;
 
 export type Clause = { start: number; end: number; text: string };
 
