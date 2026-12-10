@@ -2,7 +2,7 @@
 
 ## How this was built
 - Written with Claude (Anthropic) in a Claude Code session, directed by the team leader. Code, tests, labelled data and documents were produced by the AI and run in that session.
-- The 21 labelled requests were also written by the AI, including the labels. They are **SIMULATED** data. The held-out set is not independent: the same author wrote the rules.
+- The 43 labelled requests (25 dev, 8 held-out, 10 fresh) were also written by the AI, including the labels. They are **SIMULATED** data. No set is independent: the same author wrote the rules. The held-out set was seen once and the rules were widened afterwards. The fresh set (10 requests) is the cleanest, and its first run was weaker (83% agreement, 3 wrongly Confirmed lines of 36).
 - Numbers on `/assurance` are computed live from the code in the repository (**MEASURED** that the code ran; **SIMULATED** because of the data).
 
 ## What is not claimed

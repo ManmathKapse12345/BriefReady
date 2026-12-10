@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { runBreakIt } from "@/core/analyze";
 import { SAMPLES } from "@/core/samples";
-import { DEV, HELD_OUT, NOISE } from "@/eval/golden";
+import { DEV, FRESH, HELD_OUT, NOISE } from "@/eval/golden";
 import { CONFIGS, nullTest, pct, score, type Score } from "@/eval/metrics";
 import { Button, Chip } from "./ui";
 
@@ -12,6 +12,7 @@ type Result = {
   at: string;
   dev: Score[];
   held: Score[];
+  fresh: Score[];
   nul: ReturnType<typeof nullTest>;
   breakIt: { blocked: number; total: number; identical: boolean };
 };
@@ -20,6 +21,7 @@ function compute(): Result {
   const t0 = performance.now();
   const dev = CONFIGS.map((c) => score(DEV, c));
   const held = CONFIGS.map((c) => score(HELD_OUT, c));
+  const fresh = CONFIGS.map((c) => score(FRESH, c));
   let blocked = 0;
   let total = 0;
   let identical = true;
@@ -29,7 +31,7 @@ function compute(): Result {
     total += r.total;
     identical &&= r.identical;
   }
-  return { ms: Math.round(performance.now() - t0), at: new Date().toLocaleTimeString(), dev, held, nul: nullTest(NOISE), breakIt: { blocked, total, identical } };
+  return { ms: Math.round(performance.now() - t0), at: new Date().toLocaleTimeString(), dev, held, fresh, nul: nullTest(NOISE), breakIt: { blocked, total, identical } };
 }
 
 export function AssuranceRun() {
@@ -40,9 +42,10 @@ export function AssuranceRun() {
 
   const fullDev = r.dev[0] as Score;
   const fullHeld = r.held[0] as Score;
-  const lines = fullDev.unsupportedLines + fullHeld.unsupportedLines;
-  const invented = fullDev.inventedTotal + fullHeld.inventedTotal;
-  const inventedIn = fullDev.inventedConfirmed + fullHeld.inventedConfirmed;
+  const fullFresh = r.fresh[0] as Score;
+  const lines = fullDev.unsupportedLines + fullHeld.unsupportedLines + fullFresh.unsupportedLines;
+  const invented = fullDev.inventedTotal + fullHeld.inventedTotal + fullFresh.inventedTotal;
+  const inventedIn = fullDev.inventedConfirmed + fullHeld.inventedConfirmed + fullFresh.inventedConfirmed;
 
   return (
     <div className="space-y-8" aria-live="polite">
@@ -61,7 +64,7 @@ export function AssuranceRun() {
         <Table
           head={["Check", "Result", "Out of"]}
           rows={[
-            ["Confirmed lines that are not word for word in the request", String(lines), `${fullDev.predictedConfirmed + fullHeld.predictedConfirmed} Confirmed lines`],
+            ["Confirmed lines that are not word for word in the request", String(lines), `${fullDev.predictedConfirmed + fullHeld.predictedConfirmed + fullFresh.predictedConfirmed} Confirmed lines`],
             ["Invented claims (from a simulated careless model) that reached Confirmed", String(inventedIn), `${invented} claims`],
             [`“Make the model lie” claims stopped, on the ${SAMPLES.length} sample requests`, `${r.breakIt.blocked}`, `${r.breakIt.total} claims`],
             ["Examples where the brief changed after the lies went in", r.breakIt.identical ? "0" : "≥1", `${SAMPLES.length} examples`],
@@ -77,20 +80,21 @@ export function AssuranceRun() {
           <Chip tone="warn">SIMULATED</Chip>
         </h2>
         <p className="max-w-[72ch] text-[13px] text-mute">
-          {DEV.length + HELD_OUT.length} hand-made requests, each labelled Confirmed, Unclear or Missing for all nine decisions. The labels were written by the same AI that wrote the rules, so this is a smoke test, not proof of accuracy.
+          {DEV.length + HELD_OUT.length + FRESH.length} hand-made requests, each labelled Confirmed, Unclear or Missing for all nine decisions. The labels were written by the same AI that wrote the rules, so this is a smoke test, not proof of accuracy.
         </p>
         <Table
           head={["Set", "Agree with labels", "Called Confirmed wrongly", "Of Confirmed, right", "Of true Confirmed, found"]}
           rows={[
             [`Dev set: ${DEV.length} requests, used to tune the rules`, pct(fullDev.agree, fullDev.cells), `${fullDev.falseConfirmed} of ${fullDev.predictedConfirmed}`, pct(fullDev.confirmedHit, fullDev.predictedConfirmed), pct(fullDev.confirmedHit, fullDev.goldConfirmed)],
-            [`Held-out set: ${HELD_OUT.length} requests, run once after the rules were frozen`, pct(fullHeld.agree, fullHeld.cells), `${fullHeld.falseConfirmed} of ${fullHeld.predictedConfirmed}`, pct(fullHeld.confirmedHit, fullHeld.predictedConfirmed), pct(fullHeld.confirmedHit, fullHeld.goldConfirmed)],
+            [`Held-out set: ${HELD_OUT.length} requests, seen once; rules were widened afterwards, so no longer clean`, pct(fullHeld.agree, fullHeld.cells), `${fullHeld.falseConfirmed} of ${fullHeld.predictedConfirmed}`, pct(fullHeld.confirmedHit, fullHeld.predictedConfirmed), pct(fullHeld.confirmedHit, fullHeld.goldConfirmed)],
+            [`Fresh set: ${FRESH.length} requests, written and labelled after the last big rules change, run once (first run saved in the repo)`, pct(fullFresh.agree, fullFresh.cells), `${fullFresh.falseConfirmed} of ${fullFresh.predictedConfirmed}`, pct(fullFresh.confirmedHit, fullFresh.predictedConfirmed), pct(fullFresh.confirmedHit, fullFresh.goldConfirmed)],
           ]}
           testid="accuracy"
         />
         <details className="rounded-md border border-line bg-paper px-3 py-2 text-[13px]">
-          <summary className="cursor-pointer font-medium">Every miss on the held-out set ({fullHeld.misses.length})</summary>
+          <summary className="cursor-pointer font-medium">Every miss on the fresh set ({fullFresh.misses.length})</summary>
           <ul className="mt-2 space-y-1">
-            {fullHeld.misses.map((m, i) => (
+            {fullFresh.misses.map((m, i) => (
               <li key={i} className="quote">
                 {m.id} · {m.decision}: labelled {m.gold}, app said {m.got}
               </li>
@@ -106,14 +110,15 @@ export function AssuranceRun() {
           <Chip tone="warn">SIMULATED</Chip>
         </h2>
         <p className="max-w-[72ch] text-[13px] text-mute">
-          Each row switches one check off and runs the same {DEV.length + HELD_OUT.length} requests plus the same invented claims. Bigger numbers mean the check was stopping real problems.
+          Each row switches one check off and runs the same {DEV.length + HELD_OUT.length + FRESH.length} requests plus the same invented claims. Bigger numbers mean the check was stopping real problems.
         </p>
         <Table
           head={["Setup", "Called Confirmed wrongly", "Invented claims Confirmed", "Lines not in the request"]}
           rows={CONFIGS.map((c, i) => {
             const d = r.dev[i] as Score;
             const h = r.held[i] as Score;
-            return [c.name, String(d.falseConfirmed + h.falseConfirmed), `${d.inventedConfirmed + h.inventedConfirmed} of ${d.inventedTotal + h.inventedTotal}`, String(d.unsupportedLines + h.unsupportedLines)];
+            const f = r.fresh[i] as Score;
+            return [c.name, String(d.falseConfirmed + h.falseConfirmed + f.falseConfirmed), `${d.inventedConfirmed + h.inventedConfirmed + f.inventedConfirmed} of ${d.inventedTotal + h.inventedTotal + f.inventedTotal}`, String(d.unsupportedLines + h.unsupportedLines + f.unsupportedLines)];
           })}
           testid="ablation"
         />
@@ -126,11 +131,11 @@ export function AssuranceRun() {
         <ul className="list-disc space-y-1 pl-5 text-[14px]">
           <li>Smart mode (the AI model) is not scored here. Its lines go through the same four checks, but its accuracy has not been measured. <Chip tone="neutral">PLANNED</Chip></li>
           <li>No real client requests have been labelled by people yet. A published reliability report on real requests is a Round 3 item. <Chip tone="neutral">PLANNED</Chip></li>
-          <li>The dev set was used to tune the rules, so its score is optimistic. The held-out set is small ({HELD_OUT.length} requests) and was written by the same author as the rules.</li>
+          <li>The dev set was used to tune the rules, so its score is optimistic. The held-out and fresh sets are small ({HELD_OUT.length} and {FRESH.length} requests) and were written by the same author as the rules. A few of the fresh labels are inconsistent with each other (see the note in the saved first run). The fresh set is the least flattering number here, and it is the one to trust most.</li>
           <li>“Invented claims” come from a fixed, simulated careless model, not from a real one.</li>
         </ul>
         <p className="pt-1 text-[13px] text-mute">
-          Reproduce outside the browser with <code className="quote">npm run eval</code>. The first held-out run is saved in <code className="quote">eval/results/heldout-first-run.txt</code>.
+          Reproduce outside the browser with <code className="quote">npm run eval</code>. The first held-out run and the first fresh run are saved in <code className="quote">eval/results/</code>.
         </p>
       </section>
     </div>

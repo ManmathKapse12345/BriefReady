@@ -102,12 +102,13 @@ const PROVIDER = /\b(?:main|hum|mai) (?:bhej|de|dunga|denge)\w*|\bbhej (?:dunga|
 const CONCRETE_LOOK = /\b(?:red|blue|green|yellow|orange|purple|pink|black|white|grey|gray|brown|gold|teal|navy|maroon|beige)\b|#[0-9a-f]{3,6}\b|\b(?:our|your|my|existing|attached)\s+(?:brand (?:colou?rs?|guidelines|book)|logo colou?rs?|style guide)\b|\blike (?:our|your|the|this|that|amazon|airbnb|instagram|apple|uber|zomato|swiggy|flipkart|notion|stripe)\b|https?:\/\//i;
 const ACCEPTANCE = /\baccept(?:ed|ance)\b|\bsign[- ]?off\b|\bapproved\b|\b(?:done|finished|complete|ready|success)\s+(?:when|if|means)\b|\d\s?(?:%|percent\b|users\b|orders\b|customers\b|bookings\b|leads\b|sales\b)|\bat least \d|\bwithin \d/i;
 const PICK_FINAL = "(?:pick|choose|select|finali[sz]e)s?\\b[^.!?]{0,20}\\bfinal\\b";
-const APPROVE_STRONG = new RegExp(`\\b(?:approv\\w*|sign(?:s|ed)?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker)\\b|\\b${PICK_FINAL}`, "i");
+const APPROVE_STRONG = new RegExp(`\\b(?:approv\\w*|sign(?:s|ed)?(?:\s+(?:it|this|that|them))?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker)\\b|\\b${PICK_FINAL}`, "i");
 const ROLE_REL = /\b(?:my|our|the)\s+(?:boss|manager|wife|husband|partner|director|board|ceo|cto|founders?|owner|client|father|mother|dad|mom|team|committee|principal|hod|professor)\b/i;
-const NAMED = /\b(?!(?:She|They|Someone|People|Everyone|It|He|We|You|Please|Then|Also|Maybe|Just|Kindly|Can|Could|Would|Should|Must|And|But|So|Make|Need|Want|Our|Your|The)\b)(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?[A-Z][a-z]{2,}(?:\s*\([^)]{1,30}\))?\s+(?:(?:will|has to|have to|must|needs to|is going to|should)\s+)?(?:approv(?:e|es|ed)|sign(?:s|ed)?\s+off|decid(?:e|es)|reviews?|checks?|looks?\s+at|gives?|(?:pick|choose|select|finali[sz]e)s?)\b/;
+const NAMED = /\b(?!(?:She|They|Someone|People|Everyone|It|He|We|You|Please|Then|Also|Maybe|Just|Kindly|Can|Could|Would|Should|Must|And|But|So|Make|Need|Want|Our|Your|The)\b)(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?[A-Z][a-z]{2,}(?:\s*\([^)]{1,30}\))?(?:\s+from\s+(?:our|my|the)\s+(?:side|team|end|company))?\s+(?:(?:will|has to|have to|must|needs to|is going to|should)\s+)?(?:approv(?:e|es|ed)|sign(?:s|ed)?(?:\s+(?:it|this|that|them))?\s+off|decid(?:e|es)|reviews?|checks?|looks?\s+at|gives?|(?:pick|choose|select|finali[sz]e)s?)\b/;
 
 /** A person or role is named as the one acting (my wife, our manager, Rahul will ...). */
-export const hasRole = (q: string) => ROLE_REL.test(q) || NAMED.test(q);
+const FIRST_PERSON = /\bI\s*(?:\s+will|'ll|\s+shall|\s+have to|\s+must)\s+(?:approve|decide|sign\s+off|make the final|pick|choose|finali[sz]e)\b|\bI (?:decide|approve)\b/;
+export const hasRole = (q: string) => ROLE_REL.test(q) || NAMED.test(q) || FIRST_PERSON.test(q);
 
 const NOUN = "(?:web ?sites?|web ?apps?|mobile apps?|apps?|applications?|portals?|platforms?|software|tools?|systems?|chatbots?|bots?|sites?|stores?|shops?)";
 const TWO_OPTIONS = new RegExp(`\\b${NOUN}\\b\\s*(?:/|\\bor\\b)\\s*(?:an?\\s+)?${NOUN}\\b`, "i");
@@ -154,7 +155,7 @@ export const CUES: Record<DecisionId, RegExp> = {
     "i",
   ),
   done: /\b(?:done|complete\w*|finished|accept\w*|success\w*|goals?|objectives?|so that|in order to|kpi|sign[- ]?off|approved|(?:to|should) (?:increase|reduce|improve|grow|sell|attract|generate|get)|more (?:customers|sales|leads|orders|users|traffic|bookings)|conversion)\b/i,
-  approver: /\b(?:approv\w*|sign(?:s|ed)?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker|(?:look at|review|check|go through|decide)|review(?:s|ed)? (?:by|from)|feedback from|check with|(?:pick|choose|select|finali[sz]e)s?\b[^.!?]{0,20}\bfinal)\b/i,
+  approver: /\b(?:approv\w*|sign(?:s|ed)?(?:\s+(?:it|this|that|them))?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker|(?:look at|review|check|go through|decide)|review(?:s|ed)? (?:by|from)|feedback from|check with|(?:pick|choose|select|finali[sz]e)s?\b[^.!?]{0,20}\bfinal)\b/i,
   limits: /(?:₹|\brs\.?|\binr\b|\$|\busd\b|€|£)\s?\d|\b\d[\d,.]*\s?(?:k|lakhs?|lacs?|cr|crores?|rupees|dollars|usd|inr)\b|\b(?:budget|cost|price|pricing|afford\w*|cheap|expensive|low[- ]cost|spend|limit\w*|must (?:use|work|run|be|support|integrate|load|open)|only (?:use|on)|wordpress|shopify|wix|react|php|hosting|hosted|domain|compatible|gdpr|accessib\w+|performance|secure|security|existing (?:system|database|site|website)|integrat\w+ with|in-?house|stack|ios|android|png|svg|pdf|mp4|(?:india|uk|usa|europe|worldwide) only)\b/i,
 };
 

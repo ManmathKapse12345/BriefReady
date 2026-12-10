@@ -9,7 +9,7 @@ import { DECISION_IDS, type DecisionId } from "@/core/decisions";
  * U = Unclear (said, but vague, hedged or incomplete)   M = Missing (not in the request)
  */
 export type Label = "C" | "U" | "M";
-export type GoldItem = { id: string; set: "dev" | "held-out"; text: string; gold: string };
+export type GoldItem = { id: string; set: "dev" | "held-out" | "fresh"; text: string; gold: string };
 
 export const LABEL_STATUS = { C: "confirmed", U: "unclear", M: "missing" } as const;
 
@@ -179,7 +179,7 @@ Regards, Arjun`,
   },
 ];
 
-/** Written after the dev set and run once after the rules were frozen. Not used to tune anything. */
+/** Written after the dev set and first run once with frozen rules. The rules were widened afterwards (on dev misses, and one held-out regression), so this set is no longer a clean test. */
 export const HELD_OUT: GoldItem[] = [
   {
     id: "h01-ngo",
@@ -229,6 +229,23 @@ export const HELD_OUT: GoldItem[] = [
     gold: "CMCCUCMCC",
     text: `Our store sells handloom sarees. We want an e-commerce site where women can browse sarees by colour and fabric, add to cart and pay. We have 200 products with photos ready. Shipping across India. We want it by 1 May 2027 and our budget is up to ₹1.2 lakh. My sister Kavya will approve the designs. It should feel premium.`,
   },
+];
+
+/**
+ * Written AFTER the last rules change, labelled BEFORE the first run, run once. Never tuned on.
+ * Same author as the rules (the AI), so SIMULATED. It is the only set here that the rules have not seen.
+ */
+export const FRESH: GoldItem[] = [
+  { id: "f01-dental", set: "fresh", gold: "CCCMMCMCC", text: `We're a dental clinic in Mysuru. Need a website, 5 pages (home, treatments, doctors, gallery, contact). Patients should be able to book appointments online. Our doctor Dr. Shetty will approve. Want it ready by 15 March 2027. Budget is 60k.` },
+  { id: "f02-delivery", set: "fresh", gold: "CMCMUUMCC", text: `Need a mobile app for my delivery startup. Riders see orders and update status. Looks should be clean and friendly. Android first. I will decide on the final build. We have no budget yet but need something in 2 months.` },
+  { id: "f03-pitch", set: "fresh", gold: "CCMCCCMCM", text: `Please make a 10 slide pitch deck for investors. Use our brand colours (navy and orange). I will send the numbers on Monday. Needs to be ready by Friday 18 December. Rohit from our side will sign it off.` },
+  { id: "f04-farm", set: "fresh", gold: "UMUMMMMMU", text: `Something like Airbnb but for farm stays. Will figure out details later. Budget decent.` },
+  { id: "f05-library", set: "fresh", gold: "UMCMMCMCC", text: `We want to digitise our school's library. Students scan their ID card to borrow books, librarian sees overdue list. Must work offline on the old Windows PCs. Go-live at start of July 2027. Principal signs off. Budget ₹3 lakh.` },
+  { id: "f06-homepage", set: "fresh", gold: "CCCCCUMCM", text: `Redesign our existing website's homepage only. Keep our current logo and the green colour scheme. Add a testimonials section and a WhatsApp chat button. Content stays the same. We want it live before Diwali 2027. Ankit will approve.` },
+  { id: "f07-reels", set: "fresh", gold: "CMMCUCMMM", text: `hey can u make me instagram reel editing for my cafe, 3 reels, trendy look, music from my side. need by 5 jan.` },
+  { id: "f08-inventory", set: "fresh", gold: "CMCMMUUCC", text: `Inventory management web app for our warehouse. Staff scan barcodes with phone, stock updates live, low stock alert on email. Must integrate with Tally. Budget max 5 lakh. Delivery in 6 weeks, we'll test for a week and if there are no major bugs we'll accept. Warehouse head Suresh approves.` },
+  { id: "f09-logo", set: "fresh", gold: "CMMMMMMMM", text: `Need a quote for a logo. Thanks` },
+  { id: "f10-architects", set: "fresh", gold: "CCMCCCMCU", text: `We need a portfolio site for our architecture firm: 8 pages max, black and white minimal, project photos will be provided by our team, deadline 30 April 2027, partners Mehta and Iyer approve together, it should load fast.` },
 ];
 
 /** Text with no request in it. The brief must stay empty. */

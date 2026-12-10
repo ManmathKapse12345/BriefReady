@@ -9,7 +9,7 @@ Deadline: Thu 10 Dec 2026 10:00 IST, strict. Submit well before.
 - Labelled sets, eval CLI, saved first held-out run: `eval/results/heldout-first-run.txt`
 
 ## Frozen
-- Rules and lexicon are frozen since the held-out run. Do not tune on `HELD_OUT`.
+- Rules were widened after the held-out run (on dev misses). `FRESH` was run once and saved; avoid further tuning on it.
 
 ## Not done / needs the team leader
 - Deploy (needs "deploy ok"), live link

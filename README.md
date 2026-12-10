@@ -61,7 +61,7 @@ tests/ e2e/ eval/   unit and server tests, browser tests, CLI eval and saved fir
 
 ## What is measured, and what is not
 
-See `/assurance` and `DISCLOSURE.md`. In short: the checks are measured on 21 hand-made requests labelled by the same AI that wrote the rules (SIMULATED). The AI model path is built and tested against a mock server but its accuracy is not measured. Real, human-labelled client requests are still missing.
+See `/assurance` and `DISCLOSURE.md`. In short: the checks are measured on 43 hand-made requests (the fresh 10 scored 83% on first run, with 3 wrongly Confirmed lines) labelled by the same AI that wrote the rules (SIMULATED). The AI model path is built and tested against a mock server but its accuracy is not measured. Real, human-labelled client requests are still missing.
 
 ## Round 3 plan (not built)
 

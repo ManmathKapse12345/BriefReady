@@ -1,0 +1,35 @@
+
+FRESH SET (never tuned on; labelled before the first run)  (10 requests × 9 decisions = 90 cells)  [SIMULATED: hand-made, AI-authored]
+config                                 agree  falseConf  confPrec  confRecall  unsupported  inventedConf
+All four checks (the app)                83%          3       92%         85%            0          0/57
+Without G1 (quote exists)                83%          3       92%         85%           40         40/57
+Without G2 (concrete wording)            80%         10       78%         90%            0          0/57
+Without G3 (numbers and dates)           83%          3       92%         85%            0          7/57
+Without G4 (about this decision)         84%          3       92%         88%            0          9/57
+No checks (keyword match only)           81%         10       79%         93%           40         57/57
+
+Misses of the full app (gold vs got):
+   f02-delivery     deadline    gold unclear    got confirmed
+   f02-delivery     approver    gold confirmed  got missing
+   f03-pitch        approver    gold confirmed  got missing
+   f04-farm         deliverable gold unclear    got missing
+   f04-farm         features    gold unclear    got missing
+   f04-farm         look        gold missing    got unclear
+   f05-library      deliverable gold unclear    got missing
+   f06-homepage     pages       gold confirmed  got missing
+   f06-homepage     content     gold confirmed  got unclear
+   f06-homepage     limits      gold missing    got confirmed
+   f07-reels        content     gold confirmed  got missing
+   f08-inventory    deadline    gold unclear    got confirmed
+   f09-logo         content     gold missing    got unclear
+   f10-architects   look        gold confirmed  got unclear
+   f10-architects   limits      gold unclear    got missing
+
+NULL TEST: 5 noise texts -> 0 brief lines found, 5/5 all-missing
+BREAK-IT bakery: 6/6 stopped, brief identical: true
+BREAK-IT gym: 6/6 stopped, brief identical: true
+BREAK-IT hinglish: 6/6 stopped, brief identical: true
+BREAK-IT vague: 6/6 stopped, brief identical: true
+BREAK-IT total: 24/24
+
+NOTE (added after the run): f02 deadline "in 2 months" and f08 deadline "in 6 weeks" were labelled Unclear by the author, but the older held-out item h05 labels "in 3 days" Confirmed. The labels are inconsistent; the tool treated all three the same way. Labels were NOT changed after the run.
