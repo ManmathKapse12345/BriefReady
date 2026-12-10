@@ -94,16 +94,17 @@ const DATE_RE = new RegExp(
   "i",
 );
 
-const PAGE_COUNT = new RegExp(`\\b(?:${NUMWORD}|single)[\\s-]*(?:pages?|screens?|sections?|views?|pager)\\b`, "i");
+const PAGE_COUNT = new RegExp(`\\b(?:${NUMWORD}|single)[\\s-]*(?:pages?|screens?|slides?|sections?|views?|pager)\\b`, "i");
 const PAGE_NAMED = /\b(?:home|about|contact|pricing|services?|gallery|blog|faq|login|sign-?up|checkout|cart|products?|menu|careers|team|testimonials?|portfolio|booking|order)\s*(?:page|screen)s?\b/i;
 const NUMBERISH = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|hundred|thousand|lakhs?|crores?)\b/i;
-const TECH_LIMIT = /\b(?:must|only|has to|needs? to)\s+(?:use|work|run|be|support|integrate|load|open)\b|\b(?:wordpress|shopify|wix|react|next\.?js|php|laravel|django|flutter|android|ios|hosting|hosted|domain|gdpr|wcag|ssl|existing (?:site|system|database|website))\b/i;
-const PROVIDER = /\b(?:main|hum|mai) (?:bhej|de|dunga|denge)\w*|\bbhej (?:dunga|denge|dungi)\b|\bfrom (?:us|me)\b|\bby (?:us|me)\b|\b(?:we|i|you|client|they|our team|my team)\s*(?:will|'ll|shall|can|are going to|have|already have|should)\b|\b(?:will|'ll)\s+(?:send|provide|share|give|write|supply|upload|create)\b|\bprovided by\b|\bwe have\b/i;
-const CONCRETE_LOOK = /\b(?:red|blue|green|yellow|orange|purple|pink|black|white|grey|gray|brown|gold|teal|navy|maroon|beige)\b|#[0-9a-f]{3,6}\b|\b(?:brand (?:colou?rs?|guidelines|book)|logo colou?rs?|style guide)\b|\blike (?:our|your|the|this|that|amazon|airbnb|instagram|apple|uber|zomato|swiggy|flipkart|notion|stripe)\b|https?:\/\//i;
+const TECH_LIMIT = /\b(?:must|only|has to|needs? to)\s+(?:use|work|run|be|support|integrate|load|open)\b|\b(?:wordpress|shopify|wix|react|next\.?js|php|laravel|django|flutter|android|ios|hosting|hosted|domain|gdpr|wcag|ssl|png|svg|pdf|mp4|jpe?g|existing (?:site|system|database|website))\b/i;
+const PROVIDER = /\b(?:main|hum|mai) (?:bhej|de|dunga|denge)\w*|\bbhej (?:dunga|denge|dungi)\b|\bfrom (?:us|me)\b|\bby (?:us|me)\b|\b(?:we|i|you|client|they|our team|my team)\s*(?:will|'ll|shall|can|are going to|have|already have|should)\b|\b(?:will|'ll)\s+(?:send|provide|share|give|write|supply|upload|create)\b|\bprovided by\b|\bwe have\b|\b(?:is|are) ready\b|\battached\b|\bwill be (?:sent|provided|shared)\b/i;
+const CONCRETE_LOOK = /\b(?:red|blue|green|yellow|orange|purple|pink|black|white|grey|gray|brown|gold|teal|navy|maroon|beige)\b|#[0-9a-f]{3,6}\b|\b(?:our|your|my|existing|attached)\s+(?:brand (?:colou?rs?|guidelines|book)|logo colou?rs?|style guide)\b|\blike (?:our|your|the|this|that|amazon|airbnb|instagram|apple|uber|zomato|swiggy|flipkart|notion|stripe)\b|https?:\/\//i;
 const ACCEPTANCE = /\baccept(?:ed|ance)\b|\bsign[- ]?off\b|\bapproved\b|\b(?:done|finished|complete|ready|success)\s+(?:when|if|means)\b|\d\s?(?:%|percent\b|users\b|orders\b|customers\b|bookings\b|leads\b|sales\b)|\bat least \d|\bwithin \d/i;
-const APPROVE_STRONG = /\b(?:approv\w*|sign(?:s|ed)?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker)\b/i;
+const PICK_FINAL = "(?:pick|choose|select|finali[sz]e)s?\\b[^.!?]{0,20}\\bfinal\\b";
+const APPROVE_STRONG = new RegExp(`\\b(?:approv\\w*|sign(?:s|ed)?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker)\\b|\\b${PICK_FINAL}`, "i");
 const ROLE_REL = /\b(?:my|our|the)\s+(?:boss|manager|wife|husband|partner|director|board|ceo|cto|founders?|owner|client|father|mother|dad|mom|team|committee|principal|hod|professor)\b/i;
-const NAMED = /\b(?!(?:She|They|Someone|People|Everyone|It|He|We|You|Please|Then|Also|Maybe|Just|Kindly|Can|Could|Would|Should|Must|And|But|So|Make|Need|Want|Our|Your|The)\b)[A-Z][a-z]{2,}\s+(?:(?:will|has to|must|needs to|is going to|should)\s+)?(?:approv(?:e|es|ed)|sign(?:s|ed)?\s+off|decid(?:e|es)|reviews?|checks?|looks?\s+at|gives?)\b/;
+const NAMED = /\b(?!(?:She|They|Someone|People|Everyone|It|He|We|You|Please|Then|Also|Maybe|Just|Kindly|Can|Could|Would|Should|Must|And|But|So|Make|Need|Want|Our|Your|The)\b)(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?[A-Z][a-z]{2,}(?:\s*\([^)]{1,30}\))?\s+(?:(?:will|has to|have to|must|needs to|is going to|should)\s+)?(?:approv(?:e|es|ed)|sign(?:s|ed)?\s+off|decid(?:e|es)|reviews?|checks?|looks?\s+at|gives?|(?:pick|choose|select|finali[sz]e)s?)\b/;
 
 /** A person or role is named as the one acting (my wife, our manager, Rahul will ...). */
 export const hasRole = (q: string) => ROLE_REL.test(q) || NAMED.test(q);
@@ -143,18 +144,18 @@ export function gapFor(id: DecisionId, quote: string): string | null {
 
 /** G4: does the quote talk about the decision it was claimed for? */
 export const CUES: Record<DecisionId, RegExp> = {
-  deliverable: /\b(?:web ?sites?|web ?apps?|mobile apps?|apps?|applications?|landing pages?|portals?|dashboards?|e-?commerce|online stores?|stores?|shops?|platforms?|software|tools?|systems?|logos?|brochures?|posters?|videos?|chatbots?|bots?|apis?|plug-?ins?|games?|blogs?|cms|crm|erp|saas|marketplaces?|portfolios?|sites?)\b/i,
-  pages: /\b(?:pages?|screens?|sections?|pager|views?)\b/i,
-  features: /\b(?:log ?in|sign[- ]?up|register|pay\w*|checkout|cart|search|filters?|book\w*|appointments?|chat|notifications?|admin|reports?|upload|download|comments?|reviews?|ratings?|wishlist|newsletter|subscribe|forms?|map|languages?|analytics|seo|edit|invoices?|reminders?|export|import|integrat\w*|orders?|ordering|(?:users?|customers?|visitors?|people|clients?|managers?|members?|staff|employees?|admins?|students?|teachers?|parents?|patients?|drivers?|donors?) (?:can|should|must|will)|should be able to|allow\w*)\b/i,
-  content: /\b(?:content|copy|text|photos?|images?|pictures?|logos?|videos?|assets?|branding|copywriting|descriptions?|catalogue|catalog|menu|price list|product (?:list|data|photos?)|will (?:send|provide|share))\b/i,
-  look: /\b(?:looks?|style|theme|colou?rs?|palette|fonts?|typography|brand\w*|feel|vibe|layout|design\w*|nice|modern|clean|minimal\w*|sleek|elegant|professional|premium|luxur\w+|playful|bold|vibrant|beautiful|attractive|catchy|simple|fancy|something like|like (?:our|your|the|this|that))\b/i,
+  deliverable: /\b(?:web ?sites?|web ?apps?|mobile apps?|apps?|applications?|landing pages?|portals?|dashboards?|e-?commerce|online stores?|stores?|shops?|platforms?|software|tools?|systems?|logos?|brochures?|posters?|videos?|chatbots?|bots?|apis?|plug-?ins?|games?|blogs?|cms|crm|erp|saas|marketplaces?|portfolios?|sites?|decks?|presentations?|reels?|newsletters?|e-?books?|flyers?|banners?|animations?|spreadsheets?)\b/i,
+  pages: /\b(?:pages?|screens?|slides?|sections?|pager|views?)\b/i,
+  features: /\b(?:log ?in|sign[- ]?up|register|pay\w*|checkout|cart|search|filters?|book\w*|appointments?|chat|notifications?|admin|reports?|upload|download|comments?|reviews?|ratings?|wishlist|newsletter|subscribe|forms?|map|languages?|analytics|seo|(?:can|able to|should|must) edit|edit(?:ing)? (?:the |their |own )?(?:content|text|pages?|products?|prices?|menu)|invoices?|reminders?|export|import|integrat\w*|orders?|ordering|refresh\w*|automatic\w*|sync\w*|alerts?|track\w*|schedul\w*|calendar|cancel\w*|timetable|display\w*|dikhan\w*|(?:users?|customers?|visitors?|people|clients?|managers?|members?|staff|employees?|admins?|students?|teachers?|parents?|patients?|drivers?|donors?) (?:can|should|must|will)|should be able to|allow\w*)\b/i,
+  content: /\b(?:content|copy|text|photos?|images?|pictures?|logos?|videos?|assets?|branding|copywriting|descriptions?|catalogue|catalog|menu|price list|product (?:list|data|photos?)|footage|spreadsheet|excel sheet|attached|will (?:send|provide|share))\b/i,
+  look: /\b(?:looks?|style|theme|colou?rs?|palette|fonts?|typography|brand\w*|feel|vibe|layout|design\w*|nice|modern|clean|minimal\w*|sleek|elegant|professional|premium|luxur\w+|playful|bold|vibrant|beautiful|attractive|catchy|simple|fancy|fresh|young|cinematic|easy to use|user-friendly|intuitive|trendy|stylish|colou?rful|corporate|slick|polished|something like|like (?:our|your|the|this|that))\b/i,
   deadline: new RegExp(
-    `\\b(?:deadline|due|launch|go[- ]live|asap|urgent\\w*|soon|jaldi|abhi|turant|agle (?:hafte|mahine)|is (?:hafte|mahine)|quickly|immediately|tomorrow|tonight|(?:next|this) (?:week|month)|end of (?:the )?(?:week|month|year|quarter)|(?:in|within) (?:\\d+|a|one|two|three|four|five|six|few|couple of) (?:days?|weeks?|months?)|(?:by|before|until|till)\\s+(?:the\\s+)?(?:end|start|middle|next|this|diwali|holi|eid|christmas|new year|festival|season|summer|winter|monsoon|launch|\\d|${MONTH}\\b|${WEEKDAY}))\\b|${DATE_RE.source}`,
+    `\\b(?:deadline|due|launch|go[- ]live|asap|urgent\\w*|soon|jaldi|abhi|turant|agle (?:hafte|mahine)|is (?:hafte|mahine)|quickly|immediately|tomorrow|tonight|(?:next|this) (?:week|month)|end of (?:the )?(?:week|month|year|quarter)|(?:in|within) (?:\\d+|a|one|two|three|four|five|six|few|couple of) (?:days?|weeks?|months?)|(?:by|before|until|till)\\s+(?:the\\s+)?(?:end|start|middle|next|this|new|diwali|holi|eid|christmas|new year|festival|season|summer|winter|monsoon|launch|\\d|${MONTH}\\b|${WEEKDAY}))\\b|(?:by|before|until|till)\\b[^.!?;]{0,40}?\\b${MONTH}\\b|${DATE_RE.source}`,
     "i",
   ),
   done: /\b(?:done|complete\w*|finished|accept\w*|success\w*|goals?|objectives?|so that|in order to|kpi|sign[- ]?off|approved|(?:to|should) (?:increase|reduce|improve|grow|sell|attract|generate|get)|more (?:customers|sales|leads|orders|users|traffic|bookings)|conversion)\b/i,
-  approver: /\b(?:approv\w*|sign(?:s|ed)?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker|(?:look at|review|check|go through|decide)|review(?:s|ed)? (?:by|from)|feedback from|check with)\b/i,
-  limits: /(?:₹|\brs\.?|\binr\b|\$|\busd\b|€|£)\s?\d|\b\d[\d,.]*\s?(?:k|lakhs?|lacs?|cr|crores?|rupees|dollars|usd|inr)\b|\b(?:budget|cost|price|pricing|afford\w*|cheap|expensive|low[- ]cost|spend|limit\w*|must (?:use|work|run|be|support|integrate|load|open)|only (?:use|on)|wordpress|shopify|wix|react|php|hosting|hosted|domain|compatible|gdpr|accessib\w+|performance|secure|security|existing (?:system|database|site|website)|integrat\w+ with|in-?house|stack)\b/i,
+  approver: /\b(?:approv\w*|sign(?:s|ed)?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker|(?:look at|review|check|go through|decide)|review(?:s|ed)? (?:by|from)|feedback from|check with|(?:pick|choose|select|finali[sz]e)s?\b[^.!?]{0,20}\bfinal)\b/i,
+  limits: /(?:₹|\brs\.?|\binr\b|\$|\busd\b|€|£)\s?\d|\b\d[\d,.]*\s?(?:k|lakhs?|lacs?|cr|crores?|rupees|dollars|usd|inr)\b|\b(?:budget|cost|price|pricing|afford\w*|cheap|expensive|low[- ]cost|spend|limit\w*|must (?:use|work|run|be|support|integrate|load|open)|only (?:use|on)|wordpress|shopify|wix|react|php|hosting|hosted|domain|compatible|gdpr|accessib\w+|performance|secure|security|existing (?:system|database|site|website)|integrat\w+ with|in-?house|stack|ios|android|png|svg|pdf|mp4|(?:india|uk|usa|europe|worldwide) only)\b/i,
 };
 
 /** G4 applies where the decision has a clear vocabulary. features, look and done are open-ended. */
@@ -168,17 +169,28 @@ export const G4_DECISIONS: ReadonlySet<DecisionId> = new Set<DecisionId>([
 ]);
 
 /** Stricter cues the rules proposer uses to pick lines. Every match also satisfies CUES above. */
-const REQUEST_VERB = "(?:need|want|build|make|create|develop|design|looking for|require|would like|wish|plan(?:ning)? to|get|set up|banwana|banana|banani)";
+const REQUEST_VERB = "(?:needs?|wants?|build|make|create|develop|design|looking for|require|would like|wish|plan(?:ning)? to|get|set up|edit|write|shoot|prepare|produce|redesign|revamp|migrate|banwana|banana|banani)";
 const VERB_AFTER = "(?:chahiye|chahta (?:hoon|hu)|chahti (?:hoon|hu)|banwana hai|banana hai|banani hai)";
-const DEADLINE_SIGNAL = /\b(?:deadline|due|launch\w*|go[- ]live|live|ready|deliver\w*|need\w*|chahiye|tak|must|by|before|until|till|asap|urgent\w*|soon|jaldi|turant|quickly|immediately|start\w*|finish\w*|complete\w*)\b/i;
+const DEADLINE_SIGNAL = /\b(?:deadline|due|done|launch\w*|go[- ]live|live|ready|deliver\w*|need\w*|chahiye|tak|must|by|before|until|till|asap|urgent\w*|soon|jaldi|turant|quickly|immediately|start\w*|finish\w*|complete\w*)\b/i;
 const CONTENT_NOUN = /\b(?:photos?|images?|pictures?|logos?|copy|text|content|assets?|videos?|descriptions?)\b/i;
 /** A line about when the CONTENT arrives is not the project deadline. */
 export const hasDeadlineSignal = (q: string) => DEADLINE_SIGNAL.test(q) && !CONTENT_NOUN.test(q);
 
+/** The rules proposer picks lines only on a real signal. A bare noun ("landing page", "SaaS launch") is not one. */
+const PAGES_RULE = new RegExp(`${PAGE_COUNT.source}|${PAGE_NAMED.source}|\\bpages\\b|\\bmulti[- ]?page\\b|\\bpager\\b`, "i");
+const DEADLINE_RULE = new RegExp(
+  CUES.deadline.source.replace("deadline|due|launch|go[- ]live|", "deadline|due (?:on|by|date)|launch(?:ing)?\\s+(?:by|on|before|date|in|next|this|should|must|is)|go[- ]live\\s+(?:by|before|on|in|date|next|this)|"),
+  "i",
+);
+const DONE_RULE = new RegExp(CUES.done.source.replace("(?:done|complete\\w*|finished|", "(?:done(?!\\s+(?:in|within|by|before|on)\\b)|complete\\w*(?!\\s+(?:in|within|by|before|on)\\b)|finished(?!\\s+(?:in|within|by|before|on)\\b)|"), "i");
+
 export const RULE_CUES: Record<DecisionId, RegExp> = {
   ...CUES,
+  pages: PAGES_RULE,
+  deadline: DEADLINE_RULE,
+  done: DONE_RULE,
   deliverable: new RegExp(`\\b${REQUEST_VERB}\\b[^.!?\\n;,]{0,60}?${CUES.deliverable.source}|^\\s*(?:an?\\s+|the\\s+)?(?:[a-z-]+\\s+){0,2}${CUES.deliverable.source}|${CUES.deliverable.source}[^.!?\\n;,]{0,30}?\\b${VERB_AFTER}\\b`, "i"),
-  look: /\b(?:looks?(?!\s+(?:at|into|after|for|over|through))|style|theme|colou?rs?|palette|fonts?|typography|brand\w*|feel|vibe|nice|modern|clean|minimal\w*|sleek|elegant|professional|premium|luxur\w+|playful|bold|vibrant|beautiful|attractive|catchy|simple|fancy|something like|like (?:our|your|the|this|that))\b/i,
+  look: /\b(?:looks?(?!\s+(?:at|into|after|for|over|through))|style|theme|colou?rs?|palette|fonts?|typography|brand(?:ing)?\s+(?:colou?rs?|guidelines?|book|identity|look|style)|feel|vibe|nice|modern|clean|minimal\w*|sleek|elegant|professional|premium|luxur\w+|playful|bold|vibrant|beautiful|attractive|catchy|simple|fancy|fresh|young|cinematic|easy to use|user-friendly|intuitive|trendy|stylish|colou?rful|corporate|slick|polished|something like|like (?:our|your|the|this|that))\b/i,
 };
 
 /** For tests and the assurance page: does a quote talk about this decision? */

@@ -105,6 +105,78 @@ Regards, Arjun`,
     gold: "CUMCUUMMC",
     text: `Bhai mujhe apni dukaan ke liye ek website chahiye, kuch simple sa. 4-5 pages. Jaldi chahiye, next month tak. Budget 50k tak hai. Photos main bhej dunga.`,
   },
+  {
+    id: "d14-logo",
+    set: "dev",
+    gold: "CMMMUCMCC",
+    text: `Hi, we are launching a cold-pressed juice brand called Pulp in Mumbai. Need a logo and basic brand colours. Something fresh and young, not too corporate. Final files in PNG and SVG. Please share 3 options by Friday 20 Dec. Our founder Meera will pick the final one.`,
+  },
+  {
+    id: "d15-app",
+    set: "dev",
+    gold: "CMCMUUMMC",
+    text: `We want a mobile app for our yoga studio where members can book classes and see the timetable. iOS and Android both. Launch should be before the January batch starts, around 6 Jan. Budget is up to 80k. Make it easy to use.`,
+  },
+  {
+    id: "d16-video",
+    set: "dev",
+    gold: "CMMUUCMMM",
+    text: `Can you edit our wedding video? About 40 mins raw footage. Want a 5 minute highlight reel with music. Need it in 10 days. Cinematic look please.`,
+  },
+  {
+    id: "d17-shop",
+    set: "dev",
+    gold: "CMCCMCMCC",
+    text: `I need an online store to sell handmade candles. Around 25 products, payment with Razorpay, shipping in India only. I will give product photos and descriptions next week. Needs to be live by 15 Jan. My brother Arjun approves everything.`,
+  },
+  {
+    id: "d18-vague2",
+    set: "dev",
+    gold: "CMMMUUMMM",
+    text: `Need a good website for my consulting firm, professional and clean. Will discuss details later. ASAP.`,
+  },
+  {
+    id: "d19-dash",
+    set: "dev",
+    gold: "CMCUMUCCM",
+    text: `Build a dashboard that shows our weekly sales from the Excel sheet. Charts by region and by product. Should refresh automatically. Our ops head Kavita needs to sign off before we use it. Deadline end of the month.`,
+  },
+  {
+    id: "d20-bot",
+    set: "dev",
+    gold: "CMCMMCMMC",
+    text: `We need a WhatsApp chatbot for appointments at our dental clinic. Patients should be able to book, cancel and get reminders the day before. We have about 300 patients. Budget 40,000 rupees. Should be done in 3 weeks.`,
+  },
+  {
+    id: "d21-ppt",
+    set: "dev",
+    gold: "CCMCUCMMM",
+    text: `Please make a 12 slide pitch deck for investors. Modern, minimal. I will send the content tomorrow. Need by Monday 14 Dec 5 pm.`,
+  },
+  {
+    id: "d22-hing",
+    set: "dev",
+    gold: "CUCCUUMMU",
+    text: `Bhai ek website chahiye mere restaurant ke liye, menu aur gallery dikhana hai. Jaldi chahiye, shayad 3-4 pages. Photos main bhej dunga. Kuch achha sa bana do, budget kam hai.`,
+  },
+  {
+    id: "d23-landing",
+    set: "dev",
+    gold: "CCCCCCMCC",
+    text: `Landing page for our SaaS launch. One page. Hero, features, pricing table with 3 plans, and a signup form that saves emails to Mailchimp. Brand colours are navy #16213a and orange. Copy is ready in the attached doc. Live by 18 Dec. Anita (CMO) approves. Must load under 2 seconds.`,
+  },
+  {
+    id: "d24-short",
+    set: "dev",
+    gold: "CMMMUMMMM",
+    text: `Make me a modern app.`,
+  },
+  {
+    id: "d25-long",
+    set: "dev",
+    gold: "CMUMUUMCU",
+    text: `Hello team, following our call yesterday. To recap, the school wants a portal where parents can see attendance and fee dues. Teachers mark attendance daily. The principal, Mr Rao, has to approve the design before development. We have about 600 students. Hosting should be cheap. We would like to finish before the new academic year in April. Not sure about SMS alerts yet, maybe later. UI should be simple for older parents.`,
+  },
 ];
 
 /** Written after the dev set and run once after the rules were frozen. Not used to tune anything. */
