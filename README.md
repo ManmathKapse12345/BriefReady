@@ -4,7 +4,7 @@ Paste a vague client request. Get a draft brief where every line is the client's
 
 Built for CodeElitePune, Round 2 (The Build). Team: Late Smashers.
 
-- Live link: **[ADD after deploy]**
+- Live link: https://briefready-chi-opal.vercel.app/
 - Open it, nothing to sign in to. A sample request is already pasted and analysed.
 - Source: this repository.
 
