@@ -3,7 +3,7 @@
 Deadline: Wed 16 Dec 2026 11:59 PM IST, no extension. Seat needs the leader's form AND the 399 rupee fee.
 
 ## Done and verified (ran in the build session)
-- Round 3 engine: answers, claims, conflicts, changes, thread. `npm test` (99 passing)
+- Round 3 engine: answers, claims, conflicts, changes, thread. `npm test` (100 passing)
 - Screen: Replies, Conflicts, Changes tabs, saved-in-browser data. `npm run e2e` (23 passing, built app)
 - Scripted evals and first-run file: `eval/results/round3-first-run.txt`
 - Fuzz: 400 random texts, quote integrity holds, worst case 97 ms

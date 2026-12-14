@@ -1,9 +1,11 @@
 # Real requests: blind labels
 
-23 public Freelancer.com project posts (ids f01, f02, f25 to f45), first collected on 10 to 11 Dec 2026. These give the first accuracy figure on real text. The labels must come from people, not from the app or an AI.
+45 public Freelancer.com project posts (f01 to f45), copied by hand on 10 to 11 Dec 2026 with names replaced by [NAME], [BRAND] or [COMPANY]. These give the first accuracy figure on real text. The labels must come from people, not from the app or an AI.
 
-## 1. Fill in the text (once, one person)
-Only f01's text survived. For every other row in `requests.csv`, open the link, **copy the client's post by hand** (no scraping tools), and paste it into the `text` column. Remove names, company names, phone numbers, emails and links. If a post is gone, write `GONE` in `text`. f32 and f35 have their links kept private because the link itself contains a name; ask Manmath for them.
+## 1. The texts
+`requests.csv` holds all 45 posts in full. f32 and f35 have their links kept private because the link itself contains a name.
+
+An earlier set of labels for these posts exists (`gold_real.csv` in the Round 2 project). It is **not used**: an AI drafted it, the two-person review was never done, and it uses 13 older details, not the 9 decisions below.
 
 ## 2. Label (each person alone, before anyone runs the app)
 Copy `labels_TEMPLATE.csv` to `labels_<yourname>.csv`. For each request, read **only the text** and put one letter per decision:

@@ -1,5 +1,5 @@
-id,title,source,text
-f01,Psychology Therapy Booking Website,https://www.freelancer.com/projects/web-development/Psychology-Therapy-Booking-Website/details,"Psychology Therapy Booking Website
+id,source,text
+f01,https://www.freelancer.com/projects/web-development/Psychology-Therapy-Booking-Website/details,"Psychology Therapy Booking Website
 Budget ₹1,500 – 12,500 INR
 
 I'm seeking a skilled web developer to create a professional website aimed at helping people book therapy appointments. The site will need to facilitate the booking of in-person, video, and phone sessions.
@@ -20,25 +20,950 @@ Ideal Skills and Experience:
 - Experience in creating secure, responsive websites
 
 Please provide a portfolio showcasing similar projects."
-f02,Secure Booking Website With Full Ownership,https://www.freelancer.com/projects/web-development/Secure-Booking-Website-With-Full/details,
-f25,Clone Product Catalog Structure,https://www.freelancer.com/projects/web-development/Clone-Product-Catalog-Structure/details,
-f26,Telegram Message Capture API,https://www.freelancer.com/projects/api/Telegram-Message-Capture-API/details,
-f27,Telegram Swiggy Food Ordering Bot,https://www.freelancer.com/projects/api-integration/Telegram-Swiggy-Food-Ordering-Bot/details,
-f28,Build Fast Electronics E-Commerce Store,https://www.freelancer.com/projects/html/Build-Fast-Electronics-Commerce-Store/details,
-f29,Party Ticketing Website Development,https://www.freelancer.com/projects/web-development/Party-Ticketing-Website-Development/details,
-f30,Casting Agency Website Development,https://www.freelancer.com/projects/web-development/Casting-Agency-Website-Development/details,
-f31,Trusted Gambling Website Development,https://www.freelancer.com/projects/web-development/Trusted-Gambling-Website-Development/details,
-f32,Build [NAME] Business Website,(link kept private: it contains a name),
-f33,Laravel Pizza Ordering Web App,https://www.freelancer.com/projects/full-stack-development/Laravel-Pizza-Ordering-Web-App/details,
-f34,Multi-Business Payment Platform -- 3,https://www.freelancer.com/projects/php/Multi-Business-Payment-Platform/details,
-f35,[BRAND] Premium Messaging Platform Upgrade,(link kept private: it contains a name),
-f36,WordPress Ethereum NFT Marketplace,https://www.freelancer.com/projects/ethereum/WordPress-Ethereum-NFT-Marketplace/details,
-f37,Business Website for New Enquiries,https://www.freelancer.com/projects/web-design/Business-Website-for-New-Enquiries/details,
-f38,Customer and Worker Job App,https://www.freelancer.com/projects/ios/Customer-Worker-Job-App/details,
-f39,Build Clothing Store and Marketing -- 2,https://www.freelancer.com/projects/web-development/Build-Clothing-Store-Marketing/details,
-f40,Offline Survey App and Dashboard,https://www.freelancer.com/projects/android-app-development/Offline-Survey-App-Dashboard/details,
-f41,Glass Products Delivery App,https://www.freelancer.com/projects/app-development/Glass-Products-Delivery-App/details,
-f42,Android Call Recording Auto-Sync App,https://www.freelancer.com/projects/android/Android-Call-Recording-Auto-Sync/details,
-f43,Mobile App Development Needed,https://www.freelancer.com/projects/mobile-development/Mobile-App-Development-Needed-40857699/details,
-f44,Android E-Detailing App Development,https://www.freelancer.com/projects/android-app-development/Android-Detailing-App-Development/details,
-f45,Mobile App Development From Scratch,https://www.freelancer.com/projects/android/Mobile-App-Development-From-Scratch-40862591/details,
+f02,https://www.freelancer.com/projects/web-development/Secure-Booking-Website-With-Full/details,"Secure Booking Website With Full Ownership
+Budget ₹12,500 – 37,500 INR
+
+I need a new, secure website to replace our previous site, which faced security issues and where we could not obtain complete access or login credentials from the existing developer.
+
+The website should have a custom design, be fully mobile responsive, and support reservations for rooms, rentals, or venues. Customers should be able to make a deposit payment during booking, with the remaining amount paid later. The availability calendar will be updated by our staff after each booking inquiry.
+
+Key functionality includes online bookings, payment gateway integration, automated emails, WhatsApp integration, a photo and video gallery, SEO setup, and Google Ads conversion tracking.
+
+The website must be hosted independently with strong security measures, regular backups, and full admin access. I must retain full ownership of the domain and source code, with all credentials provided upon completion.
+
+Please include maintenance and technical support options in your detailed quotation, along with the development timeline and recurring annual charges."
+f03,freelancer.com (URL to add),"Budget $30.00 – 250.00 AUD
+
+Hi, I’m looking for a reliable web designer/developer to build and launch a clean, modern, mobile-friendly e-commerce store on my existing Hosting.com account for [BUSINESS] (professional haircare and styling tools, including BONTX Majestic Hair Botox, [BRAND] Botox Vials, Biotin Hair Therapy, Platinum Blonde, and titanium hot tools).
+What I already have:
+• Active Hosting.com account
+• Product list, descriptions, pricing, and brand photos ready to provide
+• Clear luxury minimalist aesthetic: black, white, cream, champagne, and metallic silver/gold/rose-gold accents
+Scope of work:
+1. Set up and design a fast, responsive storefront on Hosting.com (Home, Shop/Products, About, Wholesale Inquiry, Contact)
+2. Upload products and configure cart, checkout, payment gateway, and Australian shipping
+3. Make sure the layout looks sharp on mobile and desktop with clean navigation and basic SEO
+4. Give a quick handover/walkthrough so I can easily update prices, stock, and products myself
+To be considered, please start your proposal with the word ""HOSTING"" and include:
+• 2–3 live links to e-commerce sites you’ve built
+• Your experience with Hosting.com / WordPress / WooCommerce or similar builders
+• my budget is 100-200 aud and estimated completion timeframe
+
+I can give you everything to write and have uploaded images and some products."
+f04,https://www.freelancer.com/projects/web-design/Urgent-WordPress-Style-Refresh-40860232/details,"Urgent WordPress Style Refresh
+Budget $2.00 – 5.00 AUD per hour
+
+I need ASAP design updates to my WordPress website, focused on refreshing the colors, fonts, and overall visual style. The changes should be applied cleanly and consistently across the site while preserving its existing functionality and layout."
+f05,https://www.freelancer.com/projects/web-development/migration-from-kajabi-wordpress/details,"migration from kajabi to wordpress
+Budget £250.00 – 750.00 GBP
+
+WordPress build: recreate an existing Kajabi site (fixed price, £500)
+
+I'm moving my site from Kajabi to WordPress. I love the design, so this is a rebuild, not a redesign. I'll move most of the content and add the redirects myself.
+
+Setup
+
+WordPress on a staging site, hidden from search engines (I'll buy the hosting)
+Kadence theme with a child theme, using the standard block editor. No Elementor or other page builders.
+Plugins for SEO, redirects, forms and cookie consent. 10 or fewer in total, and no paid ones without my agreement.
+Same URLs as now: /page-name and /blog/post-name
+
+Design, matching the live site on desktop and mobile
+
+Colours, buttons and spacing, with Poppins throughout
+Header and footer
+Homepage, fully built
+Reusable layouts for service, standard and legal pages
+Blog index and blog post layout, with date and author bio
+404 page
+One interactive page, using HTML I'll supply
+
+Forms, tracking and SEO
+
+One enquiry form on every page, recording which page it came from and emailing me
+Existing Google Analytics 4 property connected, with cookie consent working
+Sitemap, robots.txt, canonical tags and social sharing images
+Organisation, author, article and FAQ schema
+
+Launch
+
+Fix speed, mobile and accessibility problems
+Full backup, then the domain switch at GoDaddy without touching email records
+SSL check, and search engine visibility turned on
+Short screen recordings showing how to add a page, a post and a redirect
+
+Not included: copywriting, moving the other 12 pages and 48 posts, adding redirects, courses or checkout."
+f06,https://www.freelancer.com/projects/game-development/Build-Premium-Social-Gaming-Platform/details,"Build Premium Social Gaming Platform
+Budget ₹100.00 – 400.00 INR per hour
+
+I need a scalable, browser-based social gaming platform for desktop and mobile, launching first as an MVP with skill-based competitive games. The experience should have a premium dark gaming UI and a modular architecture that makes it easy to add more games and features after launch.
+
+Players should be able to create gaming profiles and sign in using OTP authentication. The initial games must support live matches against other players, with reliable real-time gameplay, matchmaking, player sessions, and social gaming interactions.
+
+The platform will use cosmetic purchases and optional premium memberships only, so the system should be designed to support these monetization features without affecting competitive gameplay.
+
+Please build a polished MVP that includes the responsive frontend, backend services, real-time multiplayer functionality, user authentication and profiles, and an admin-ready foundation for future game releases. The final product should be stable, secure, visually refined, and ready to expand with additional casual, arcade, board, and puzzle games later."
+f07,https://www.freelancer.com/projects/web-design/Based-Shopify-Developer-Needed-for/details,"US-Based Shopify Developer Needed for Graphic Design & Video Editing Business
+Budget $250.00 – 750.00 USD
+
+I'm looking for an experienced Shopify developer based in the United States to build a professional website for my graphic design and video editing business.
+
+The website should be clean, modern, visually appealing, and easy to navigate, with dedicated sections for services, portfolio, and contact information. The goal is to establish a polished online presence that reflects my brand, showcases my creative work, and attracts new clients.
+
+Requirements:
+
+Must be based in the United States.
+Proven experience in Shopify development and customization.
+Strong understanding of responsive web design and user experience.
+Ability to create a professional, visually engaging website.
+Excellent communication and reliable project delivery.
+Please include relevant examples of previous Shopify projects, your proposed development approach, estimated timeline, and availability when applying.
+
+I'm looking forward to working with a reliable developer who can bring my vision to life."
+f08,https://www.freelancer.com/projects/mobile-development/Fix-Shopify-Mobile-Cart-Drawer/details,"Fix Shopify Mobile Cart Drawer
+Budget $10.00 – 20.00 USD
+
+I need the mobile mini cart (cart drawer) scrolling issue fixed in Shopify. On a customer’s first visit, they must be able to scroll through the drawer and reach the checkout button without refreshing the page.
+
+Please investigate the likely causes, including JavaScript initialization, dynamic height calculations, and CSS overflow behavior. The fix must work after clearing browser cache and website data, while preserving the current cart design and functionality.
+
+Apply and test all changes on a duplicate Shopify theme first. Ensure the solution does not affect desktop behavior, and test it across mobile devices and browsers."
+f09,https://www.freelancer.com/projects/web-development/Build-Physical-Product-Store-40860066/details,"Build a Physical Product Store
+Budget €250.00 – 750.00 EUR
+
+I need a website developed for selling physical products online. The store should provide a smooth shopping experience, allowing customers to browse products, add items to their cart, and complete secure online payments.
+
+Please build a professional, responsive e-commerce website that works well on desktop and mobile devices, with a clear product catalog and checkout flow."
+f10,https://www.freelancer.com/projects/web-development/Premium-Real-Estate-Website-Development-40860274/details,"Premium Real Estate Website Development
+Budget ₹1,000.00 – 2,000.00 INR
+
+I am looking for an experienced and professional website developer to design and develop a modern, attractive, and fully responsive real estate company website.
+
+The website should have a premium, professional look and provide an excellent user experience for customers looking to buy, sell, or rent properties.
+
+Required Website Features
+Home Page: Modern design with attractive banners, company introduction, and featured properties.
+About Us: Information about our real estate company, experience, mission, and services.
+Property Listings: Display residential and commercial properties with high-quality images and detailed descriptions.
+Property Search: Advanced search and filters based on location, property type, price, bedrooms, and other features.
+Property Details: Individual pages for each property with photos, pricing, specifications, location, and contact information.
+Buy & Sell Properties: Dedicated sections for buyers, sellers, and investors.
+Contact Us: Contact form, phone number, email, WhatsApp integration, and Google Maps.
+Admin Dashboard: Easy-to-use backend to add, edit, and delete property listings.
+Mobile Responsive: Website must work perfectly on mobile phones, tablets, and desktops.
+SEO Friendly: Proper website structure and basic SEO optimization to improve Google visibility.
+Design Requirements
+Modern, elegant, and premium real estate website design.
+Clean layout with easy navigation.
+Professional fonts, colors, and high-quality property images.
+Fast loading speed and secure website.
+User-friendly experience.
+Developer Requirements
+Must have previous experience developing real estate websites.
+Please share your portfolio or examples of similar projects.
+Must provide a fully functional website.
+Website source code and all necessary files must be handed over after completion.
+Must provide support for website testing and launch.
+What I Expect
+
+I want a complete, professional real estate website that helps my company build trust, attract potential clients, and generate property inquiries.
+
+Please submit your proposal with:
+
+Your experience in real estate website development.
+Examples of previous projects.
+Technology you recommend (WordPress, custom development, etc.).
+Estimated project completion time.
+Your total project cost.
+
+I am looking for a reliable developer who can deliver high-quality work."
+f11,https://www.freelancer.com/projects/web-development/Not-for-Profit-Website-Setup/details,"Not-for-Profit Website Setup
+Budget €750.00 – 1,500.00 EUR
+
+I'm seeking an experienced web developer to create a not-for-profit website. The primary purpose of the site is to share information about our organization and its work.
+
+The website should include:
+- Information about a voluntary charter for maritime shipping
+- Sign-up option to become a signatory to our charter
+
+Ideal Skills and Experience:
+- Experience with not-for-profit websites
+- Strong design skills
+- User-friendly navigation
+- Ability to integrate sign-up forms
+
+Please provide examples of similar work done."
+f12,https://www.freelancer.com/projects/web-development/Launch-Health-Performance-Website-Fast/details,"Launch Health Performance Website Fast
+Budget $30.00 – 250.00 USD
+
+We are looking for a reliable web developer to launch [BUSINESS], a health, rehabilitation and human performance website.
+
+The website design, branding, written content, graphics and functional React/TypeScript assessment application are already prepared. This project is primarily about implementation and integration, not development from scratch.
+
+Scope of work:
+Implement a simple, attractive, mobile-responsive website using the existing design and graphic assets.
+
+Integrate the existing 18-KPI assessment application, including the radar chart, personalised recommendations and seven-day starter program. No user registration required.
+
+Enable e-book and workbook sales using an established third-party commerce solution such as Payhip or other.
+
+Create simple enquiry forms for personal consultations, training and workshops.
+Add book launch notifications and a Mentoring Club waiting list.
+Configure hosting, domain, SSL and basic SEO.
+Complete functionality testing and provide source code, ownership and handover instructions.
+Project requirements:
+
+Maximum reuse of existing code and materials.
+Simple architecture and minimal ongoing operating costs.
+No custom backend, membership portal, AI integration or native mobile applications.
+Client ownership of source code and service accounts.
+30-day post-launch bug-fix support.
+Expected delivery: 1–2 weeks.
+
+Please provide your fixed-price quotation, proposed technical approach, delivery timeline, anticipated recurring costs and examples of relevant work.
+
+We are looking for a cost-effective solution that allows us to launch quickly and expand progressively as the business grows."
+f13,https://www.freelancer.com/projects/software-development/Custom-Lead-Management-CRM-Development/details,"Custom Lead Management CRM Development /Dialer
+Budget ₹37,500.00 – 75,000.00 INR
+
+Requirement: CRM Software Developer / Development Company
+
+[COMPANY] is looking for an experienced software developer or development company to build a customised Lead Management & Telecalling CRM.
+
+Key Requirements:
+
+* Super Admin panel with complete control over users, managers, teams and leads.
+* Automatic lead fetching and integration from Google Business Profile (GMB), Justdial, Facebook Ads, Instagram Ads and website.
+* Virtual number and cloud telephony integration.
+* Manager and telecaller dashboards with role-based access.
+* Automatic lead allocation, follow-ups and performance tracking.
+* Centralised lead management and reporting.
+* Complete source code, database and ownership transfer.
+
+Project Budget: Maximum ₹50,000 (INR) for the complete project.
+
+Payment Terms:
+
+* 15% before development.
+* 35% after working CRM handover and demonstration.
+* 50% after complete source code, credentials and ownership access are transferred.
+
+Important Conditions:
+
+1. Developer must provide a step-by-step PDF user and technical documentation.
+2. Complete cost breakup, including any recurring or third-party API charges, must be disclosed before starting.
+3. All final accounts, source code, hosting and administrative access must be handed over to [COMPANY].
+4. Developer must share their official email ID, direct contact number and project manager/technical lead details for smooth communication.
+5. Relevant experience and previous CRM projects are preferred.
+
+Interested developers or agencies can share their portfolio, proposed technology stack, timeline and commercial quotation.
+
+Company: [COMPANY]"
+f14,https://www.freelancer.com/projects/web-design/Creative-Portfolio-Website-Design-40860145/details,"Creative Portfolio Website Design -- 2
+Budget ₹600.00 – 1,500.00 INR
+
+I need a polished portfolio website that showcases my design and creative work to potential clients. The site should put my projects and case studies front and center, presenting each piece clearly and professionally so visitors can understand the work, process, and results.
+
+Please create a visually engaging, responsive website with intuitive navigation and a layout that supports strong project imagery and case study content. The final site should be easy for me to update as I add new creative projects."
+f15,https://www.freelancer.com/projects/web-development/Migrate-Thrive-Pages-Enfold-Avia/details,"Migrate Thrive Pages to Enfold Avia
+Budget €30.00 – 250.00 EUR
+
+WordPress Developer Needed – Replace Thrive Architect with Avia Layout Builder on Existing Website
+
+I’m looking for an experienced WordPress developer to migrate an existing website away from Thrive Architect and rebuild all affected pages using the Avia Layout Builder included with the currently installed WordPress theme (Enfold).
+
+mportant: This project involves modifying the existing website and its existing WordPress installation. I do NOT want a new website or a separate installation to be created.
+
+Project Scope
+
+- Work directly on the existing WordPress website.
+- Remove all dependencies on Thrive Architect.
+- Rebuild all existing pages currently using Thrive Architect with the Avia Layout Builder.
+- Recreate the existing layouts and designs as closely as possible.
+- Replicate all existing functions, features, and interactive elements.
+- Ensure that everything works exactly as before.
+- Maintain full responsiveness across desktop, tablet, and mobile devices.
+- Preserve all existing content, URLs, SEO settings, and website structure.
+- Completely remove Thrive Architect shortcodes, scripts, and other dependencies once the migration is complete.
+
+Requirements
+
+- Proven experience with WordPress development.
+- Strong knowledge of Thrive Architect.
+- Extensive experience with the Avia Layout Builder (Enfold Theme).
+- Experience migrating websites between different page builders.
+- Ability to replicate existing layouts and functionality accurately.
+- Attention to detail and clean implementation.
+
+Important Project Conditions
+
+- The existing website must remain the basis of the project.
+- No new website or separate WordPress installation should be created.
+- The existing website's design, content, structure, and functionality must be preserved.
+- All changes must be implemented directly within the existing WordPress installation.
+- The website must be fully functional after Thrive Architect has been removed.
+
+The main objective is to completely eliminate Thrive Architect from the existing website without changing its appearance or functionality."
+f16,https://www.freelancer.com/projects/web-design/Build-Company-Website/details,"Build a Company Website
+Budget ₹1,000.00 – 4,000.00 INR
+
+I need a Hyderabad-based developer who can work at my client’s location to create a new company or service website from scratch. The website should present the business professionally, be easy to navigate, and work smoothly across desktop and mobile devices.
+
+Please share examples of similar company or service websites you have built, along with your availability for onsite work in Hyderabad. We will provide you claude subscription ."
+f17,https://www.freelancer.com/projects/web-development/Pharma-Synthesis-Website-Development/details,"Pharmaceutical Synthesis Frontend Development
+Budget ₹12,500.00 – 37,500.00 INR
+
+I need a website interface to display pharmaceutical synthesis information. Users can enter a chemical structure or SMILES string to retrieve detailed synthesis routes.
+
+Key Features:
+- Input: Chemical structure or SMILES string
+- Frontend only: To interact with my backend which will provide the data
+
+Ideal Skills & Experience:
+- Web development (frontend specialization)
+- Experience with creating user-friendly interfaces
+- Open to suggestions for technologies (e.g., React.js, Angular, Vue.js, etc.)
+
+Looking for a freelancer who can deliver a polished, user-friendly frontend that integrates smoothly with the backend I will provide."
+f18,https://www.freelancer.com/projects/web-development/Build-Resume-Search-System/details,"Build Resume Search HR System
+Budget ₹100.00 – 400.00 INR per hour
+
+I need an HR system that allows candidates to submit their resumes through a website and enables our HR team to quickly search and filter those resumes.
+
+The search functionality should let HR find suitable candidates using:
+- Skills and work experience
+- Education and certifications
+- Location and availability
+
+The completed system should provide a clear candidate resume database, an easy-to-use resume submission process for applicants, and accurate filtering so HR can identify relevant candidates efficiently."
+f19,https://www.freelancer.com/projects/web-development/commerce-Apparel-Store-Website/details,"E-commerce Apparel Store Website
+Budget ₹12,500.00 – 37,500.00 INR
+
+I'm looking for a skilled web developer to create a shopfront website for my apparel store. The site needs to be user-friendly and visually appealing, with the primary goal of selling products online.
+
+Key Requirements:
+- Product Customization: Customers should be able to choose size and color options before adding items to their cart.
+- Secure Checkout: The site must support credit and debit card payments.
+
+Ideal Skills and Experience:
+- Proven experience in developing e-commerce websites, particularly for apparel or fashion brands.
+- Strong understanding of user experience (UX) design to ensure a smooth shopping journey.
+- Expertise in setting up secure payment gateways.
+
+Please provide a portfolio of similar projects. Looking forward to your bids!"
+f20,https://www.freelancer.com/projects/web-development/Build-Integrated-Digital-Transformation/details,"Build Integrated Digital Transformation Platform
+Budget ₹150,000.00 – 250,000.00 INR
+
+WE ARE HIRING – FREELANCE SOFTWARE DEVELOPERS / DEVELOPMENT TEAM
+
+Location: Delhi NCR (On-Site / In-Person Collaboration)
+
+We are looking for experienced freelance developers or a dedicated software development team based in Delhi NCR for a large-scale Digital Transformation & Custom Software Development Project.
+
+Project Overview
+
+The project involves developing a complete, integrated digital ecosystem consisting of:
+
+1. Website Development: Modern, responsive and bilingual (English & Hindi) website with CMS and Admin Panel.
+2. Membership Management Portal: Online registration, login, membership renewal, member dashboards and digital ID cards with QR verification.
+3. Centralized CRM Software: Member database, user management, state/district administration and role-based access.
+4. MIS & Analytics Dashboard: Reports, statistics, performance tracking and downloadable Excel/PDF reports.
+5. Android & iOS Applications: Fully integrated mobile applications with a common backend.
+6. Event Management System: Online registrations, payment integration, attendance and certificate generation.
+7. Professional Directory: Searchable directory of hospitals, doctors, wellness centres and professionals.
+8. Enquiry & Referral Management: Online enquiry forms, lead management and referral tracking.
+9. Notification System: SMS, Email, OTP and Push Notifications.
+10. Secure Backend & Database: Centralized database, APIs, cloud hosting, data security and backup systems.
+
+Required Technical Expertise
+
+* Full-Stack Web Development
+* React / Next.js / Angular
+* Node.js / Python / PHP / Laravel
+* Database Architecture (MySQL / PostgreSQL / MongoDB)
+* Android & iOS App Development (Flutter / React Native)
+* CRM / ERP / Membership Portal Development
+* API & Payment Gateway Integration
+* Cloud Hosting, Security & Deployment
+* UI/UX Design and Quality Assurance
+
+Who Can Apply?
+
+* Experienced Freelance Full-Stack Developers.
+* Dedicated Software Development Teams.
+* Mobile App Developers.
+* Software Development Agencies.
+* Developers with previous CRM, ERP or Enterprise Software experience.
+
+Location Requirement: Delhi NCR-based candidates/teams who can collaborate on-ground and attend in-person project discussions and meetings.
+
+Interested Candidates Must Share:
+
+* Brief professional introduction.
+* Portfolio and previous project links.
+* Relevant CRM / ERP / Website / App development experience.
+* Proposed technology stack.
+* Team size and availability.
+* Estimated project cost and development timeline.
+* Maintenance and post-development support details.
+
+Engagement: Freelance / Project-Based / Milestone-Based / Long-Term Collaboration.
+
+Note: This is a comprehensive, multi-module software development project. We are looking for technically capable and experienced professionals who can independently handle or collectively deliver the complete development scope.
+
+Interested developers and teams may share their profiles and portfolios through DM.
+
+Let’s Build a Complete Digital Ecosystem!"
+f21,https://www.freelancer.com/projects/web-development/Build-Global-Social-Posting-Platform/details,"Build Global Social Posting Platform
+Budget $250.00 – 750.00 USD
+
+I need a global posting website based on my demo: [LINK]
+
+Please closely follow the way users create and view posts, along with the navigation, menus, and user profile pages. I may also provide a PSD template to apply to the final theme.
+
+Users should be able to create posts, add YouTube links, like, comment, share, edit their own posts, and delete their own posts.
+
+Posts should automatically remain visible for 2 days by default. A post that reaches the required minimum number of comments or shares should remain visible for 7 days from its original posting time, then be deleted automatically. The required activity threshold should be configurable.
+
+The finished website should provide a smooth, responsive social posting experience and correctly handle post permissions, engagement tracking, expiry rules, and automatic deletion.
+
+
+Admin panel can make categories to post, delete users, delete posts.. etc"
+f22,https://www.freelancer.com/projects/web-design/Themed-Landing-Pages-Development/details,"30 Themed Landing Pages Development
+Budget $750.00 – 1,500.00 CAD
+
+I need 30 landing pages created to promote different locations, services, or campaigns. All pages will use the same design layout, but will feature different text and images.
+
+Requirements:
+- Use the same design layout for all pages
+- Implement different text and images for each page
+- Content (text and images) will be provided
+
+Ideal Skills and Experience:
+- Proficient in web design and development
+- Experience with creating cohesive layouts across multiple pages
+- Attention to detail to accurately implement provided content
+
+Looking forward to your proposals!"
+f23,https://www.freelancer.com/projects/web-development/Website-SEO-Performance-Readiness/details,"Website SEO, Performance & AI Readiness 6/6
+Budget $10.00 – 30.00 USD
+
+COMPLETE WEBSITE PERFORMANCE, SEO & AI AGENT READINESS OPTIMIZATION
+We require a complete technical optimization of our website, covering all six areas below.
+
+The objective is to achieve the highest possible technical quality, improve search engine visibility, increase AI discoverability, and make the website accessible and usable for modern AI agents.
+
+1. Performance & Core Web Vitals Optimization
+Optimize Google PageSpeed Insights performance.
+Improve Largest Contentful Paint (LCP).
+Optimize Interaction to Next Paint (INP).
+Reduce Cumulative Layout Shift (CLS).
+Optimize images, fonts, CSS, JavaScript and server response times.
+Implement caching, compression, lazy loading and resource prioritization.
+Optimize both mobile and desktop performance.
+Target excellent Lighthouse performance scores.
+2. Technical SEO & Structured Data Optimization
+Complete technical SEO audit and implementation.
+Optimize HTML structure, headings, metadata and canonical URLs.
+Implement valid Schema.org structured data using JSON-LD.
+Optimize XML sitemap and robots.txt.
+Improve crawlability, indexability and internal linking.
+Fix duplicate content and technical SEO errors.
+Optimize mobile SEO and international SEO where applicable.
+Validate structured data and indexing signals.
+3. GEO & AI Search Visibility Optimization
+(Generative Engine Optimization)
+
+Optimize website content for ChatGPT, Google Gemini, Perplexity and other AI-powered search systems.
+Improve machine readability and content structure.
+Implement entity-based SEO and semantic content optimization.
+Improve content authority, relevance and factual clarity.
+Optimize headings, FAQs and answer-focused content.
+Implement and validate llms.txt.
+Improve AI discoverability and citation potential.
+4. ARD Manifest & AI Readiness Implementation
+(Agentic Resource Discovery)
+
+Implement the official ARD manifest according to the current specification.
+Configure the correct ARD discovery endpoint.
+Validate the manifest structure and required fields.
+Make relevant public resources discoverable to compatible AI agents.
+Improve machine-readable website information.
+Verify AI readiness and agent discovery compatibility.
+5. WebMCP Integration & Agent Interfaces
+(Web Model Context Protocol)
+
+Implement WebMCP declarative tool registration where supported.
+Define structured tool names and descriptions.
+Implement valid input parameter descriptions and schemas.
+Expose relevant website functions to compatible AI agents.
+Integrate suitable tools for website analysis, service enquiries and quotation requests.
+Test tool registration and schema validity.
+6. AI-Agent-Compatible Forms
+Optimize contact forms and quotation request forms for AI agents.
+Implement appropriate WebMCP form annotations.
+Define clear field names, descriptions and validation rules.
+Ensure semantic HTML and accessibility compliance.
+Maintain secure form submission, CSRF protection and spam prevention.
+Ensure human users retain control over form submissions.
+FINAL REQUIREMENTS & QUALITY ASSURANCE
+Test all six optimization areas individually.
+Verify the implementation using the latest compatible Chrome and Lighthouse versions.
+Target a 6/6 Agentic Browsing result where the applicable audits support it.
+Validate all ARD and WebMCP implementations.
+Test mobile and desktop separately.
+Provide before-and-after performance reports.
+Deliver all implemented source code and configuration files.
+Document all changes and provide a final technical audit report.
+Important: We require actual technical implementation, not merely an audit, recommendations, plugins or placeholder files. All features must be functional, validated and compatible with the existing website architecture."
+f24,https://www.freelancer.com/projects/web-development/School-News-Events-Website/details,"School News and Events Website
+Budget ₹12,500.00 – 37,500.00 INR
+
+I'm looking for a skilled web developer to create a comprehensive school website. The primary purpose of this site is to share school news, events, and crucial information with our community.
+
+Key Features:
+- School news and announcements
+- Events calendar and term dates
+- Contact details, location, and staff information
+
+The site should be user-friendly, allowing our school office staff to update news and events easily after launch. Ideal candidates should have:
+- Experience in developing informational websites
+- Strong design skills for a clean, professional look
+- Knowledge of user-friendly content management systems
+
+Submit your portfolio with relevant projects."
+f25,https://www.freelancer.com/projects/web-development/Clone-Product-Catalog-Structure/details,"Clone Product Catalog Structure
+Budget ₹1,500.00 – 12,500.00 INR
+
+I need a catalog web portal recreated with close attention to the original product details and category structure. The product and category information will be copied manually from the existing portal.
+
+Each catalog item should include its name, description, and images. The finished portal should present the copied categories and products in a clear, organized structure that accurately reflects the source catalog."
+f26,https://www.freelancer.com/projects/api/Telegram-Message-Capture-API/details,"Telegram Message Capture API
+Budget $30.00 – 250.00 USD
+
+I need a Telegram API integration that receives and processes incoming messages, then saves all message content in a database, including text, photos, and files.
+
+The solution should reliably capture incoming updates from Telegram and store the relevant message data and attachments in a structured, usable format. Please include clear setup instructions and ensure the implementation handles different message types correctly."
+f27,https://www.freelancer.com/projects/api-integration/Telegram-Swiggy-Food-Ordering-Bot/details,"Telegram Swiggy Food Ordering Bot
+Budget ₹1,500.00 – 12,500.00 INR
+
+I need a clean, simple Telegram food ordering bot built with Python or Node.js. The bot should support food ordering management, user management, an admin dashboard, item add/remove actions, order summaries with price calculations, and order tracking links.
+
+The bot must connect through an official Swiggy or Zomato partner API to retrieve menu details and order status updates. I do not require unauthorized API integrations or private API login bypasses.
+
+A key feature is shared carts: multiple users should be able to join the same cart, and anyone in the group can add or remove food items. The bot should keep the shared order summary and total price accurate as items change.
+
+Please include a working demo and examples of previous Telegram bot projects with your proposal."
+f28,https://www.freelancer.com/projects/html/Build-Fast-Electronics-Commerce-Store/details,"Build Fast Electronics E-Commerce Store
+Budget $150.00 – 300.00 USD
+
+Hi,
+
+We are a small electronics retailer selling phone accessories, chargers, cables, headphones, smart home gadgets and some laptops/tablets. Right now we sell mostly through social media and marketplaces. We want our own online store so we can run our own marketing campaigns and stop paying marketplace fees.
+
+I'm looking for a developer to build a clean, fast, mobile-friendly e-shop, deploy it on our own VPS, and set up a proper CI/CD pipeline so future updates go live automatically.
+
+We need this done within 1 week. Please only bid if you can really deliver in that time.
+
+WHAT WE NEED
+
+Store
+- Home page with a main banner/slider for promotions and featured products
+- Product categories with filters (brand, price, category, in stock)
+- Product pages with image gallery, price, old price/discount, specs table and related products
+- Search bar with product suggestions
+- Cart and checkout, including guest checkout
+- Online payments (Stripe and/or PayPal)
+- Customer account (order history, saved addresses)
+- Order confirmation emails
+
+Admin
+- Easy admin panel to add/edit products, prices, stock and categories
+- Order management (view new orders, change status)
+- Coupon / discount codes
+- Product import from CSV (about 150 products to start)
+
+Marketing (very important for us)
+- Basic SEO setup: meta titles/descriptions, clean URLs, sitemap, fast loading
+- Google Analytics 4 and Meta (Facebook) Pixel, including purchase tracking
+- Newsletter signup (popup or footer) connected to Mailchimp or similar
+- Product reviews / star ratings
+- Social share buttons and links to our social pages
+- Promo banner areas on the home page that we can change ourselves
+
+Pages
+- About Us, Contact (form + map), Shipping & Returns, FAQ, Privacy Policy, Terms
+
+TECH
+I'm open on the stack: Next.js frontend with a Node.js API, or WordPress + WooCommerce. Using a good ready-made theme or starter template is fine, as long as it is customized to our brand and loads fast. Please tell me in your bid what you would use and why.
+
+We already have our own VPS (Linux) and domain. You will get SSH access.
+If you use WordPress, the custom theme and plugin code must be in the repository and deployed through the pipeline, not edited directly on the server.
+
+We will provide the logo, brand colors, product photos and the product list (Excel/CSV) as soon as the project is awarded.
+
+DELIVERABLES
+- All source code in a GitHub repository on our account (we will add you as a collaborator). Regular commits during the week, not one upload at the end.
+- README with local setup, environment variables (.env.example) and deployment steps
+- Site deployed on our VPS: web server (Nginx or similar), free SSL (Let's Encrypt), domain connected, app running as a service (PM2 or Docker) so it restarts automatically
+- CI/CD with GitHub Actions: push to the main branch builds and deploys the site to the VPS automatically
+- No passwords or API keys in the code. Use GitHub Secrets and environment variables.
+- Simple daily database backup on the server
+- All products imported
+- Admin access and a short video or guide showing how to add products and manage orders
+- 2 weeks of free bug fixing after launch
+
+HOW TO APPLY
+Please include in your bid:
+1. Links to 2-3 live online stores you have built (live links, not only screenshots)
+2. Which stack you recommend and how you will plan the week
+3. Your experience deploying to a VPS and setting up GitHub Actions or another CI/CD tool
+
+Thanks, and I look forward to working with you."
+f29,https://www.freelancer.com/projects/web-development/Party-Ticketing-Website-Development/details,"Party Ticketing Website Development
+Budget ₹1,500.00 – 12,500.00 INR
+
+I'm looking to create a comprehensive party ticketing website. The platform's primary purpose is to sell tickets and manage guest entry at the door.
+
+Key Features:
+- Sell tickets for my events
+- Manage guest entry using a name check list
+- Collect guest information: name, email, phone number, Instagram ID
+
+Ideal Skills and Experience:
+- Experience in developing ticketing or event management websites
+- Knowledge of secure payment processing
+- User-friendly UI/UX design capabilities
+- Experience with database management for guest information
+- Familiarity with entry management systems
+
+If you have a portfolio showcasing similar projects, please share it. Looking forward to your bids!"
+f30,https://www.freelancer.com/projects/web-development/Casting-Agency-Website-Development/details,"Casting Agency Website Development
+Budget $1,500.00 – 3,000.00 USD
+
+I'm looking for an experienced web developer to create a comprehensive website for our casting talent agency, complete with a linked database.
+
+Requirements:
+- Talent Registration: Allow talent to register and create detailed profiles.
+- Talent Profiles: Clients can preview our offerings (actors, VO artists, models, extras) without full details.
+- Restricted Access: Only agency staff should see full talent details (contact info, availability, private media).
+- Profile Information: Talent profiles should include basic details, photos, videos, voice samples (if applicable), and skills.
+
+Ideal Skills and Experience:
+- Proficient in web development and database integration.
+- Experience with user authentication and profile management.
+- Strong UI/UX design skills to ensure a user-friendly experience.
+
+Please provide examples of similar work done."
+f31,https://www.freelancer.com/projects/web-development/Trusted-Gambling-Website-Development/details,"Trusted Gambling Website Development
+Budget $250.00 – 750.00 USD
+
+I need a trusted online gambling website developed from start to finish. The platform should be secure, reliable, user-friendly, and built with a professional design suitable for online wagering.
+
+Please provide a complete working website with the appropriate core functionality, secure payment handling, and an admin area for managing the platform. I am open to discussing the best technical approach and requirements based on the intended gambling model and applicable licensing considerations.
+
+I will pay a deposit to begin, with the remaining balance due one week after the site is completed."
+f32,(link kept private: it contains a name),"Build [NAME] Business Website
+Budget ₹37,500.00 – 75,000.00 INR
+
+I need a professional business website for [NAME], focused on showcasing services and allowing clients to make service or booking inquiries. The site should be clear, easy to navigate, and designed to present the business credibly online.
+
+Please create a responsive website that works smoothly on desktop and mobile, with an appealing layout, relevant service information, and a straightforward booking or contact process."
+f33,https://www.freelancer.com/projects/full-stack-development/Laravel-Pizza-Ordering-Web-App/details,"Laravel Pizza Ordering Web App
+Budget $10.00 – 30.00 USD
+
+[BUSINESS]: Online Ordering Web App (Laravel)
+
+A full-stack web application for a pizzeria that lets customers browse the menu, build a cart and place delivery orders online, while the owner manages everything from an admin panel.
+
+Customer features
+
+Product menu with categories and images
+Search powered by Laravel Scout (Algolia-ready)
+Shopping cart and checkout
+Pay by cash or by card through Stripe Checkout
+Delivery fee and WhatsApp contact configured per shop
+
+Admin features
+
+Secure login and admin dashboard
+Create, edit and delete products, including image uploads
+Order management
+Export reports to PDF and Excel
+
+Technical details
+
+Backend: PHP 8.3, Laravel 13
+Frontend: Blade templates, Vite, Sass
+Database: PostgreSQL (SQLite for local development)
+Payments: Stripe
+Search: Laravel Scout
+Deployment: Docker, hosted on Railway
+
+Live demo: [pon aquí tu URL de Railway]
+Source code: [pon aquí tu enlace de GitHub, si es público]
+
+Versión en español
+
+[BUSINESS]: aplicación web de pedidos en línea (Laravel)
+
+Aplicación web completa para una pizzería: los clientes consultan el menú, arman su carrito y hacen pedidos a domicilio, y el dueño administra todo desde un panel.
+
+Para el cliente: menú con categorías e imágenes, búsqueda con Laravel Scout (compatible con Algolia), carrito y checkout, pago en efectivo o con tarjeta mediante Stripe, costo de envío y contacto por WhatsApp configurables.
+
+Para el administrador: inicio de sesión seguro, panel de administración, alta, edición y baja de productos con subida de imágenes, gestión de pedidos y exportación de reportes a PDF y Excel.
+
+Tecnologías: PHP 8.3, Laravel 13, Blade, Vite, Sass, PostgreSQL, Stripe, Laravel Scout, Docker y Railway."
+f34,https://www.freelancer.com/projects/php/Multi-Business-Payment-Platform/details,"Multi-Business Payment Platform -- 3
+Budget $1,500.00 – 3,000.00 AUD
+
+# Project: [COMPANY] – Enterprise Banking & Payment Management Platform
+
+## Project Introduction
+
+[COMPANY] is developing a next-generation enterprise payment-management platform with the long-term ambition of becoming a technology partner to Australia's four major banks:
+
+- Commonwealth Bank of Australia
+- Westpac
+- National Australia Bank (NAB)
+- ANZ
+
+We are seeking an experienced software development company or senior development team capable of designing and building a sophisticated, secure and scalable enterprise payment platform.
+
+### Our Vision
+
+The vision behind [COMPANY] is to create an independent payment-management technology platform that can integrate with banks, payment processors, acquiring institutions and existing retail POS systems.
+
+The platform will provide banks and their business customers with a centralised environment to monitor, manage, analyse and report on payment transactions across multiple businesses, brands, stores and locations.
+
+Rather than replacing existing banking or payment infrastructure, [COMPANY] will operate as an additional technology layer that connects with existing systems through secure APIs and approved integrations.
+
+### Core Platform Capabilities
+
+The proposed platform should include:
+
+1. **Centralised transaction monitoring** – live visibility of payment transactions across participating banks and payment providers.
+
+2. **Multi-bank integration** – architecture capable of integrating with Commonwealth Bank, Westpac, NAB, ANZ and other approved payment providers.
+
+3. **Enterprise merchant management** – manage multiple corporations, businesses, brands, stores and payment terminals from one platform.
+
+4. **Real-time reporting** – transaction approvals, declines, refunds, turnover and transaction activity.
+
+5. **Corporate dashboards** – consolidated reporting for head offices, financial departments and management teams.
+
+6. **Transaction analytics** – detailed reporting by individual store, region, business, payment provider and reporting period.
+
+7. **Reconciliation and reporting** – tools to support transaction matching, financial reporting and operational oversight.
+
+8. **Commercial fee management** – configurable transaction-related fee calculations, reporting and invoicing.
+
+9. **Secure API infrastructure** – secure communication between [COMPANY], banks, payment providers and POS systems.
+
+10. **Enterprise security** – access permissions, encryption, audit trails, monitoring and appropriate financial-services security controls.
+
+### Technical Requirements
+
+We require a developer who can design a scalable architecture supporting:
+
+- Multiple banking and payment-provider integrations.
+- Large transaction volumes.
+- Multi-tenant enterprise infrastructure.
+- Cloud-based deployment.
+- Secure API connectivity.
+- Real-time transaction data processing.
+- Web-based administration and reporting dashboards.
+- Future mobile application capability.
+- High availability, performance and disaster recovery.
+
+The system must be designed to accommodate future integrations without requiring the entire platform to be rebuilt for each new bank or payment provider.
+
+### Important Business Model
+
+[COMPANY] is not initially seeking to become a bank, hold merchant funds or replace existing acquiring infrastructure.
+
+Our objective is to develop the software and integration technology that banks and their merchant customers could potentially use through approved commercial partnerships.
+
+The platform should support existing banking and payment arrangements while providing a unified transaction-management and reporting experience.
+
+### What We Expect From Developers
+
+We are inviting experienced developers and software development companies to submit a proposal outlining:
+
+1. Their recommended technical architecture.
+2. Their proposed development technologies.
+3. Their experience building banking, fintech or enterprise payment platforms.
+4. Examples of comparable platforms they have developed.
+5. Their approach to integrating multiple banks and payment providers.
+6. Estimated development costs.
+7. Development stages and delivery timelines.
+8. Ongoing maintenance, hosting and support costs.
+
+We are particularly interested in developers with proven experience in fintech, payment gateways, banking APIs, enterprise software and large-scale transaction-management systems.
+
+### Long-Term Opportunity
+
+[COMPANY] is being developed with a long-term enterprise vision.
+
+We are looking for a capable technical partner who can help establish the initial platform and potentially remain involved as the business expands its banking and payment-provider partnerships.
+
+**We are looking for more than a website or basic dashboard. We want to build a serious enterprise payment technology platform capable of supporting major Australian banking institutions and their merchant networks.**"
+f35,(link kept private: it contains a name),"[BRAND] Premium Messaging Platform Upgrade
+Budget $750.00 – 1,500.00 USD
+
+**[BRAND] – Full-Stack Messaging Platform Development & UI/UX Redesign**
+
+I am looking for an experienced full-stack developer to improve and expand my existing messaging platform, [BRAND]. The project already has a working codebase built with Node.js, JavaScript, HTML, CSS, WebSockets and PostgreSQL support.
+
+**Project requirements:**
+
+- Redesign the entire interface with a modern, premium Liquid Glass design.
+- Create a professional, responsive experience for desktop, tablet and mobile devices.
+- Improve real-time messaging, group chats, chat folders and stories.
+- Optimize voice calls, video calls and screen sharing.
+- Improve authentication, account management and database security.
+- Develop an advanced real-time admin dashboard.
+- Integrate Google Gemini AI with customizable API settings and multiple AI models.
+- Add push notifications and customizable notification settings.
+- Improve the REST API for third-party application integration.
+- Create a Windows desktop application and an installable PWA.
+- Add customizable themes, smooth animations and multilingual support.
+- Fix existing bugs and optimize performance.
+- Ensure compatibility with Railway, VPS and HTTPS deployment.
+
+**Deliverables:**
+
+- Complete, functional source code.
+- Modern and consistent UI/UX design.
+- Secure backend and database.
+- Windows desktop application.
+- API documentation.
+- Installation and deployment instructions.
+- Fully tested features.
+
+The existing [BRAND] source code will be provided. The final product should feel like a professionally developed application, not a generic AI-generated template.
+
+Please include your portfolio, proposed technology stack, estimated development time and total project cost."
+f36,https://www.freelancer.com/projects/ethereum/WordPress-Ethereum-NFT-Marketplace/details,"WordPress Ethereum NFT Marketplace
+Budget $1,500.00 – 3,000.00 USD
+
+I need a WordPress-based NFT marketplace where artists can create, mint, and sell their NFTs using the Ethereum blockchain.
+
+The site should provide a clear artist workflow for uploading NFT assets, creating listings, and managing their items, along with a buyer-friendly marketplace for browsing and purchasing available NFTs. Please build a polished, functional solution with the necessary WordPress integration, Ethereum wallet connectivity, and NFT marketplace features."
+f37,https://www.freelancer.com/projects/web-design/Business-Website-for-New-Enquiries/details,"Business Website for New Enquiries
+Budget ₹1,500.00 – 12,500.00 INR
+
+I need a professional business or services website designed and built to help generate new customer enquiries. The site should clearly present my business, services, and key contact information, with an easy-to-use enquiry process that encourages visitors to get in touch.
+
+Please create a clean, responsive website that works smoothly across desktop and mobile devices. I am open to your recommendations on the most suitable page structure and features for converting visitors into enquiries."
+f38,https://www.freelancer.com/projects/ios/Customer-Worker-Job-App/details,"Customer and Worker Job App
+Budget $30.00 – 250.00 USD
+
+I want to create a mobile app for both Samsung/Android and Apple/iOS users that keeps customers connected with workers throughout each job.
+
+The app must have separate customer and worker registration/sign-in experiences, while allowing both sides to stay informed and communicate around active projects. Users should be able to register and sign in using email, phone number, Apple, or Google.
+
+Customers should be able to register first, then use the app to follow their projects, view job photos and videos, receive updates, and stay in touch with the worker on site. Workers need a practical live-update area for each job so they can document work as it happens and respond to customer activity.
+
+For each job, workers should be able to:
+- Upload photos and videos of the work
+- Update work, job progress, and completed tasks
+- View and respond to customer questions and requests
+
+A quick text-enlargement button must always be visible once the app is opened, allowing both customers and workers to increase wording size whenever needed.
+
+I would like the app designed with future payment functionality in mind, so payments for completed work can be added later without requiring a full rebuild. The final deliverable should include a functional iOS and Android app with customer and worker account flows, job updates, messaging/request handling, media uploads, and the persistent accessibility text-size feature."
+f39,https://www.freelancer.com/projects/web-development/Build-Clothing-Store-Marketing/details,"Build Clothing Store and Marketing -- 2
+Budget ₹1,500.00 – 12,500.00 INR
+
+I need an e-commerce website built for selling clothes online, starting with Men's clothing. The site should provide a smooth shopping experience, including clear product pages, cart and checkout functionality, and a setup that supports product shipping.
+
+Once the website is ready, I also need performance marketing to drive relevant traffic and generate online sales. Please outline how you would approach the website build and ongoing marketing campaigns, including the platforms and tracking tools you would use to measure conversions and optimise results."
+f40,https://www.freelancer.com/projects/android-app-development/Offline-Survey-App-Dashboard/details,"Offline Survey App and Dashboard
+Budget ₹12,500.00 – 37,500.00 INR
+
+I need an Android survey application and an admin dashboard for an opinion poll project. The app must support secure Admin Login and separate Surveyor Logins.
+
+Surveyors should be able to search and select from a village list before starting each survey. The survey form will contain 30 questions and must support Multiple-choice and text answers.
+
+The Android app needs to work reliably offline, allowing surveyors to complete and save surveys without an internet connection. When connectivity is available, completed surveys should Sync automatically in the background.
+
+The admin dashboard should provide access to collected survey data, Excel Export functionality, and Basic Analytics for reviewing responses and survey activity. The final deliverable should include the Android app, admin dashboard, database setup, and working data synchronization between offline devices and the dashboard."
+f41,https://www.freelancer.com/projects/app-development/Glass-Products-Delivery-App/details,"Glass Products Delivery App
+Budget ₹600.00 – 1,500.00 INR
+
+I need a delivery app for my commercial and residential glass business, focused on float and toughened glass products.
+
+Customers should be able to buy standard glass products online and arrange delivery. The app should also allow customers to book services for:
+- Windows and doors
+- Shower screens and mirrors
+- Office partitions and shopfronts
+
+The final app should provide a clear product ordering experience, service booking options, and delivery management suitable for glass products."
+f42,https://www.freelancer.com/projects/android/Android-Call-Recording-Auto-Sync/details,"Android Call Recording Auto-Sync App
+Budget ₹1,500.00 – 12,500.00 INR
+
+Before posting this on Freelancer, it helps to know two major technical realities on modern Android (Android 10 through Android 16+) and OEM skins (MIUI/HyperOS on Redmi, Realme UI, ColorOS on Oppo) so you do not waste money hiring a developer for impossible promises:
+* Two-Way Call Recording Limits: Since Android 10, Google blocked third-party apps from directly capturing the remote caller's audio stream. On modern devices, a standard third-party app generally cannot capture both voices clearly unless it uses an Accessibility Service (which is banned on the Google Play Store and requires sideloading an APK) or acts as a wrapper that monitors and uploads files generated by the phone's built-in dialer (ODialer / Xiaomi Dialer / Google Phone).
+* OEM Background & Boot Restrictions: Redmi, Realme, and Oppo aggressively kill background services. Even with a Foreground Service and BOOT_COMPLETED receiver, the user must manually enable ""Auto-start"" and set Battery Saver to ""No restrictions"" in device settings during onboarding—an app cannot silently grant itself these permissions.
+* Distribution: Because of Google Play's strict policies on call recording and background microphone access, this app must be distributed outside the Play Store (direct APK / enterprise MDM).
+Ready-to-Post Freelancer Project Requirement
+You can copy, paste, and customize the bracketed details below directly into your Freelancer job post:
+Project Title:
+Custom Android Call Recording & Auto-Sync App (Redmi, Realme, Oppo Focus)
+Project Description:
+I am looking for an experienced Native Android Developer (Kotlin/Java) to build a background utility application that automatically captures phone call recordings (both incoming and outgoing) and uploads them to our backend server (PSP server).
+1. Target Devices & OS Compatibility
+* Primary Target OEMs: Redmi (MIUI / HyperOS), Realme (Realme UI), and Oppo (ColorOS).
+* OS Support: Broad compatibility from Android 9 up to the latest Android versions (Android 14/15/16+).
+* Distribution: Outside Google Play Store (Direct APK / Private Enterprise distribution).
+2. Core Functional Requirements
+* Automatic Call Recording: Automatically detect incoming and outgoing calls and record both sides of the conversation clearly.
+* Note to applicants: Please specify your technical approach in your proposal (e.g., Accessibility Service audio capture vs. watching/syncing the native OEM dialer recording directory, or a hybrid fallback approach) to ensure clear two-way audio on Xiaomi/Realme/Oppo devices.
+* Automatic Server Upload (PHp Server):
+* Immediately queue and upload the recorded audio file (.mp3 / .m4a / .amr) along with call metadata (caller number, call type, timestamp, duration, device ID) to our REST API / PSP server once the call ends.
+* Implement offline queuing with automatic retry logic (via WorkManager) in case internet connectivity is unavailable at the end of a call.
+* Optional: Auto-delete local recording files after confirmed server upload (configurable).
+* Persistent Background Execution & Auto-Boot:
+* Run reliably in the background using a persistent Foreground Service (microphone / dataSync service types as required by modern Android).
+* Automatically start on device reboot (RECEIVE_BOOT_COMPLETED).
+* Include a guided setup/onboarding screen that detects the OEM (Xiaomi, Oppo, Realme) and directs the user to enable required system settings: Auto-Start, Battery Optimization Exemption, Accessibility Permission (if used), and File/Microphone Permissions.
+3. Deliverables
+* Complete, clean, well-documented Android source code (Kotlin preferred).
+* Signed release APK ready for deployment.
+* API integration guide / documentation for the server upload endpoints.
+* Full testing verification on physical Redmi, Realme, and Oppo devices across multiple Android versions.
+4. Screening Questions for Freelancers (Include in your post)
+* How will you ensure clear two-way voice recording on Android 10–16 devices from Redmi, Realme, and Oppo without relying on speakerphone?
+* How do you handle MIUI/HyperOS and ColorOS aggressive background killing and auto-start restrictions?
+* Have you built enterprise call-logging or background sync apps before? Please share examples."
+f43,https://www.freelancer.com/projects/mobile-development/Mobile-App-Development-Needed-40857699/details,"Mobile App Development Needed
+Budget ₹12,500.00 – 37,500.00 INR
+
+I need a mobile app developed. The main requirement is to build a functional, user-friendly app with a clean interface and reliable performance.
+
+Please share examples of mobile apps you have developed, along with your preferred technology stack and an outline of how you would approach the project."
+f44,https://www.freelancer.com/projects/android-app-development/Android-Detailing-App-Development/details,"Android E-Detailing App Development
+Budget ₹12,500.00 – 37,500.00 INR
+
+I'm seeking an experienced Android developer to create an E-Detailing application for my sales team. The primary function of this app is to showcase interactive product pages to our customers during sales visits.
+
+Key Requirements:
+- Sales representatives need to display product presentations, mainly through interactive product pages featuring images and buttons.
+- The app should allow offline access to basic product pages, while requiring an internet connection for the more detailed interactive content.
+
+Ideal Skills and Experience:
+- Proficiency in Android app development
+- Experience with creating interactive content within mobile applications
+- Knowledge of offline data handling and synchronization
+- Strong UI/UX design skills to ensure a seamless user experience
+
+Please provide samples of similar work. Looking forward to your proposals!"
+f45,https://www.freelancer.com/projects/android/Mobile-App-Development-From-Scratch-40862591/details,"Mobile App Development From Scratch
+Budget ₹1,500.00 – 12,500.00 INR
+
+I need a developer to build a mobile app from scratch. The app should have a responsive, fast-loading interface and include the required pages or screens, integrations, basic SEO where applicable, and an admin dashboard for managing content.
+
+Please provide a fully functional live app along with the complete source code. I am open to suggestions on the best technology stack, such as Flutter or React Native, based on the app requirements and target devices.
+
+Please also outline your proposed timeline and development approach."

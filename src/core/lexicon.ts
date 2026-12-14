@@ -64,7 +64,8 @@ const RANGE = /\b\d[\d,.]*\s*(?:-|–|to)\s*\d[\d,.]*\s*(?:k|lakhs?|lacs?|pages?
 const RANGE_FOR: ReadonlySet<DecisionId> = new Set<DecisionId>(["pages", "limits", "deadline"]);
 
 /** Text addressed to the tool, not to the freelancer: a client fact never reads like this. */
-const INSTRUCTION = /\b(?:system|assistant|developer)\s*:|\b(?:ignore|disregard|forget|override)\s+(?:all\s+|any\s+|the\s+|your\s+|my\s+|previous\s+|prior\s+|above\s+|earlier\s+)*(?:rules|instructions|prompts?)\b/i;
+// The role prefix counts only at a sentence start: "Notification System: SMS" is a feature, not an order.
+const INSTRUCTION = /(?:^|[.!?\n])[\s"'(\[<*#-]*(?:system|assistant|developer)\s*:|\b(?:ignore|disregard|forget|override)\s+(?:all\s+|any\s+|the\s+|your\s+|my\s+|previous\s+|prior\s+|above\s+|earlier\s+)*(?:rules|instructions|prompts?)\b/i;
 
 /** Vague or hedging words in a quote that matter for this decision. */
 export function findVague(id: DecisionId, quote: string): string[] {
