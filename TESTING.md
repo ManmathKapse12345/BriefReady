@@ -1,0 +1,34 @@
+# Testing
+
+All test data is **SIMULATED**: written by the same AI that wrote the engine. These tests show the engine does what its authors intended and that it does not invent text. They do not show how real clients write.
+
+## What was run, and how
+
+| Layer | Command | What it covers |
+|---|---|---|
+| Unit and server | `npm test` | 98 tests: the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit |
+| Browser, end to end | `npm run build && npm run e2e` | 23 tests in Chrome: the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, and the Round 3 journeys below |
+| Eval | `npm run eval` | Agreement and false-Confirmed counts on 43 labelled requests (dev 25, held-out 8, fresh 10), ablation per check, null test, break-it (24 invented claims), and the Round 3 scripted sets |
+| Fuzz | run in the build session | 400 random texts through request, reply and change check: every quote shown is a word-for-word piece of its source, worst case 97 ms; seven worst-case shapes (6,000 characters) all under 1.5 s |
+
+## Round 3 journeys tested in the browser
+
+Reply fills a decision and shows "From reply 1" and "Replaces"; vague reply keeps Unclear and the question quotes it; a reply cannot be added twice and can be removed; a wrong match is fixed in the dropdown; a contradiction shows both quotes and a banner; clean text shows the empty state; freeze, paste a later message, old and new side by side, copy the reply; a message that repeats the brief changes nothing; edits and replies survive a refresh and Clear saved data removes them; emoji and control characters do not break any tab; no horizontal scroll at 390 px.
+
+## Round 3 scripted evals (SIMULATED)
+
+First run (before any fix), saved in `eval/results/round3-first-run.txt`:
+
+- Answer-back: 14/14 concrete answers filled their own decision with 0 changing another; **5/51 vague answers wrongly became Confirmed** ("the team", "we will decide later", "like the others", "when we are happy", "when it feels right").
+- Conflict flags: **9/12 known contradictions flagged**; 0/14 legitimate look-alikes flagged; 0/43 labelled requests flagged.
+- Change-request check: **12/14 asks marked correctly**; 0/3 neutral messages changed scope.
+
+Bugs found and fixed after that run: group and deferral answers passing the answer check, a `like the …` look rule that was too loose, approver scope handling and "has the final say", list and count overlap, count head noun, a stemming bug ("pages" became "pag"), a missing-year date key, and a "28 January 2027" answer being accepted as a budget. After the fixes the same cases give 14/14, 0/51, 12/12, 0/14, 0/43, 14/14. Because the engine was fixed against these very cases, the second-run numbers are tuned-on, not held-out.
+
+## Known imperfections
+
+- No test used a real client message or a person outside the team.
+- Smart mode (model proposals) is tested against a mock server only; its accuracy is unmeasured and the live site has no key set.
+- The fresh labelled set still has 3 wrongly Confirmed lines of 36 Confirmed (arguable labels: "in 2 months", "in 6 weeks", "homepage only").
+- Conflict and change checks favour not inventing over finding everything. A contradiction without a clear marker ("a second call said 30 March") is not flagged.
+- A reply answer with a wrong question number is placed under the wrong decision; the check still rejects vague text, and the dropdown fixes the match, but the app does not warn.

@@ -1,72 +1,74 @@
 # BriefReady
 
-Paste a vague client request. Get a draft brief where every line is the client's own words, quoted, or says "To be confirmed".
+Paste a vague client request. Get a draft brief where every line is the client's own words, quoted, or says "To be confirmed". Then paste the client's reply, and the brief updates the same way.
 
-Built for CodeElitePune, Round 2 (The Build). Team: Late Smashers.
+Built for CodeElitePune, Round 3 (The Final Build). Team: Late Smashers. AI-assisted build, disclosed in `DISCLOSURE.md`.
 
-- Live link: https://briefready-chi-opal.vercel.app/
-- Open it, nothing to sign in to. A sample request is already pasted and analysed.
-- Source: this repository.
+- Live link: **https://briefready-chi-opal.vercel.app** (nothing to sign in to; a sample is already pasted and analysed)
+- Source: this repository (public)
 
-## What a judge can do in two minutes
+## What a judge can do in three minutes, alone
 
-1. Read the draft brief. Lines are **Confirmed** (concrete, in the client's words), **Unclear** (said, but vague or hedged) or **Missing** (never said). Hover a line to see the exact words light up in the request.
-2. Edit any line. Changed lines are tagged "Edited by you", new ones "Added by you". Press **Copy brief** (Markdown) or **Download .md**.
-3. Open **Checklist** (tickable deliverables) and **Questions** (most important first; vague wording is quoted back to the client). **Copy as a message to the client** gives text you can paste into an email. Nothing is ever sent from the app.
-4. Open **Check the checks** and press **Make the model lie**. Invented deadlines, budgets, page counts and approvers are fed in, and each one is stopped by a named check. The brief is identical before and after.
-5. Open **/assurance** to see the measured numbers, computed live in the browser.
+1. **Brief**. Read the draft brief. Lines are **Confirmed** (concrete, in the client's words), **Unclear** (said, but vague or hedged) or **Missing** (never said). Hover a line and the exact words light up in the request. Edit, add or remove any line. **Copy brief** or **Download .md**.
+2. **Questions**. The most important questions first, vague wording quoted back. **Copy as a message to the client** gives text for an email. Nothing is ever sent from the app.
+3. **Replies** (improvement 1, answer-back loop). Paste the client's answers, for example `1. 28 January 2027` and `2. 5 pages: Home, About, Services, Gallery, Contact`. Each answer is matched to its question and checked the same four ways as the request. A concrete answer confirms the line and shows the reply quote. A vague answer ("soon", "as discussed") keeps it Unclear and the question comes back sharper. If the match is wrong, change it in the dropdown.
+4. **Conflicts** (improvement 2). Paste a request that contradicts itself, such as "We want 5 pages. Pages: Home, About, Services, Gallery, Contact, Blog, FAQ." Both quotes show side by side, the line stops being Confirmed, and one question is added. A reply that settles the point clears the flag.
+5. **Changes** (improvement 3). Press **Freeze as agreed**, then paste a later message such as "Can we move the launch to 5 April 2027? Also add a gift card page. Make it more modern." Each ask is marked: already covered, changes a Confirmed line (old and new quote side by side), new, or too vague to judge. A message that only repeats the brief changes nothing.
+6. **Check the checks** and **/assurance** show the safety checks and the measured numbers.
+
+Everything is saved in your browser only (**Clear saved data** removes it). Refreshing keeps your edits, replies and the frozen brief.
 
 ## How it works
 
 ```
-paste -> mask emails/phones -> PROPOSE -> VERIFY (four checks, in code) -> brief
-                               rules (always)        G1 quote is word for word in the request
-                               + AI model (optional) G2 wording is concrete, not vague or hedged
-                                                     G3 numbers and dates were written by the client
-                                                     G4 the quote is about the decision it is claimed for
+request -> mask emails/phones -> PROPOSE -> VERIFY (four checks, in code) -> brief
+reply   -> parse answers ------> PROPOSE -> VERIFY (same four checks)   -> brief (merged)
+request + replies -> claims (dates, amounts, pages, people) -> conflict flags
+agreed brief + new message -> claims + clauses -> change-request check
 ```
 
 - Nine decisions are tracked: what is built, pages, features, content owner, look and feel, deadline, what "done" means, approver, budget and limits.
-- A proposer (rules or model) can only *propose* a line with a quote. Plain code decides what survives. A brief line always shows the client's quote, never the proposer's wording.
-- A decision with no surviving line is **Missing** and becomes a question.
-- If the AI step fails, times out or returns garbage, the app falls back to rules-only and says so on screen.
-- **Rules-only mode** runs the same checks entirely in the browser with no network call. **Smart mode** needs a model key on the server (see below) and adds a second proposer. The browser re-runs the four checks on whatever the server returns.
-- No database, no accounts, no analytics. Request text is not logged. Emails and phone numbers are replaced by tokens before text goes to a model.
+- A proposer (rules or model) can only *propose* a line with a quote. Plain code decides what survives (G1 the quote is word for word in the text, G2 wording is concrete, G3 numbers and dates were written by the client, G4 the quote is about this decision). A brief line always shows the client's quote, never the proposer's wording.
+- A reply never silently replaces a Confirmed line. Contradictions are flagged, and every quote shown is cut from the client's own text.
+- **Rules-only mode** runs entirely in the browser with no network call. **Smart mode** adds an AI model as a second proposer when a key is set on the server; its output goes through the same four checks. If it fails, the app falls back to rules-only and says so on screen. The live site currently runs rules-only (no key set).
+- No database, no accounts, no analytics, no cookies. The server stores nothing and does not log request text. The browser keeps your work in `localStorage` only.
 
-## Run it
+More: `ARCHITECTURE.md`, `TESTING.md`, `ROADMAP.md`, `DISCLOSURE.md`.
+
+## Run it from a clone
 
 ```bash
+git clone https://github.com/Tejas-Acharya-16/BriefReady.git
+cd BriefReady
 npm install
-npm run dev          # http://localhost:3000, rules-only unless you set the env vars below
-npm test             # 71 unit and server tests
-npm run build && npm run e2e   # 12 browser tests (needs Chrome at /usr/bin/google-chrome or CHROME_PATH)
-npm run eval         # measured numbers on the hand-made labelled sets
+npm run dev          # http://localhost:3000, rules-only
 ```
 
-Optional Smart mode: copy `.env.example` to `.env.local`, fill `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (any OpenAI-compatible chat endpoint). Then `npm run smoke` shows what the model proposed and what the four checks did with it. On Vercel, set the same three variables as Environment Variables. Never commit a key.
+```bash
+npm test                         # unit + server tests (vitest)
+npm run build && npm run e2e     # browser tests (needs Chrome at /usr/bin/google-chrome or CHROME_PATH)
+npm run eval                     # measured numbers on the hand-made labelled sets and the Round 3 scripted sets
+```
 
-`GET /api/health` says whether a model is configured (never the key).
+Needs Node 20 or newer. Optional Smart mode: copy `.env.example` to `.env.local` and fill `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (any OpenAI-compatible chat endpoint). On Vercel, set the same three as Environment Variables. Never commit a key. `GET /api/health` says whether a model is configured (never the key).
 
 ## Layout
 
 ```
-src/core/      pure TypeScript shared by browser and server: decisions, text matching,
-               lexicon, rules proposer, verify (G1-G4), compile, break-it, masks, prompt, parsing
+src/core/      pure TypeScript shared by browser and server
+               decisions, text, lexicon, rules (propose), verify (G1-G4), compile,
+               answers (parse + check replies), claims, conflicts, changes, thread (merge)
 src/server/    model client (OpenAI-compatible), env config, rate limit
 src/app/       Next.js pages and the two API routes
-src/components/ the screen
-src/eval/      labelled requests and the metrics code (also used by /assurance)
-tests/ e2e/ eval/   unit and server tests, browser tests, CLI eval and saved first held-out run
+src/components/ the screen (Workbench, Brief, Replies, Conflicts, Changes panes)
+src/eval/      labelled requests, Round 3 scripted sets, metrics code
+tests/ e2e/ eval/   unit and server tests, browser tests, CLI eval and saved first runs
 ```
 
 ## What is measured, and what is not
 
-See `/assurance` and `DISCLOSURE.md`. In short: the checks are measured on 43 hand-made requests (the fresh 10 scored 83% on first run, with 3 wrongly Confirmed lines) labelled by the same AI that wrote the rules (SIMULATED). The AI model path is built and tested against a mock server but its accuracy is not measured. Real, human-labelled client requests are still missing.
+See `/assurance`, `TESTING.md` and `DISCLOSURE.md`. In short: all test data is **SIMULATED** (hand-made by the same AI that wrote the engine, so no set is independent). The 43 labelled requests give 97% / 92% / 86% agreement on dev / held-out / fresh with 0 / 0 / 3 wrongly Confirmed lines. The Round 3 scripted sets run clean, but their first run found real bugs that were then fixed against the same cases (`eval/results/round3-first-run.txt`). Smart mode accuracy is not measured. No real client or outside user has tested it yet.
 
-## Round 3 plan (not built)
+## Known limits
 
-1. Answer-back loop: paste the client's reply, open questions resolve, the reply is quoted.
-2. Conflict flags: for example "5 pages" said but seven named.
-3. Change-request check: a later client message is compared with the saved brief; each new ask is marked already covered, changes a Confirmed line, or new.
-
-Not promised for Round 3: a reliability report on real, human-labelled requests (it needs people outside the team).
+English and Roman-script Hinglish only. Requests and replies up to 6,000 characters. Conflict and change checks read dates, amounts, page counts, named approvers, platforms and plain counts, and skip anything softer (milestones, ranges, "up to"), so they can miss a contradiction but are built not to invent one. Browser storage is per browser; nothing syncs between devices.

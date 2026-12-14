@@ -5,6 +5,7 @@ import { runBreakIt } from "@/core/analyze";
 import { SAMPLES } from "@/core/samples";
 import { DEV, FRESH, HELD_OUT, NOISE } from "@/eval/golden";
 import { CONFIGS, nullTest, pct, score, type Score } from "@/eval/metrics";
+import { runChangeEval, runConflictEval, runReplyEval, type ChangeRun, type ConflictRun, type ReplyRun } from "@/eval/round3";
 import { Button, Chip } from "./ui";
 
 type Result = {
@@ -15,6 +16,7 @@ type Result = {
   fresh: Score[];
   nul: ReturnType<typeof nullTest>;
   breakIt: { blocked: number; total: number; identical: boolean };
+  r3: { reply: ReplyRun; conflict: ConflictRun; change: ChangeRun };
 };
 
 function compute(): Result {
@@ -31,7 +33,7 @@ function compute(): Result {
     total += r.total;
     identical &&= r.identical;
   }
-  return { ms: Math.round(performance.now() - t0), at: new Date().toLocaleTimeString(), dev, held, fresh, nul: nullTest(NOISE), breakIt: { blocked, total, identical } };
+  return { ms: Math.round(performance.now() - t0), at: new Date().toLocaleTimeString(), dev, held, fresh, nul: nullTest(NOISE), breakIt: { blocked, total, identical }, r3: { reply: runReplyEval(), conflict: runConflictEval(), change: runChangeEval() } };
 }
 
 export function AssuranceRun() {
@@ -121,6 +123,28 @@ export function AssuranceRun() {
             return [c.name, String(d.falseConfirmed + h.falseConfirmed + f.falseConfirmed), `${d.inventedConfirmed + h.inventedConfirmed + f.inventedConfirmed} of ${d.inventedTotal + h.inventedTotal + f.inventedTotal}`, String(d.unsupportedLines + h.unsupportedLines + f.unsupportedLines)];
           })}
           testid="ablation"
+        />
+      </section>
+
+      <section aria-labelledby="r3-h" className="space-y-3">
+        <h2 id="r3-h" className="text-lg font-semibold">
+          Round 3: replies, contradictions, change requests <Chip tone="neutral">SIMULATED</Chip>
+        </h2>
+        <p className="max-w-[70ch] text-[14px] text-mute">
+          Scripted cases written by the same author as the engine, run live in your browser. The very first run found real bugs (5 of 51 vague answers wrongly Confirmed, 9 of 12 contradictions found, 12 of 14 change asks right). They were fixed against these same cases, so the numbers below are tuned-on. The first run is saved in <code className="quote">eval/results/round3-first-run.txt</code>.
+        </p>
+        <Table
+          head={["Check", "Result now", "What it means"]}
+          rows={[
+            ["Concrete answers fill their own decision", `${r.r3.reply.good.filled} of ${r.r3.reply.good.total} (numbered), ${r.r3.reply.labelled.filled} of ${r.r3.reply.labelled.total} (labelled)`, "No other decision changed"],
+            ["Vague or non-answers that became Confirmed", `${r.r3.reply.vague.confirmed} of ${r.r3.reply.vague.total}`, "Must be 0"],
+            ["Known contradictions flagged", `${r.r3.conflict.flagged.hit} of ${r.r3.conflict.flagged.total}`, "Both sides quoted"],
+            ["Legit look-alikes flagged", `${r.r3.conflict.legit.falseFlags} of ${r.r3.conflict.legit.total}`, "Milestones, ranges, “up to”, monthly costs"],
+            ["Labelled requests flagged", `${r.r3.conflict.labelled.falseFlags} of ${r.r3.conflict.labelled.total}`, "Must be 0"],
+            ["Change asks marked correctly", `${r.r3.change.right} of ${r.r3.change.expected}`, "Covered, changes, new, vague"],
+            ["Neutral messages that changed scope", `${r.r3.change.neutralFlags} of ${r.r3.change.neutralTotal}`, "Thanks, repeat of the brief"],
+          ]}
+          testid="round3-table"
         />
       </section>
 

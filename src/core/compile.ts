@@ -13,6 +13,10 @@ export type BriefLine = {
   vague: string[];
   reason: string;
   gates: GateResult[];
+  /** 0 is the client request, 1 and up are client replies. The span points into that text. */
+  doc: number;
+  /** What this decision said before a later reply replaced it. */
+  earlier?: { quote: string; doc: number; outcome: "confirmed" | "unclear" }[];
 };
 
 export type DecisionStatus = "confirmed" | "unclear" | "missing";
@@ -48,6 +52,7 @@ const MAX_QUESTIONS = 7;
 const DELIVERABLE_DECISIONS: DecisionId[] = ["deliverable", "pages", "features", "content"];
 
 const overlaps = (a: Span, b: Span) => a[0] < b[1] && b[0] < a[1];
+const docOf = (v: { doc?: number }) => v.doc ?? 0;
 
 /** Keeps verdicts that survived the gates, removes overlaps (the more cautious line wins). */
 export function selectLines(verdicts: Verdict[]): BriefLine[] {
@@ -55,7 +60,7 @@ export function selectLines(verdicts: Verdict[]): BriefLine[] {
   for (const v of verdicts) {
     if (v.outcome === "dropped" || !v.span) continue;
     const line: BriefLine = {
-      id: `l:${v.proposal.decision}:${v.span[0]}-${v.span[1]}`,
+      id: `l:${v.proposal.decision}:${docOf(v) > 0 ? `r${docOf(v)}:` : ""}${v.span[0]}-${v.span[1]}`,
       decision: v.proposal.decision,
       outcome: v.outcome,
       quote: v.quote,
@@ -64,11 +69,12 @@ export function selectLines(verdicts: Verdict[]): BriefLine[] {
       vague: v.vague,
       reason: v.reason,
       gates: v.gates,
+      doc: docOf(v),
     };
     // G3 alone demoted it: the quote is fine, only the proposer's claimed value was invented.
     // That says nothing against another proposer's reading of the same words, so it never overrides one.
     const claimOnly = v.removedValue !== undefined && v.vague.length === 0 && v.gap === null;
-    const clash = kept.findIndex((k) => k.decision === line.decision && overlaps(k.span, line.span));
+    const clash = kept.findIndex((k) => k.decision === line.decision && k.doc === line.doc && overlaps(k.span, line.span));
     if (clash === -1) {
       kept.push(line);
     } else if (!claimOnly && kept[clash]?.outcome === "confirmed" && line.outcome === "unclear") {
@@ -77,7 +83,7 @@ export function selectLines(verdicts: Verdict[]): BriefLine[] {
   }
   const perDecision: Partial<Record<DecisionId, number>> = {};
   return kept
-    .sort((a, b) => a.span[0] - b.span[0])
+    .sort((a, b) => a.doc - b.doc || a.span[0] - b.span[0])
     .filter((l) => {
       const n = (perDecision[l.decision] ?? 0) + 1;
       perDecision[l.decision] = n;
@@ -165,6 +171,10 @@ export type DocLine = {
   gates?: GateResult[];
   reason?: string;
   source?: ProposalSource;
+  /** 0 = client request, 1 and up = client reply. */
+  doc?: number;
+  /** What this said before a later reply replaced it. */
+  earlier?: { quote: string; doc: number }[];
 };
 
 export type Doc = {
@@ -187,10 +197,10 @@ export function toDoc(brief: Brief): Doc {
   return {
     confirmed: brief.lines
       .filter((l) => l.outcome === "confirmed")
-      .map((l) => mk(l.id, DECISIONS[l.decision].label, `“${l.quote}”`, { span: l.span, decision: l.decision, gates: l.gates, reason: l.reason, source: l.source })),
+      .map((l) => mk(l.id, DECISIONS[l.decision].label, `“${l.quote}”`, { span: l.span, decision: l.decision, gates: l.gates, reason: l.reason, source: l.source, doc: l.doc, earlier: l.earlier })),
     unclear: brief.lines
       .filter((l) => l.outcome === "unclear")
-      .map((l) => mk(l.id, DECISIONS[l.decision].label, `“${l.quote}”`, { span: l.span, decision: l.decision, gates: l.gates, reason: l.reason, source: l.source })),
+      .map((l) => mk(l.id, DECISIONS[l.decision].label, `“${l.quote}”`, { span: l.span, decision: l.decision, gates: l.gates, reason: l.reason, source: l.source, doc: l.doc, earlier: l.earlier })),
     missing: brief.missing.map((id) =>
       mk(`m-${id}`, DECISIONS[id].label, "Not in the request. To be confirmed with the client.", { decision: id }),
     ),
@@ -202,12 +212,12 @@ export function toDoc(brief: Brief): Doc {
 }
 
 export const isEdited = (l: DocLine) => !l.added && l.text !== l.original;
-const tag = (l: DocLine) => (l.added ? " (added by you)" : isEdited(l) ? " (edited by you)" : "");
+const tag = (l: DocLine) => `${l.doc ? ` (client reply ${l.doc})` : ""}${l.added ? " (added by you)" : isEdited(l) ? " (edited by you)" : ""}`;
 
 const bullets = (ls: DocLine[], empty: string, fmt: (l: DocLine) => string) =>
   ls.length ? ls.map(fmt).join("\n") : empty;
 
-export function docToMarkdown(doc: Doc, original: string): string {
+export function docToMarkdown(doc: Doc, original: string, replies: string[] = []): string {
   const quoted = original
     .trim()
     .split("\n")
@@ -235,6 +245,7 @@ export function docToMarkdown(doc: Doc, original: string): string {
     "## Original request",
     quoted,
     "",
+    ...replies.flatMap((r, i) => [`## Client reply ${i + 1}`, ...r.trim().split("\n").map((l) => `> ${l}`), ""]),
   ].join("\n");
 }
 

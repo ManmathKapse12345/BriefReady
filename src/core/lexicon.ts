@@ -77,11 +77,11 @@ export function findVague(id: DecisionId, quote: string): string[] {
   return [...found];
 }
 
-const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
-const WEEKDAY = "(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)";
-const NUMWORD = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)";
+export const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+export const WEEKDAY = "(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)";
+export const NUMWORD = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)";
 
-const DATE_RE = new RegExp(
+export const DATE_RE = new RegExp(
   [
     `\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH}\\b`,
     `\\b${MONTH}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?\\b`,
@@ -94,24 +94,24 @@ const DATE_RE = new RegExp(
   "i",
 );
 
-const PAGE_COUNT = new RegExp(`\\b(?:${NUMWORD}|single)[\\s-]*(?:pages?|screens?|slides?|sections?|views?|pager)\\b`, "i");
-const PAGE_NAMED = /\b(?:home|about|contact|pricing|services?|gallery|blog|faq|login|sign-?up|checkout|cart|products?|menu|careers|team|testimonials?|portfolio|booking|order)\s*(?:page|screen)s?\b/i;
-const NUMBERISH = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|hundred|thousand|lakhs?|crores?)\b/i;
-const TECH_LIMIT = /\b(?:must|only|has to|needs? to)\s+(?:use|work|run|be|support|integrate|load|open)\b|\b(?:wordpress|shopify|wix|react|next\.?js|php|laravel|django|flutter|android|ios|hosting|hosted|domain|gdpr|wcag|ssl|png|svg|pdf|mp4|jpe?g|existing (?:site|system|database|website))\b/i;
-const PROVIDER = /\b(?:main|hum|mai) (?:bhej|de|dunga|denge)\w*|\bbhej (?:dunga|denge|dungi)\b|\bfrom (?:us|me)\b|\bby (?:us|me)\b|\b(?:we|i|you|client|they|our team|my team)\s*(?:will|'ll|shall|can|are going to|have|already have|should)\b|\b(?:will|'ll)\s+(?:send|provide|share|give|write|supply|upload|create)\b|\bprovided by\b|\bwe have\b|\b(?:is|are) ready\b|\battached\b|\bwill be (?:sent|provided|shared)\b/i;
-const CONCRETE_LOOK = /\b(?:red|blue|green|yellow|orange|purple|pink|black|white|grey|gray|brown|gold|teal|navy|maroon|beige)\b|#[0-9a-f]{3,6}\b|\b(?:our|your|my|existing|attached)\s+(?:brand (?:colou?rs?|guidelines|book)|logo colou?rs?|style guide)\b|\blike (?:our|your|the|this|that|amazon|airbnb|instagram|apple|uber|zomato|swiggy|flipkart|notion|stripe)\b|https?:\/\//i;
-const ACCEPTANCE = /\baccept(?:ed|ance)\b|\bsign[- ]?off\b|\bapproved\b|\b(?:done|finished|complete|ready|success)\s+(?:when|if|means)\b|\d\s?(?:%|percent\b|users\b|orders\b|customers\b|bookings\b|leads\b|sales\b)|\bat least \d|\bwithin \d/i;
+export const PAGE_COUNT = new RegExp(`\\b(?:${NUMWORD}|single)[\\s-]*(?:pages?|screens?|slides?|sections?|views?|pager)\\b`, "i");
+export const PAGE_NAMED = /\b(?:home|about|contact|pricing|services?|gallery|blog|faq|login|sign-?up|checkout|cart|products?|menu|careers|team|testimonials?|portfolio|booking|order)\s*(?:page|screen)s?\b/i;
+export const NUMBERISH = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|hundred|thousand|lakhs?|crores?)\b/i;
+export const TECH_LIMIT = /\b(?:must|only|has to|needs? to)\s+(?:use|work|run|be|support|integrate|load|open)\b|\b(?:wordpress|shopify|wix|react|next\.?js|php|laravel|django|flutter|android|ios|hosting|hosted|domain|gdpr|wcag|ssl|png|svg|pdf|mp4|jpe?g|existing (?:site|system|database|website))\b/i;
+export const PROVIDER = /\b(?:main|hum|mai) (?:bhej|de|dunga|denge)\w*|\bbhej (?:dunga|denge|dungi)\b|\bfrom (?:us|me)\b|\bby (?:us|me)\b|\b(?:we|i|you|client|they|our team|my team)\s*(?:will|'ll|shall|can|are going to|have|already have|should)\b|\b(?:will|'ll)\s+(?:send|provide|share|give|write|supply|upload|create)\b|\bprovided by\b|\bwe have\b|\b(?:is|are) ready\b|\battached\b|\bwill be (?:sent|provided|shared)\b/i;
+export const CONCRETE_LOOK = /\b(?:red|blue|green|yellow|orange|purple|pink|black|white|grey|gray|brown|gold|teal|navy|maroon|beige)\b|#[0-9a-f]{3,6}\b|\b(?:our|your|my|existing|attached)\s+(?:brand (?:colou?rs?|guidelines|book)|logo colou?rs?|style guide)\b|\blike (?:our|your|the|this|that|amazon|airbnb|instagram|apple|uber|zomato|swiggy|flipkart|notion|stripe)\b|https?:\/\//i;
+export const ACCEPTANCE = /\baccept(?:ed|ance)\b|\bsign[- ]?off\b|\bapproved\b|\b(?:done|finished|complete|ready|success)\s+(?:when|if|means)\b|\d\s?(?:%|percent\b|users\b|orders\b|customers\b|bookings\b|leads\b|sales\b)|\bat least \d|\bwithin \d/i;
 const PICK_FINAL = "(?:pick|choose|select|finali[sz]e)s?\\b[^.!?]{0,20}\\bfinal\\b";
-const APPROVE_STRONG = new RegExp(`\\b(?:approv\\w*|sign(?:s|ed)?(?:\s+(?:it|this|that|them))?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker)\\b|\\b${PICK_FINAL}`, "i");
-const ROLE_REL = /\b(?:my|our|the)\s+(?:boss|manager|wife|husband|partner|director|board|ceo|cto|founders?|owner|client|father|mother|dad|mom|team|committee|principal|hod|professor)\b/i;
-const NAMED = /\b(?!(?:She|They|Someone|People|Everyone|It|He|We|You|Please|Then|Also|Maybe|Just|Kindly|Can|Could|Would|Should|Must|And|But|So|Make|Need|Want|Our|Your|The)\b)(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?[A-Z][a-z]{2,}(?:\s*\([^)]{1,30}\))?(?:\s+from\s+(?:our|my|the)\s+(?:side|team|end|company))?\s+(?:(?:will|has to|have to|must|needs to|is going to|should)\s+)?(?:approv(?:e|es|ed)|sign(?:s|ed)?(?:\s+(?:it|this|that|them))?\s+off|decid(?:e|es)|reviews?|checks?|looks?\s+at|gives?|(?:pick|choose|select|finali[sz]e)s?)\b/;
+export const APPROVE_STRONG = new RegExp(`\\b(?:approv\\w*|sign(?:s|ed)?(?:\\s+(?:it|this|that|them))?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker)\\b|\\b${PICK_FINAL}`, "i");
+export const ROLE_REL = /\b(?:my|our|the)\s+(?:boss|manager|wife|husband|partner|director|board|ceo|cto|founders?|owner|client|father|mother|dad|mom|team|committee|principal|hod|professor)\b/i;
+export const NAMED = /\b(?!(?:She|They|Someone|People|Everyone|It|He|We|You|Please|Then|Also|Maybe|Just|Kindly|Can|Could|Would|Should|Must|And|But|So|Make|Need|Want|Our|Your|The)\b)(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?[A-Z][a-z]{2,}(?:\s*\([^)]{1,30}\))?(?:\s+from\s+(?:our|my|the)\s+(?:side|team|end|company))?\s+(?:(?:will|has to|have to|must|needs to|is going to|should)\s+)?(?:approv(?:e|es|ed)|sign(?:s|ed)?(?:\s+(?:it|this|that|them))?\s+off|decid(?:e|es)|reviews?|checks?|looks?\s+at|gives?|(?:pick|choose|select|finali[sz]e)s?)\b/;
 
 /** A person or role is named as the one acting (my wife, our manager, Rahul will ...). */
 const FIRST_PERSON = /\bI\s*(?:\s+will|'ll|\s+shall|\s+have to|\s+must)\s+(?:approve|decide|sign\s+off|make the final|pick|choose|finali[sz]e)\b|\bI (?:decide|approve)\b/;
 export const hasRole = (q: string) => ROLE_REL.test(q) || NAMED.test(q) || FIRST_PERSON.test(q);
 
 const NOUN = "(?:web ?sites?|web ?apps?|mobile apps?|apps?|applications?|portals?|platforms?|software|tools?|systems?|chatbots?|bots?|sites?|stores?|shops?)";
-const TWO_OPTIONS = new RegExp(`\\b${NOUN}\\b\\s*(?:/|\\bor\\b)\\s*(?:an?\\s+)?${NOUN}\\b`, "i");
+export const TWO_OPTIONS = new RegExp(`\\b${NOUN}\\b\\s*(?:/|\\bor\\b)\\s*(?:an?\\s+)?${NOUN}\\b`, "i");
 
 export const hasDate = (q: string) => DATE_RE.test(q);
 
@@ -173,7 +173,7 @@ export const G4_DECISIONS: ReadonlySet<DecisionId> = new Set<DecisionId>([
 const REQUEST_VERB = "(?:needs?|wants?|build|make|create|develop|design|looking for|require|would like|wish|plan(?:ning)? to|get|set up|edit|write|shoot|prepare|produce|redesign|revamp|migrate|banwana|banana|banani)";
 const VERB_AFTER = "(?:chahiye|chahta (?:hoon|hu)|chahti (?:hoon|hu)|banwana hai|banana hai|banani hai)";
 const DEADLINE_SIGNAL = /\b(?:deadline|due|done|launch\w*|go[- ]live|live|ready|deliver\w*|need\w*|chahiye|tak|must|by|before|until|till|asap|urgent\w*|soon|jaldi|turant|quickly|immediately|start\w*|finish\w*|complete\w*)\b/i;
-const CONTENT_NOUN = /\b(?:photos?|images?|pictures?|logos?|copy|text|content|assets?|videos?|descriptions?)\b/i;
+export const CONTENT_NOUN = /\b(?:photos?|images?|pictures?|logos?|copy|text|content|assets?|videos?|descriptions?)\b/i;
 /** A line about when the CONTENT arrives is not the project deadline. */
 export const hasDeadlineSignal = (q: string) => DEADLINE_SIGNAL.test(q) && !CONTENT_NOUN.test(q);
 

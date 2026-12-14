@@ -9,6 +9,8 @@ import { Button } from "./ui";
 type Props = {
   text: string;
   onText: (t: string) => void;
+  /** Starts a new thread: used by the examples and "Paste your own". */
+  onReplace?: (t: string) => void;
   lines: BriefLine[];
   activeId: string | null;
   onActive: (id: string | null) => void;
@@ -16,7 +18,7 @@ type Props = {
   onEditing: (e: boolean) => void;
 };
 
-export function RequestPane({ text, onText, lines, activeId, onActive, editing, onEditing }: Props) {
+export function RequestPane({ text, onText, onReplace, lines, activeId, onActive, editing, onEditing }: Props) {
   const segs = useMemo(() => buildSegments(text, lines), [text, lines]);
   return (
     <section aria-labelledby="req-h" className="flex min-w-0 flex-col rounded-xl border border-line bg-paper shadow-[0_1px_0_rgba(22,33,58,.04)]">
@@ -36,7 +38,7 @@ export function RequestPane({ text, onText, lines, activeId, onActive, editing, 
             key={s.id}
             type="button"
             onClick={() => {
-              onText(s.text);
+              (onReplace ?? onText)(s.text);
               onEditing(false);
             }}
             className="rounded-full border border-line px-2.5 py-0.5 text-[13px] hover:bg-wash"
@@ -47,7 +49,7 @@ export function RequestPane({ text, onText, lines, activeId, onActive, editing, 
         <button
           type="button"
           onClick={() => {
-            onText("");
+            (onReplace ?? onText)("");
             onEditing(true);
           }}
           className="rounded-full border border-line px-2.5 py-0.5 text-[13px] text-mute hover:bg-wash"

@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { analyze } from "@/core/analyze";
+import { analyzeThread, type Reply } from "@/core/thread";
+import type { Frozen } from "@/core/changes";
+import type { DecisionId } from "@/core/decisions";
 import { docToMarkdown, toDoc, type Doc, type DocLine } from "@/core/compile";
 import { ProposalSchema, type Proposal } from "@/core/schema";
 import { SAMPLES } from "@/core/samples";
@@ -10,6 +13,7 @@ import { BreakItPane } from "./BreakItPane";
 import { BriefPane } from "./BriefPane";
 import { ChecklistPane, QuestionsPane } from "./ListPanes";
 import { RequestPane } from "./RequestPane";
+import { ChangesPane, ConflictsPane, RepliesPane } from "./ThreadPanes";
 import { Button, Chip, useCopy } from "./ui";
 
 type Mode = "smart" | "rules";
@@ -19,15 +23,21 @@ type Smart =
   | { status: "done"; model: string; proposed: number; kept: number; dropped: number; masked: number; ms: number }
   | { status: "fallback"; reason: string };
 
-type Tab = "brief" | "checklist" | "questions" | "check";
+type Tab = "brief" | "checklist" | "questions" | "replies" | "conflicts" | "changes" | "check";
 type Section = keyof Doc;
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: "brief", label: "Brief" },
-  { id: "checklist", label: "Checklist" },
-  { id: "questions", label: "Questions" },
-  { id: "check", label: "Check the checks" },
-];
+const STORE_KEY = "briefready:v2";
+type Saved = {
+  v: 2;
+  text: string;
+  replies: Reply[];
+  frozen: Frozen | null;
+  changeMsg: string;
+  edits: Record<string, string>;
+  removed: string[];
+  added: Record<string, DocLine[]>;
+  checked: string[];
+};
 
 const REASONS: Record<string, string> = {
   "not-configured": "No AI key is set on this deployment.",
@@ -49,7 +59,70 @@ export function Workbench() {
   const [removed, setRemoved] = useState<Set<string>>(new Set());
   const [added, setAdded] = useState<Record<string, DocLine[]>>({});
   const [checked, setChecked] = useState<Set<string>>(new Set());
+  const [replies, setReplies] = useState<Reply[]>([]);
+  const [frozen, setFrozen] = useState<Frozen | null>(null);
+  const [changeMsg, setChangeMsg] = useState("");
+  const [hydrated, setHydrated] = useState(false);
+  const [saveNote, setSaveNote] = useState<"saved" | "off" | "cleared">("saved");
+  const [confirmClear, setConfirmClear] = useState(false);
   const { copy, note } = useCopy();
+
+  // Load what this browser saved last time. Nothing is ever sent to a server.
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw) as Partial<Saved>;
+        if (d.v === 2 && typeof d.text === "string") {
+          setText(d.text);
+          setReplies(Array.isArray(d.replies) ? d.replies.filter((r) => typeof r?.text === "string" && Array.isArray(r.asked)).slice(0, 10) : []);
+          setFrozen(d.frozen && Array.isArray(d.frozen.docs) ? d.frozen : null);
+          setChangeMsg(typeof d.changeMsg === "string" ? d.changeMsg : "");
+          setEdits(d.edits && typeof d.edits === "object" ? d.edits : {});
+          setRemoved(new Set(Array.isArray(d.removed) ? d.removed : []));
+          setAdded(d.added && typeof d.added === "object" ? d.added : {});
+          setChecked(new Set(Array.isArray(d.checked) ? d.checked : []));
+        }
+      }
+    } catch {
+      setSaveNote("off");
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const t = window.setTimeout(() => {
+      try {
+        const data: Saved = { v: 2, text, replies, frozen, changeMsg, edits, removed: [...removed], added, checked: [...checked] };
+        window.localStorage.setItem(STORE_KEY, JSON.stringify(data));
+        setSaveNote("saved");
+      } catch {
+        setSaveNote("off");
+      }
+    }, 400);
+    return () => window.clearTimeout(t);
+  }, [hydrated, text, replies, frozen, changeMsg, edits, removed, added, checked]);
+
+  const clearAll = () => {
+    try {
+      window.localStorage.removeItem(STORE_KEY);
+    } catch {
+      /* storage may be blocked; the state below is cleared anyway */
+    }
+    setText(SAMPLES[0]!.text);
+    setReplies([]);
+    setFrozen(null);
+    setChangeMsg("");
+    setEdits({});
+    setRemoved(new Set());
+    setAdded({});
+    setChecked(new Set());
+    setExtras([]);
+    setSmart({ status: "idle" });
+    setConfirmClear(false);
+    setSaveNote("cleared");
+  };
 
   useEffect(() => {
     fetch("/api/health")
@@ -68,8 +141,23 @@ export function Workbench() {
     setSmart({ status: "idle" });
   }, []);
 
+  // A different request starts a different thread: replies and the frozen brief belong to the old one.
+  const replaceRequest = useCallback((t: string) => {
+    setText(t);
+    setExtras([]);
+    setSmart({ status: "idle" });
+    setReplies([]);
+    setFrozen(null);
+    setChangeMsg("");
+    setEdits({});
+    setRemoved(new Set());
+    setAdded({});
+    setChecked(new Set());
+  }, []);
+
   const deferred = useDeferredValue(text);
-  const analysis = useMemo(() => analyze(deferred, extras), [deferred, extras]);
+  const analysis = useMemo(() => analyzeThread({ request: deferred, replies }, extras), [deferred, replies, extras]);
+  const requestLines = useMemo(() => analysis.brief.lines.filter((l) => l.doc === 0), [analysis]);
 
   const doc = useMemo<Doc>(() => {
     const base = toDoc(analysis.brief);
@@ -80,6 +168,16 @@ export function Workbench() {
     }
     return out;
   }, [analysis, edits, removed, added]);
+
+  const askedNow = useMemo<(DecisionId | null)[]>(() => doc.questions.map((q) => q.decision ?? null), [doc]);
+  const onMap = (idx: number, key: string, to: DecisionId | "skip" | "auto") =>
+    setReplies((rs) =>
+      rs.map((r, i) => {
+        if (i !== idx) return r;
+        const { [key]: _old, ...rest } = r.overrides ?? {};
+        return { ...r, overrides: to === "auto" ? rest : { ...rest, [key]: to } };
+      }),
+    );
 
   const onEdit = (_s: Section, id: string, t: string) => setEdits((e) => ({ ...e, [id]: t }));
   const onReset = (_s: Section, id: string) =>
@@ -124,6 +222,15 @@ export function Workbench() {
   }
 
   const c = analysis.brief.counts;
+  const tabs: { id: Tab; label: string }[] = [
+    { id: "brief", label: "Brief" },
+    { id: "checklist", label: "Checklist" },
+    { id: "questions", label: "Questions" },
+    { id: "replies", label: `Replies${replies.length ? ` (${replies.length})` : ""}` },
+    { id: "conflicts", label: `Conflicts${analysis.conflicts.length ? ` (${analysis.conflicts.length})` : ""}` },
+    { id: "changes", label: "Changes" },
+    { id: "check", label: "Check the checks" },
+  ];
   const canSmart = mode === "smart" && llmReady === true && text.trim().length >= 10;
 
   return (
@@ -158,6 +265,23 @@ export function Workbench() {
               Rules only
             </button>
           </fieldset>
+          <span className="hidden items-center gap-2 text-[12px] text-mute sm:flex" role="status" data-testid="save-note">
+            {saveNote === "off" ? "Saving is off in this browser" : saveNote === "cleared" ? "Saved data cleared" : "Saved in this browser only"}
+          </span>
+          {confirmClear ? (
+            <span className="flex items-center gap-1">
+              <Button variant="primary" className="min-h-8 px-2.5" onClick={clearAll}>
+                Yes, clear it
+              </Button>
+              <Button variant="ghost" className="min-h-8 px-2.5" onClick={() => setConfirmClear(false)}>
+                Keep
+              </Button>
+            </span>
+          ) : (
+            <Button variant="ghost" className="min-h-8 px-2.5" onClick={() => setConfirmClear(true)}>
+              Clear saved data
+            </Button>
+          )}
           <Link href="/assurance" className="font-medium text-accent underline-offset-4 hover:underline">
             Assurance
           </Link>
@@ -187,7 +311,7 @@ export function Workbench() {
 
       <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div className="space-y-3 lg:sticky lg:top-4">
-          <RequestPane text={text} onText={changeText} lines={analysis.brief.lines} activeId={activeId} onActive={setActiveId} editing={editing} onEditing={setEditing} />
+          <RequestPane text={text} onText={changeText} onReplace={replaceRequest} lines={requestLines} activeId={activeId} onActive={setActiveId} editing={editing} onEditing={setEditing} />
           <div className="flex flex-wrap items-center gap-3">
             {mode === "smart" ? (
               <Button variant="primary" disabled={!canSmart || smart.status === "running"} onClick={runSmart}>
@@ -211,7 +335,7 @@ export function Workbench() {
             </span>
           </header>
           <div role="tablist" aria-label="Brief sections" className="flex gap-1 overflow-x-auto border-b border-line px-3 pt-2">
-            {TABS.map((t) => (
+            {tabs.map((t) => (
               <button
                 key={t.id}
                 role="tab"
@@ -228,14 +352,19 @@ export function Workbench() {
           <div id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="p-4">
             {tab === "brief" && (
               <div className="space-y-4">
+                {analysis.conflicts.length > 0 && (
+                  <button type="button" onClick={() => setTab("conflicts")} className="w-full rounded-md border border-[#d98d00] bg-warn-wash px-3 py-2 text-left text-[13px] text-warn" data-testid="conflict-banner">
+                    The client contradicts themselves in {analysis.conflicts.length} place{analysis.conflicts.length > 1 ? "s" : ""}. Those lines are not Confirmed. See Conflicts.
+                  </button>
+                )}
                 <BriefPane doc={doc} activeId={activeId} onActive={setActiveId} onEdit={onEdit} onReset={onReset} onRemove={onRemove} onAdd={onAdd} />
                 <div className="flex flex-wrap gap-2 border-t border-line pt-3">
-                  <Button variant="primary" onClick={() => copy(docToMarkdown(doc, text), "the brief")}>
+                  <Button variant="primary" onClick={() => copy(docToMarkdown(doc, text, replies.map((r) => r.text)), "the brief")}>
                     Copy brief
                   </Button>
                   <Button
                     onClick={() => {
-                      const blob = new Blob([docToMarkdown(doc, text)], { type: "text/markdown" });
+                      const blob = new Blob([docToMarkdown(doc, text, replies.map((r) => r.text))], { type: "text/markdown" });
                       const a = document.createElement("a");
                       a.href = URL.createObjectURL(blob);
                       a.download = "draft-brief.md";
@@ -267,6 +396,9 @@ export function Workbench() {
               />
             )}
             {tab === "questions" && <QuestionsPane doc={doc} onEdit={onEdit} onReset={onReset} onRemove={onRemove} onAdd={onAdd} onCopy={copy} />}
+            {tab === "replies" && <RepliesPane analysis={analysis} replies={replies} askedNow={askedNow} onAdd={(r) => setReplies((rs) => [...rs, r])} onRemove={(i) => setReplies((rs) => rs.filter((_, k) => k !== i))} onMap={onMap} />}
+            {tab === "conflicts" && <ConflictsPane conflicts={analysis.conflicts} onCopy={copy} />}
+            {tab === "changes" && <ChangesPane analysis={analysis} frozen={frozen} onFreeze={setFrozen} message={changeMsg} onMessage={setChangeMsg} onCopy={copy} />}
             {tab === "check" && <BreakItPane text={text} />}
           </div>
         </section>

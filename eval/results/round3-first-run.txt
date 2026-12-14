@@ -1,0 +1,67 @@
+{
+ "good": {
+  "total": 14,
+  "filled": 14,
+  "leaked": 0,
+  "misses": [],
+  "leaks": []
+ },
+ "vague": {
+  "total": 51,
+  "confirmed": 5,
+  "stillAsked": 41,
+  "confirmedList": [
+   "approver: the team",
+   "approver: we will decide later",
+   "look: like the others",
+   "done: when we are happy",
+   "done: when it feels right"
+  ]
+ },
+ "labelled": {
+  "total": 14,
+  "filled": 14
+ }
+}
+{
+ "flagged": {
+  "total": 12,
+  "hit": 9,
+  "misses": [
+   "x02 (pages)",
+   "x09 (approver)",
+   "x11 (count)"
+  ]
+ },
+ "legit": {
+  "total": 14,
+  "falseFlags": 0,
+  "list": []
+ },
+ "labelled": {
+  "total": 43,
+  "falseFlags": 0,
+  "list": []
+ },
+ "settled": {
+  "total": 12,
+  "stillFlagged": 0
+ }
+}
+{
+ "total": 16,
+ "expected": 14,
+ "right": 12,
+ "wrong": [
+  "c04: expected covered for “Contact”, got new",
+  "c08: expected changes for “Rahul”, got nothing"
+ ],
+ "neutralTotal": 3,
+ "neutralFlags": 0,
+ "neutralList": []
+}
+
+NOTE (written after the first run above): the cases were written before the first run and not changed afterwards.
+First-run failures were then fixed in the engine (answer gate for "the team"/"we will decide later"/"like the others"/"when we are happy",
+approver scope + "has the final say" pattern, list-span overlap, count head noun, a stemming bug "pages"->"pag"), and the same cases re-run.
+Because the engine was fixed against these very cases, the second-run numbers are tuned-on, not held-out. Treat the first run as the honest number.

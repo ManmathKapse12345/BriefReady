@@ -41,3 +41,24 @@ for (const s of SAMPLES) {
   console.log(`BREAK-IT ${s.id}: ${r.blocked}/${r.total} stopped, brief identical: ${r.identical}`);
 }
 console.log(`BREAK-IT total: ${blocked}/${total}`);
+
+// ---- Round 3: answer-back, conflict flags, change-request check (all SIMULATED, written by the engine's author) ----
+import { runChangeEval, runConflictEval, runReplyEval } from "../src/eval/round3";
+if (which === "all" || which === "round3") {
+  const r = runReplyEval();
+  console.log("\nROUND 3 · ANSWER-BACK LOOP  [SIMULATED]");
+  console.log(`  concrete answers (numbered): ${r.good.filled}/${r.good.total} filled their own decision, ${r.good.leaked} changed another decision`);
+  console.log(`  concrete answers (labelled): ${r.labelled.filled}/${r.labelled.total} filled their own decision`);
+  console.log(`  vague / non-answers: ${r.vague.confirmed}/${r.vague.total} became Confirmed, ${r.vague.stillOpen}/${r.vague.total} left the decision open`);
+  for (const m of [...r.good.misses, ...r.good.leaks, ...r.vague.confirmedList]) console.log("   MISS", m);
+  const c = runConflictEval();
+  console.log("ROUND 3 · CONFLICT FLAGS  [SIMULATED]");
+  console.log(`  known contradictions flagged: ${c.flagged.hit}/${c.flagged.total} ${c.flagged.misses.join(" ")}`);
+  console.log(`  legit look-alikes flagged: ${c.legit.falseFlags}/${c.legit.total} ${c.legit.list.join(" ")}`);
+  console.log(`  labelled requests (DEV+HELD-OUT+FRESH) flagged: ${c.labelled.falseFlags}/${c.labelled.total} ${c.labelled.list.join(" ")}`);
+  console.log(`  contradictions still flagged after a settling reply: ${c.settled.stillFlagged}/${c.settled.total}`);
+  const k = runChangeEval();
+  console.log("ROUND 3 · CHANGE-REQUEST CHECK  [SIMULATED]");
+  console.log(`  asks marked correctly: ${k.right}/${k.expected} ${k.wrong.join(" | ")}`);
+  console.log(`  neutral messages (thanks, repeat of the brief, no ask) that changed scope: ${k.neutralFlags}/${k.neutralTotal}`);
+}

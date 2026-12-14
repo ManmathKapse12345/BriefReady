@@ -14,7 +14,7 @@ export const LlmOutputSchema = z.object({
   items: z.array(z.unknown()).max(60),
 });
 
-export type ProposalSource = "rules" | "llm" | "breakit";
+export type ProposalSource = "rules" | "llm" | "breakit" | "reply";
 
 export type Proposal = z.infer<typeof ProposalSchema> & {
   source: ProposalSource;

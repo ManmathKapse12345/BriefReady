@@ -21,6 +21,8 @@ export type Verdict = {
   reason: string;
   /** G3: the claimed value that was thrown away. */
   removedValue?: string;
+  /** Which text the quote was cut from: 0 is the client request, 1 and up are client replies, in order. */
+  doc?: number;
 };
 
 export const QUOTE_MAX = 160;

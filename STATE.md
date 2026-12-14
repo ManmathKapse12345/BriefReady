@@ -1,21 +1,15 @@
-# State (Round 2)
+# State (Round 3)
 
-Deadline: Thu 10 Dec 2026 10:00 IST, strict. Submit well before.
+Deadline: Wed 16 Dec 2026 11:59 PM IST, no extension. Seat needs the leader's form AND the 399 rupee fee.
 
-## Done and verified (ran in this session)
-- Core engine, four checks, break-it, masks, parsing: `npm test` (71 passing)
-- Server route with mock model, fallback, rate limit, health: in `tests/server.test.ts`
-- Screen, assurance page: `npm run e2e` (12 passing, built app)
-- Labelled sets, eval CLI, saved first held-out run: `eval/results/heldout-first-run.txt`
+## Done and verified (ran in the build session)
+- Round 3 engine: answers, claims, conflicts, changes, thread. `npm test` (98 passing)
+- Screen: Replies, Conflicts, Changes tabs, saved-in-browser data. `npm run e2e` (23 passing, built app)
+- Scripted evals and first-run file: `eval/results/round3-first-run.txt`
+- Fuzz: 400 random texts, quote integrity holds, worst case 97 ms
 
-## Frozen
-- Rules were widened after the held-out run (on dev misses). `FRESH` was run once and saved; avoid further tuning on it.
-
-## Not done / needs the team leader
-- Deploy (needs "deploy ok"), live link
-- Model key as Vercel env var (never in chat) and one `npm run smoke` run to see the real model path
-- GitHub repo (the sandbox has no valid GitHub login): push the zip contents
-- Updated project PDF, submission text, team details, form link (posted in the official group)
-
-## Cut order if time runs out
-Polish, extra samples, print styles. Never cut: checks, rules-only mode, deployment, README, disclosure.
+## Needs the team leader
+- Submit the Round 3 form and pay the fee (only the leader can)
+- Model key as a Vercel env var if Smart mode is wanted (never in chat); until then the live site is rules-only
+- Open the live link and the repo in a private window; set the Drive PDF to Anyone with the link, Viewer
+- Exact team name, leader name and email as in Rounds 1 and 2; team member names and real contributions

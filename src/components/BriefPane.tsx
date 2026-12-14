@@ -87,6 +87,7 @@ function Row({
         <span className="text-[13px] font-semibold">{line.label}</span>
         {line.added && <Chip tone="neutral">Added by you</Chip>}
         {isEdited(line) && <Chip tone="neutral">Edited by you</Chip>}
+        {line.doc ? <Chip tone="neutral" title="This line comes from the client's reply, not the first request">From reply {line.doc}</Chip> : null}
         {line.source === "llm" && <Chip tone="neutral" title="Found by the AI, kept only because it passed the same checks">AI-found</Chip>}
         <span className="ml-auto flex gap-1">
           {isEdited(line) && (
@@ -106,6 +107,11 @@ function Row({
         onFocus={() => onActive(line.id)}
         onBlur={() => onActive(null)}
       />
+      {line.earlier && line.earlier.length > 0 && (
+        <p className="px-1.5 text-[13px] text-mute">
+          Replaces: {line.earlier.map((e) => `“${e.quote}”`).join(", ")}
+        </p>
+      )}
       {line.reason && line.gates && (
         <details className="mt-0.5 px-1.5 text-[13px]">
           <summary className="cursor-pointer text-mute hover:text-ink">{line.reason}</summary>

@@ -1,4 +1,4 @@
-# BriefReady: build spec (Round 2)
+# BriefReady: build spec (Rounds 2 and 3)
 
 Pitch line: paste a vague project request, get a draft brief where every line is the client's own words (quoted) or says "To be confirmed".
 
@@ -19,12 +19,16 @@ Pitch line: paste a vague project request, get a draft brief where every line is
   - G4 the quote is about the decision it is claimed for (applies to model output), else DROPPED.
 - A brief line shows the quote, never the model's paraphrase. Missing = a decision with no kept line.
 - Fail-closed: LLM down, slow, or malformed output means rules-only, said on screen. Nothing is invented.
-- Emails and phones are masked before any text leaves the browser. No database. No request bodies in logs.
+- Emails and phones are masked before any text leaves the browser. No database. No request bodies in logs. The browser keeps your work in localStorage only.
 
-## Out of scope in Round 2 (planned for Round 3)
-1. Answer-back loop (paste the client's reply, open slots resolve, reply quoted).
-2. Conflict flags ("5 pages" but 7 named).
-3. Change-request check (a later client message compared with the saved brief). The real-data reliability report is not promised for Round 3.
+## Round 3 (built)
+1. Answer-back loop: paste the client's reply; each answer is matched to its question (number, label, or typed), checked by the same four gates, and either confirms the line with the reply quote or keeps it Unclear and sharpens the question. A Confirmed line is never silently replaced.
+2. Conflict flags: two hard claims on the same point (dates, amounts, page count vs named pages, approvers with the same scope, platforms, counts) are shown side by side; the line is not Confirmed; one question is added. Soft wording (milestones, ranges, "up to", recurring costs) never conflicts.
+3. Change-request check: freeze the agreed brief, paste a later message; each ask is covered, changes a Confirmed line (old and new quote), new, or vague. Repeating the brief changes nothing.
+4. Hardening: edits, replies and the frozen brief survive a refresh (browser only, Clear saved data), duplicate and double actions are blocked, bad input shows empty states, phone width is clean.
+
+## Still out of scope
+Real-client reliability report, Smart mode accuracy, languages other than English and Roman-script Hinglish, sharing between devices. See ROADMAP.md.
 
 ## Labels used on screen and in docs
 MEASURED (ran, output seen), SIMULATED (hand-made data), PLANNED (not built), BUILT.
