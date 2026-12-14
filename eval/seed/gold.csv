@@ -1,0 +1,62 @@
+id,slot,stated,value,quote,vague
+s01,deliverable,true,website,website,false
+s01,deadline,true,quickly,quickly,true
+s01,design_style,true,modern,modern,true
+s02,deliverable,true,website,website for my bakery,false
+s02,pages,true,5,5 page,false
+s02,content,true,client sends photos and text,I will send all photos and text,false
+s02,budget,true,"₹15,000","Budget is ₹15,000",false
+s02,deadline,true,20 January,live by 20 January,false
+s02,platform,true,WordPress,use WordPress,false
+s02,audience_purpose,true,bakery in Pune,my bakery in Pune,false
+s03,deliverable,true,mobile app,an app for my gym,false
+s03,features,true,class booking and online payment,book classes and pay online,false
+s03,platform,true,Android and iPhone,Android and iPhone both,false
+s03,design_style,true,clean and professional,clean and professional,true
+s04,deliverable,true,landing page,landing page for our webinar,false
+s04,pages,true,1,Single page,false
+s04,features,true,registration form,a registration form,false
+s04,integrations,true,Mailchimp,connected to Mailchimp,false
+s04,content,true,client has the copy,We have the copy ready,false
+s04,done,true,live on domain and form works,Done when it's live on our domain webinar.ourbrand.in and the form works,false
+s04,hosting_domain,true,webinar.ourbrand.in,our domain webinar.ourbrand.in,false
+s04,budget,true,$300,Budget $300,false
+s05,deliverable,true,website,ek website chahiye,false
+s05,audience_purpose,true,clothing store,mere clothing store ke liye,false
+s05,deadline,true,jaldi,jaldi chahiye,true
+s05,features,true,product showcase,products dikhane hai,false
+s05,integrations,true,WhatsApp orders,whatsapp pe order lena hai,false
+s05,pages,true,10-12,10-12 pages,false
+s05,content,true,client sends photos,photos main dunga,false
+s06,deliverable,true,website redesign,old website redesigned,false
+s06,deadline,true,3 weeks,in 3 weeks,false
+s06,pages,true,8,Same 8 pages,false
+s06,design_style,true,like stripe.com,new look like stripe.com,false
+s06,content,true,existing content,Content stays the same,false
+s06,hosting_domain,true,GoDaddy,Hosting is on GoDaddy already,false
+s06,maintenance,true,monthly,monthly maintenance after launch,false
+s06,audience_purpose,true,CA firm,We are a CA firm,false
+s07,deliverable,true,portfolio website,portfolio website,false
+s07,pages,true,few,Few pages,true
+s07,design_style,true,nice,nice design,true
+s07,features,true,contact form and Instagram feed,contact form and Instagram feed,false
+s07,deadline,true,end of this month,Deadline end of this month,false
+s07,audience_purpose,true,photography portfolio,for my photography,false
+s08,deliverable,true,e-commerce site,E-commerce site,false
+s08,platform,true,Shopify,on Shopify,false
+s08,content,true,client uploads products,I will upload them myself,false
+s08,integrations,true,Razorpay,Payment via Razorpay,false
+s08,deadline,true,before Diwali,before Diwali,false
+s08,budget,true,25k,Budget 25k,false
+s08,audience_purpose,true,handmade candles,handmade candles,false
+s09,deliverable,true,fix WordPress site,fix my WordPress site,false
+s09,platform,true,WordPress,my WordPress site,false
+s09,deadline,true,Friday,by Friday,false
+s09,done,true,form emails arrive and homepage under 3 seconds,Done when form emails arrive and homepage loads under 3 seconds,false
+s10,deliverable,true,website,website for my clinic,false
+s10,design_style,true,simple,simple website,true
+s10,pages,true,some,some pages,true
+s10,features,true,doctors info and appointment booking,doctors info and appointment booking,false
+s10,deadline,true,ASAP,ASAP,true
+s10,content,true,client shares logo,Will share logo,false
+s10,audience_purpose,true,clinic,my clinic,false

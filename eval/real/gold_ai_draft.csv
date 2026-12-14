@@ -1,0 +1,259 @@
+id,slot,stated,value,quote,vague
+f01,deliverable,true,website,create a professional website,false
+f01,budget,true,"₹1,500–12,500","Budget ₹1,500 – 12,500 INR",false
+f01,audience_purpose,true,help people book therapy appointments,helping people book therapy appointments,false
+f01,features,true,"in-person, video and phone sessions","Options for in-person, video, and phone sessions",false
+f01,integrations,true,appointment booking,Appointment booking system,false
+f01,design_style,true,user-friendly,User-friendly interface for easy navigation,true
+f02,deliverable,true,secure website,"a new, secure website",false
+f02,budget,true,"₹12,500–37,500","Budget ₹12,500 – 37,500 INR",false
+f02,design_style,true,custom design,custom design,false
+f02,features,true,"reservations for rooms, rentals, venues","support reservations for rooms, rentals, or venues",false
+f02,integrations,true,"payment gateway, automated emails, WhatsApp","payment gateway integration, automated emails, WhatsApp integration",false
+f02,hosting_domain,true,"hosted independently, client owns domain",The website must be hosted independently,false
+f02,maintenance,true,options requested in quotation,include maintenance and technical support options,true
+f02,done,true,all credentials handed over,with all credentials provided upon completion,false
+f03,deliverable,true,e-commerce store,e-commerce store,false
+f03,budget,true,100-200 AUD,my budget is 100-200 aud,false
+f03,pages,true,5,"(Home, Shop/Products, About, Wholesale Inquiry, Contact)",false
+f03,content,true,"client provides product list, descriptions, pricing, photos","Product list, descriptions, pricing, and brand photos ready to provide",false
+f03,design_style,true,"luxury minimalist, black/white/cream/champagne/metallic",Clear luxury minimalist aesthetic,false
+f03,hosting_domain,true,existing Hosting.com account,existing Hosting.com account,false
+f03,integrations,true,payment gateway and Australian shipping,"payment gateway, and Australian shipping",false
+f03,audience_purpose,true,sell professional haircare and styling tools,professional haircare and styling tools,false
+f03,done,true,handover walkthrough so client can update products,quick handover/walkthrough,false
+f04,deliverable,true,design updates to existing site,design updates to my WordPress website,false
+f04,platform,true,WordPress,WordPress website,false
+f04,deadline,true,ASAP,ASAP,true
+f04,budget,true,$2–5 AUD per hour,Budget $2.00 – 5.00 AUD per hour,false
+f04,design_style,true,"refresh colours, fonts and visual style","refreshing the colors, fonts, and overall visual style",false
+f04,done,true,existing functionality and layout preserved,preserving its existing functionality and layout,false
+f05,deliverable,true,rebuild Kajabi site in WordPress,recreate an existing Kajabi site,false
+f05,budget,true,£500 fixed,"fixed price, £500",false
+f05,platform,true,"WordPress, Kadence child theme, block editor","Kadence theme with a child theme, using the standard block editor",false
+f05,hosting_domain,true,client buys hosting,I'll buy the hosting,false
+f05,design_style,true,match the existing design,"I love the design, so this is a rebuild, not a redesign",false
+f05,content,true,client moves most content,I'll move most of the content,false
+f05,integrations,true,Google Analytics 4,Existing Google Analytics 4 property connected,false
+f05,features,true,"reusable layouts for service, standard and legal pages","Reusable layouts for service, standard and legal pages",false
+f06,deliverable,true,browser-based social gaming platform,browser-based social gaming platform,false
+f06,platform,true,desktop and mobile browser,for desktop and mobile,false
+f06,budget,true,₹100–400 per hour,Budget ₹100.00 – 400.00 INR per hour,false
+f06,design_style,true,premium dark gaming UI,premium dark gaming UI,false
+f06,features,true,live matches against other players,live matches against other players,false
+f06,integrations,true,OTP authentication,OTP authentication,false
+f07,deliverable,true,website,build a professional website,false
+f07,platform,true,Shopify,Shopify developer,false
+f07,budget,true,$250–750,Budget $250.00 – 750.00 USD,false
+f07,design_style,true,"clean, modern, visually appealing","clean, modern, visually appealing",true
+f07,features,true,"services, portfolio and contact sections","dedicated sections for services, portfolio, and contact information",false
+f07,audience_purpose,true,graphic design and video editing business,my graphic design and video editing business,false
+f08,deliverable,true,fix mobile cart drawer scrolling,mobile mini cart (cart drawer) scrolling issue fixed,false
+f08,platform,true,Shopify,in Shopify,false
+f08,budget,true,$10–20,Budget $10.00 – 20.00 USD,false
+f08,done,true,checkout reachable on first visit without refresh,reach the checkout button without refreshing the page,false
+f09,deliverable,true,e-commerce website,e-commerce website,false
+f09,budget,true,€250–750,Budget €250.00 – 750.00 EUR,false
+f09,audience_purpose,true,sell physical products online,selling physical products online,false
+f09,features,true,browse products and add to cart,"browse products, add items to their cart",false
+f09,integrations,true,secure online payments,secure online payments,false
+f09,design_style,true,"professional, responsive","professional, responsive",true
+f10,deliverable,true,real estate company website,real estate company website,false
+f10,budget,true,"₹1,000–2,000","Budget ₹1,000.00 – 2,000.00 INR",false
+f10,design_style,true,"modern, attractive, premium","modern, attractive",true
+f10,audience_purpose,true,"customers buying, selling or renting property","customers looking to buy, sell, or rent properties",false
+f10,features,true,property search and filters,Advanced search and filters,false
+f10,integrations,true,WhatsApp and Google Maps,"WhatsApp integration, and Google Maps",false
+f10,done,true,source code and files handed over,Website source code and all necessary files must be handed over after completion,false
+f11,deliverable,true,not-for-profit website,not-for-profit website,false
+f11,budget,true,"€750–1,500","Budget €750.00 – 1,500.00 EUR",false
+f11,audience_purpose,true,share information about the organisation,share information about our organization and its work,false
+f11,features,true,sign-up to become a charter signatory,Sign-up option to become a signatory to our charter,false
+f12,deliverable,true,health and performance website,"a health, rehabilitation and human performance website",false
+f12,budget,true,$30–250,Budget $30.00 – 250.00 USD,false
+f12,content,true,"design, branding, content and graphics already prepared","The website design, branding, written content, graphics",false
+f12,deadline,true,1–2 weeks,Expected delivery: 1–2 weeks,false
+f12,integrations,true,Payhip for e-book sales,Payhip,false
+f12,hosting_domain,true,"configure hosting, domain, SSL","Configure hosting, domain, SSL",false
+f12,maintenance,true,30-day bug-fix support,30-day post-launch bug-fix support,false
+f12,design_style,true,"simple, attractive","simple, attractive",true
+f12,features,true,"enquiry forms for consultations, training, workshops","enquiry forms for personal consultations, training and workshops",false
+f12,done,true,"source code, ownership and handover instructions","provide source code, ownership and handover instructions",false
+f13,deliverable,true,lead management and telecalling CRM,Lead Management & Telecalling CRM,false
+f13,budget,true,"max ₹50,000","Maximum ₹50,000 (INR) for the complete project",false
+f13,features,true,"automatic lead allocation, follow-ups, tracking","Automatic lead allocation, follow-ups and performance tracking",false
+f13,integrations,true,virtual number and cloud telephony,Virtual number and cloud telephony integration,false
+f13,done,true,"source code, credentials and ownership transferred","complete source code, credentials and ownership access are transferred",false
+f14,deliverable,true,portfolio website,portfolio website,false
+f14,budget,true,"₹600–1,500","Budget ₹600.00 – 1,500.00 INR",false
+f14,audience_purpose,true,show creative work to potential clients,showcases my design and creative work to potential clients,false
+f14,design_style,true,visually engaging,visually engaging,true
+f14,features,true,easy for client to update,easy for me to update,false
+f15,deliverable,true,migrate pages from Thrive Architect to Avia,migrate an existing website away from Thrive Architect,false
+f15,platform,true,"WordPress, Enfold theme, Avia Layout Builder",Avia Layout Builder,false
+f15,budget,true,€30–250,Budget €30.00 – 250.00 EUR,false
+f15,design_style,true,recreate existing layouts,Recreate the existing layouts and designs as closely as possible,false
+f15,done,true,"Thrive removed, site looks and works the same",completely eliminate Thrive Architect from the existing website without changing its appearance or functionality,false
+f16,deliverable,true,company or service website,company or service website,false
+f16,budget,true,"₹1,000–4,000","Budget ₹1,000.00 – 4,000.00 INR",false
+f16,audience_purpose,true,present the business professionally,present the business professionally,true
+f17,deliverable,true,frontend for pharma synthesis data,website interface to display pharmaceutical synthesis information,false
+f17,budget,true,"₹12,500–37,500","Budget ₹12,500.00 – 37,500.00 INR",false
+f17,features,true,search by chemical structure or SMILES,enter a chemical structure or SMILES string,false
+f17,integrations,true,client's own backend,interact with my backend,false
+f18,deliverable,true,HR resume system,HR system,false
+f18,budget,true,₹100–400 per hour,Budget ₹100.00 – 400.00 INR per hour,false
+f18,features,true,search and filter resumes,search and filter those resumes,false
+f18,audience_purpose,true,HR team finds candidates,our HR team,false
+f19,deliverable,true,apparel shopfront website,shopfront website,false
+f19,budget,true,"₹12,500–37,500","Budget ₹12,500.00 – 37,500.00 INR",false
+f19,audience_purpose,true,sell products online,selling products online,false
+f19,features,true,size and colour options,choose size and color options,false
+f19,integrations,true,credit and debit card payments,credit and debit card payments,false
+f19,design_style,true,user-friendly and visually appealing,user-friendly and visually appealing,true
+f20,deliverable,true,"integrated digital ecosystem: website, portal, CRM, apps",integrated digital ecosystem,false
+f20,budget,true,"₹150,000–250,000","Budget ₹150,000.00 – 250,000.00 INR",false
+f20,features,true,membership management portal,Membership Management Portal,false
+f20,integrations,true,"SMS, email, OTP and push notifications","SMS, Email, OTP and Push Notifications",false
+f20,hosting_domain,true,cloud hosting,cloud hosting,false
+f20,design_style,true,"modern, responsive","Modern, responsive",true
+f20,platform,true,website plus Android and iOS apps,Android & iOS Applications,false
+f21,deliverable,true,global posting website,global posting website,false
+f21,budget,true,$250–750,Budget $250.00 – 750.00 USD,false
+f21,design_style,true,follow the client's demo,based on my demo,false
+f21,features,true,"posts visible 2 days, 7 days with enough engagement",Posts should automatically remain visible for 2 days by default,false
+f22,deliverable,true,30 landing pages,landing pages,false
+f22,pages,true,30,30 landing pages,false
+f22,budget,true,"$750–1,500 CAD","Budget $750.00 – 1,500.00 CAD",false
+f22,content,true,client provides text and images,Content (text and images) will be provided,false
+f22,design_style,true,same layout on every page,Use the same design layout for all pages,false
+f22,audience_purpose,true,"promote locations, services or campaigns","promote different locations, services, or campaigns",false
+f23,deliverable,true,technical optimisation of existing website,complete technical optimization of our website,false
+f23,budget,true,$10–30,Budget $10.00 – 30.00 USD,false
+f23,features,true,WebMCP tool registration,Implement WebMCP declarative tool registration,false
+f23,done,true,6/6 Agentic Browsing result,Target a 6/6 Agentic Browsing result,false
+f24,deliverable,true,school website,school website,false
+f24,budget,true,"₹12,500–37,500","Budget ₹12,500.00 – 37,500.00 INR",false
+f24,audience_purpose,true,share school news and events with the community,"share school news, events, and crucial information with our community",false
+f24,features,true,events calendar and term dates,Events calendar and term dates,false
+f24,content,true,school office staff update news and events,our school office staff to update news and events,false
+f24,design_style,true,"clean, professional","clean, professional look",true
+f24,platform,true,a user-friendly CMS,user-friendly content management systems,true
+f25,deliverable,true,catalog web portal,catalog web portal,false
+f25,budget,true,"₹1,500–12,500","Budget ₹1,500.00 – 12,500.00 INR",false
+f25,content,true,copied manually from the existing portal,copied manually from the existing portal,false
+f25,features,true,"items with name, description and images","name, description, and images",false
+f26,deliverable,true,Telegram message capture integration,Telegram API integration,false
+f26,budget,true,$30–250,Budget $30.00 – 250.00 USD,false
+f26,features,true,"save text, photos and files to a database","saves all message content in a database, including text, photos, and files",false
+f27,deliverable,true,Telegram food ordering bot,Telegram food ordering bot,false
+f27,budget,true,"₹1,500–12,500","Budget ₹1,500.00 – 12,500.00 INR",false
+f27,platform,true,Python or Node.js,Python or Node.js,true
+f27,integrations,true,official Swiggy or Zomato partner API,official Swiggy or Zomato partner API,false
+f27,features,true,shared carts,shared carts,false
+f27,design_style,true,"clean, simple","clean, simple",true
+f28,deliverable,true,online store,our own online store,false
+f28,budget,true,$150–300,Budget $150.00 – 300.00 USD,false
+f28,deadline,true,1 week,within 1 week,false
+f28,integrations,true,Stripe and/or PayPal,Stripe and/or PayPal,false
+f28,hosting_domain,true,client's own VPS and domain,We already have our own VPS (Linux) and domain,false
+f28,content,true,"client provides logo, colours, photos, product list","We will provide the logo, brand colors, product photos and the product list",false
+f28,maintenance,true,2 weeks free bug fixing,2 weeks of free bug fixing after launch,false
+f28,platform,true,Next.js + Node.js or WordPress + WooCommerce,"Next.js frontend with a Node.js API, or WordPress + WooCommerce",true
+f28,design_style,true,"clean, fast, mobile-friendly","clean, fast, mobile-friendly",true
+f28,features,true,coupon and discount codes,Coupon / discount codes,false
+f28,audience_purpose,true,"own marketing, no marketplace fees",run our own marketing campaigns and stop paying marketplace fees,false
+f29,deliverable,true,party ticketing website,party ticketing website,false
+f29,budget,true,"₹1,500–12,500","Budget ₹1,500.00 – 12,500.00 INR",false
+f29,audience_purpose,true,sell tickets and manage guest entry,sell tickets and manage guest entry at the door,false
+f29,features,true,guest entry check list,Manage guest entry using a name check list,false
+f30,deliverable,true,casting agency website with database,website for our casting talent agency,false
+f30,budget,true,"$1,500–3,000","Budget $1,500.00 – 3,000.00 USD",false
+f30,features,true,talent registration and profiles,Allow talent to register and create detailed profiles,false
+f30,audience_purpose,true,clients preview talent; staff see full details,Clients can preview our offerings,false
+f31,deliverable,true,online gambling website,online gambling website,false
+f31,budget,true,$250–750,Budget $250.00 – 750.00 USD,false
+f31,features,true,admin area,an admin area for managing the platform,false
+f31,integrations,true,secure payment handling,secure payment handling,false
+f31,design_style,true,professional,professional design,true
+f32,deliverable,true,business website,professional business website,false
+f32,budget,true,"₹37,500–75,000","Budget ₹37,500.00 – 75,000.00 INR",false
+f32,audience_purpose,true,"show services, take booking inquiries",showcasing services,false
+f32,integrations,true,booking or contact process,straightforward booking or contact process,false
+f32,design_style,true,appealing layout,appealing layout,true
+f33,deliverable,true,pizzeria online ordering web app,A full-stack web application for a pizzeria,false
+f33,budget,true,$10–30,Budget $10.00 – 30.00 USD,false
+f33,audience_purpose,true,"customers order delivery, owner manages from admin panel",place delivery orders online,false
+f33,features,true,"menu, search, cart and checkout; admin products, orders, PDF/Excel reports",Shopping cart and checkout,false
+f33,integrations,true,"Stripe card payments, Laravel Scout search, WhatsApp contact",Pay by cash or by card through Stripe Checkout,false
+f33,platform,true,"PHP 8.3, Laravel 13, Blade, PostgreSQL","Backend: PHP 8.3, Laravel 13",false
+f33,hosting_domain,true,Docker on Railway,"Deployment: Docker, hosted on Railway",false
+f34,deliverable,true,enterprise payment-management platform,enterprise payment-management platform,false
+f34,budget,true,"A$1,500–3,000","Budget $1,500.00 – 3,000.00 AUD",false
+f34,audience_purpose,true,banks and their business customers monitor and report on payments,provide banks and their business customers with a centralised environment,false
+f34,features,true,"transaction monitoring, merchant management, real-time reporting, dashboards, reconciliation, fee management",Centralised transaction monitoring,false
+f34,integrations,true,"multiple banks, payment providers and POS systems via APIs",Multi-bank integration,false
+f34,hosting_domain,true,cloud-based,Cloud-based deployment,false
+f35,deliverable,true,upgrade of an existing messaging platform,improve and expand my existing messaging platform,false
+f35,budget,true,"$750–1,500","Budget $750.00 – 1,500.00 USD",false
+f35,platform,true,"Node.js, JavaScript, WebSockets, PostgreSQL","built with Node.js, JavaScript, HTML, CSS, WebSockets and PostgreSQL support",false
+f35,design_style,true,"modern, premium Liquid Glass","modern, premium Liquid Glass design",false
+f35,features,true,"group chats, calls, admin dashboard, push notifications, themes, multilingual, desktop app, PWA",Add push notifications and customizable notification settings,false
+f35,integrations,true,Google Gemini AI,Integrate Google Gemini AI with customizable API settings and multiple AI models,false
+f35,hosting_domain,true,"Railway, VPS, HTTPS","Ensure compatibility with Railway, VPS and HTTPS deployment",false
+f35,done,true,"source code, Windows app, API docs, install instructions, tested features","Complete, functional source code",false
+f36,deliverable,true,WordPress NFT marketplace,WordPress-based NFT marketplace,false
+f36,budget,true,"$1,500–3,000","Budget $1,500.00 – 3,000.00 USD",false
+f36,platform,true,"WordPress, Ethereum blockchain",using the Ethereum blockchain,false
+f36,audience_purpose,true,"artists mint and sell NFTs, buyers browse and buy","artists can create, mint, and sell their NFTs",false
+f36,features,true,"artist uploads, listings, item management; buyer browsing and purchase","uploading NFT assets, creating listings, and managing their items",false
+f36,integrations,true,Ethereum wallet connection,Ethereum wallet connectivity,false
+f36,design_style,true,polished,polished,true
+f37,deliverable,true,business or services website,professional business or services website,false
+f37,budget,true,"₹1,500–12,500","Budget ₹1,500.00 – 12,500.00 INR",false
+f37,audience_purpose,true,generate new customer enquiries,help generate new customer enquiries,false
+f37,integrations,true,enquiry process,easy-to-use enquiry process,false
+f37,design_style,true,"clean, responsive","clean, responsive website",true
+f38,deliverable,true,mobile app for customers and workers,mobile app for both Samsung/Android and Apple/iOS users,false
+f38,budget,true,$30–250,Budget $30.00 – 250.00 USD,false
+f38,platform,true,Android and iOS,Samsung/Android and Apple/iOS,false
+f38,audience_purpose,true,keep customers and on-site workers connected during jobs,keeps customers connected with workers throughout each job,false
+f38,features,true,"separate sign-ups, job updates, photo/video uploads, messaging, always-visible text-size button",A quick text-enlargement button must always be visible,false
+f38,integrations,true,"sign-in with email, phone, Apple, Google","register and sign in using email, phone number, Apple, or Google",false
+f38,done,true,"working iOS and Android app with account flows, job updates, messaging, uploads, text-size feature",The final deliverable should include a functional iOS and Android app,false
+f39,deliverable,true,clothing e-commerce website,e-commerce website built for selling clothes online,false
+f39,budget,true,"₹1,500–12,500","Budget ₹1,500.00 – 12,500.00 INR",false
+f39,audience_purpose,true,sell men's clothing online,starting with Men's clothing,false
+f39,features,true,"product pages, cart and checkout, shipping",cart and checkout functionality,false
+f40,deliverable,true,Android survey app and admin dashboard,Android survey application and an admin dashboard,false
+f40,budget,true,"₹12,500–37,500","Budget ₹12,500.00 – 37,500.00 INR",false
+f40,platform,true,Android,The Android app needs to work reliably offline,false
+f40,audience_purpose,true,surveyors collecting opinion poll data,for an opinion poll project,false
+f40,features,true,"admin and surveyor logins, village list, 30-question form, offline save, auto sync, Excel export, basic analytics",complete and save surveys without an internet connection,false
+f40,done,true,"Android app, admin dashboard, database setup and working sync","The final deliverable should include the Android app, admin dashboard, database setup, and working data synchronization",false
+f41,deliverable,true,delivery app for a glass business,a delivery app for my commercial and residential glass business,false
+f41,budget,true,"₹600–1,500","Budget ₹600.00 – 1,500.00 INR",false
+f41,audience_purpose,true,customers buy glass products and arrange delivery,Customers should be able to buy standard glass products online and arrange delivery,false
+f41,features,true,"product ordering, service booking, delivery management","service booking options, and delivery management",false
+f42,deliverable,true,Android call recording and auto-upload app,build a background utility application that automatically captures phone call recordings,false
+f42,budget,true,"₹1,500–12,500","Budget ₹1,500.00 – 12,500.00 INR",false
+f42,platform,true,"native Android (Kotlin/Java), Android 9 to 16+, Redmi/Realme/Oppo",Broad compatibility from Android 9 up to the latest Android versions,false
+f42,features,true,"record both sides of calls, auto upload with metadata, offline retry queue, start on boot, OEM setup screen",Implement offline queuing with automatic retry logic,false
+f42,integrations,true,upload to the client's REST API / PHP server,uploads them to our backend server (PSP server),false
+f42,hosting_domain,true,distributed outside Google Play as a direct APK,Outside Google Play Store (Direct APK / Private Enterprise distribution),false
+f42,done,true,"source code, signed APK, API guide, tested on real Redmi, Realme and Oppo phones",Signed release APK ready for deployment,false
+f43,deliverable,true,mobile app,I need a mobile app developed,false
+f43,budget,true,"₹12,500–37,500","Budget ₹12,500.00 – 37,500.00 INR",false
+f43,design_style,true,clean interface,clean interface,true
+f44,deliverable,true,Android e-detailing app,create an E-Detailing application for my sales team,false
+f44,budget,true,"₹12,500–37,500","Budget ₹12,500.00 – 37,500.00 INR",false
+f44,platform,true,Android,Android E-Detailing App Development,false
+f44,audience_purpose,true,sales reps show products to customers on visits,showcase interactive product pages to our customers during sales visits,false
+f44,features,true,"interactive product pages with images and buttons, basic pages offline",offline access to basic product pages,false
+f45,deliverable,true,mobile app built from scratch,build a mobile app from scratch,false
+f45,budget,true,"₹1,500–12,500","Budget ₹1,500.00 – 12,500.00 INR",false
+f45,pages,true,"""the required"" pages, number not given",the required pages or screens,true
+f45,integrations,true,unnamed integrations,integrations,true
+f45,design_style,true,"responsive, fast-loading","responsive, fast-loading interface",true
+f45,features,true,"admin dashboard for content, basic SEO",an admin dashboard for managing content,false
+f45,done,true,live working app plus complete source code,a fully functional live app along with the complete source code,false

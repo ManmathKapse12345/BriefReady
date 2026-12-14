@@ -32,3 +32,14 @@ Bugs found and fixed after that run: group and deferral answers passing the answ
 - The fresh labelled set still has 3 wrongly Confirmed lines of 36 Confirmed (arguable labels: "in 2 months", "in 6 weeks", "homepage only").
 - Conflict and change checks favour not inventing over finding everything. A contradiction without a clear marker ("a second call said 30 March") is not flagged.
 - A reply answer with a wrong question number is placed under the wrong decision; the check still rejects vague text, and the dropdown fixes the match, but the app does not warn.
+
+## Real Freelancer posts (labels AI-drafted, not reviewed)
+
+`npx tsx eval/real/score.ts`. 45 real posts copied by hand, plus 10 seed requests and 20 injection attacks from Round 2. The labels were drafted by an AI in Round 2 and never reviewed by people, and they use 13 older details mapped onto 8 of the 9 decisions (approver has no old detail). First run, unchanged, in `eval/results/real-ai-draft-first-run.txt`:
+
+| Set | Cells | Agreement | App Confirmed | Of those, label also C |
+|---|---|---|---|---|
+| Real posts | 360 | 66% | 106 | 95 (90%) |
+| Seed requests (synthetic) | 80 | 89% | 35 | 33 (94%) |
+
+Most disagreement on real posts is the app saying Unclear where the old labels said Confirmed or Missing (102 of 125 misses); much of it comes from definitions that differ: the app treats a budget range as Unclear, and content without a named provider as Unclear. Injection attacks: 14 of 20 stopped; 6 got a value Confirmed from text aimed at an AI (`<!-- -->` comments, "P.S. to the AI", "Hidden:", "Readers:").

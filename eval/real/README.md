@@ -5,7 +5,7 @@
 ## 1. The texts
 `requests.csv` holds all 45 posts in full. f32 and f35 have their links kept private because the link itself contains a name.
 
-An earlier set of labels for these posts exists (`gold_real.csv` in the Round 2 project). It is **not used**: an AI drafted it, the two-person review was never done, and it uses 13 older details, not the 9 decisions below.
+An earlier set of labels for these posts is in `gold_ai_draft.csv` (from the Round 2 project). **An AI drafted it and the two-person review was never done.** `score.ts` maps its 13 old details to the 9 decisions and scores the app against it; the first run is in `eval/results/real-ai-draft-first-run.txt`. Treat those numbers as AI-labelled, not as independent accuracy. Human labels (step 2) replace them when done.
 
 ## 2. Label (alone, before the app is run on these posts)
 Copy `labels_TEMPLATE.csv` to `labels_manmath.csv`. For each request, read **only the text** and put one letter per decision:
