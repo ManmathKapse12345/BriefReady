@@ -10,7 +10,7 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 1 | First minute | done, pushed to r3-final (in PR #2) |
 | 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | built, PR #2 open; waiting for merge, then testers |
 | 3 | WhatsApp paste and wrong-number warning | not started |
-| 4 | Reliability (blind set) | not started |
+| 4 | Reliability (blind set) | done, pushed to r3-final (in PR #2) |
 | 5 | Prior art, WHY_DIFFERENT.md | not started |
 | 6 | Docs, PDF, freeze | not started |
 
