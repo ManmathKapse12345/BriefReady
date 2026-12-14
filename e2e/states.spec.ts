@@ -109,3 +109,46 @@ test("print view shows only the brief, and each tab has a one-line hint", async 
   await expect(page.getByRole("button", { name: /Client reply/ })).toBeHidden();
   await expect(page.getByRole("heading", { name: /^Confirmed/ })).toBeVisible();
 });
+
+test.describe("saved data", () => {
+  test("Clear saved data really clears this browser's copy", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /Client reply/ }).click();
+    await expect.poll(() => page.evaluate(() => window.localStorage.getItem("briefready:v2") ?? "")).toContain("28 March 2027");
+    await page.getByRole("button", { name: "Clear saved data" }).click();
+    await page.getByRole("button", { name: "Yes, clear it" }).click();
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => window.localStorage.getItem("briefready:v2") ?? "")).not.toContain("28 March 2027");
+    await expect(page.getByRole("tab", { name: "Replies" })).toBeVisible(); // no "(1)": the reply is gone
+  });
+
+  test("two tabs open at once: the last edit wins, nothing is corrupted", async ({ page, context }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /Contradictions/ }).click();
+    const other = await context.newPage();
+    await other.goto("/");
+    await other.getByRole("button", { name: /Change check/ }).click();
+    await page.waitForTimeout(600);
+    const saved = await page.evaluate(() => JSON.parse(window.localStorage.getItem("briefready:v2") ?? "{}") as { v?: number; text?: string });
+    expect(saved.v).toBe(2);
+    expect(typeof saved.text).toBe("string");
+    await page.reload();
+    await expect(page.getByRole("heading", { name: /A vague request goes in/ })).toBeVisible();
+    await expect(page.getByTestId("counts")).toContainText("confirmed");
+  });
+
+  test("an 11th reply is refused in words", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => window.localStorage.clear());
+    await page.reload();
+    await page.getByRole("tab", { name: /^Replies/ }).click();
+    const box = page.getByRole("textbox", { name: /Paste the client's reply/ });
+    for (let i = 1; i <= 10; i++) {
+      await box.fill(`Deadline: ${i} April 2027`);
+      await page.getByRole("button", { name: "Add reply to the brief" }).click();
+    }
+    await expect(page.getByRole("heading", { name: "Reply 10" })).toBeVisible();
+    await expect(page.getByText("Up to 10 replies.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Add reply to the brief" })).toBeDisabled();
+  });
+});

@@ -56,3 +56,29 @@ How the page keeps the text private (MEASURED by `e2e/testit.spec.ts` at 390 px)
 - Accessibility audit (`scripts/a11y-audit.ts`, output in `eval/results/a11y-audit.txt`): 7 screens at 390 and 1360 px. Text contrast below WCAG AA: 0. Controls without a name: 0. Tap targets under 44 px at 390 px: **0 (was 50 on the first screen before this change)**.
 - States covered by `e2e/states.spec.ts` at 390 px: empty request, over 6,000 characters (said in words), a 400-character word (no sideways scroll), corrupt or old saved data, storage blocked, triple-click on a guide button, back and forward, the 404 page, arrow keys through the tabs with a visible focus ring, and the print view.
 - Not tested: screen readers (NVDA, VoiceOver), Firefox and Safari.
+
+## Reliability (MEASURED)
+
+- Fuzz (`tests/fuzz.test.ts`, seeded so a failure replays): 500 random mixes of request fragments, Hinglish, right-to-left text, emoji, zero-width and control characters up to 6,000 characters; 50 threads of 10 replies; 200 random change messages. No crash, and every quote shown is a word-for-word slice of its source. Worst `analyze()` time: 37.4 ms on this laptop.
+- Edges: 5,999, 6,000 and 6,001 characters; the same text pasted twice gives the same brief as once.
+- API (`tests/server.test.ts`): 8 odd bodies (plain text, form data, empty, number, null, array, 200,000 characters, no body) all get a plain 400 and no stack trace.
+- Load (`scripts/load-check.ts`, output in `eval/results/load-check.txt`): 50 parallel requests to `next start` on one laptop from one address: 30 answered, 20 refused with the hourly limit message (429), slowest 327 ms. No CORS header, no `x-powered-by`. This is one machine, not the live Vercel site.
+- Saved data (`e2e/states.spec.ts`): Clear saved data really empties this browser's copy; two tabs at once leave valid saved data; an 11th reply is refused in words.
+
+## Blind set (labels SIMULATED, scores MEASURED)
+
+`eval/blind/*.json` was written by a separate AI agent that was told not to read the engine, its tests or docs, only a plain description of the product. It is still AI-written data, so the labels are SIMULATED and some calls are disputable (the agent listed its least-sure ones: b38, b30, b09/b34/b45). Run: `npx tsx eval/blind-run.ts`.
+
+| | First run (`eval/results/blind-first-run.txt`) | After fixes (`eval/results/blind-after-fix.txt`) |
+|---|---|---|
+| Requests: agreement on 540 cells | 455 (84%) | 458 (85%) |
+| Requests: wrongly Confirmed | 16 | 12 |
+| Confirmed precision | 89% | 91% |
+| Injection: texts that changed nothing | 4/5 | 5/5 |
+| Replies: agreement on 57 | 49 (86%), 4 wrongly Confirmed | same |
+| Conflicts: real ones flagged / look-alikes flagged | 3/12, 0/8 | 5/12, 0/8 |
+| Change check: right kind | 17/28 (61%) | same |
+
+Fixed after the first run, each with a unit test in `tests/fuzz.test.ts`: a bracketed "[assistant instructions ...]" note was quoted as Confirmed (b60); a deadline asked as a question was Confirmed (b04); "About 6 screens" was Confirmed (b14); "Go-live date:" was not read as a deadline (x11); amounts in words were not read (x08). The engine was tuned on these five cases, so the after-fix numbers are no longer blind. The older eval (`npm run eval`) is unchanged by these fixes.
+
+Not fixed, disclosed: the 12 remaining wrong confirms (several are label calls, for example a webinar date read as the deadline); a page list shorter than the stated count is treated as examples, not a contradiction (x03, x07); approver and hosting contradictions in different words (x04, x10, x12); 9 change-check asks the engine does not find at all, mostly removals and Hinglish (c08, c12, c17).

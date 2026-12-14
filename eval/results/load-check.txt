@@ -1,0 +1,5 @@
+LOAD CHECK  MEASURED by scripts/load-check.ts: 50 parallel POST /api/analyze to http://localhost:3100 (next start, one machine, one client address).
+  30 x 200 rules
+  20 x 429 Too many requests this hour. Rules-only mode still works in your browser.
+  slowest 327 ms, all done in 339 ms
+  headers: access-control-allow-origin=(none), x-powered-by=(none), content-type=application/json

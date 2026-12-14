@@ -112,13 +112,23 @@ export function parseAmounts(s: string): { value: number; span: Span }[] {
     const a = (m.index as number) + m[0].lastIndexOf(m[1] as string);
     add(parseFloat((m[1] as string).replace(/,/g, "")), a, a + (m[1] as string).length);
   }
+  // "twenty thousand rupees", "two lakh": amounts written in words.
+  for (const m of s.matchAll(MONEY_WORDS)) {
+    const n = (m[1] as string).toLowerCase().split(/[\s-]+/).reduce((t, w) => t + (WORD_N[w] ?? 0), 0);
+    const unit = (m[2] as string).toLowerCase();
+    add(n * (unit.startsWith("thousand") ? 1_000 : unit.startsWith("hundred") ? 100 : 100_000), m.index as number, (m.index as number) + m[0].length);
+  }
   return out.sort((a, b) => a.span[0] - b.span[0]);
 }
+
+const WORD_N: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+// Only before a currency word or the end of a phrase, so "five thousand visitors" is not money.
+const MONEY_WORDS = /\b((?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[\s-](?:one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen)\s+(thousand|lakhs?|lacs?|hundred)\b(?=\s*(?:rupees|rs\.?|inr|dollars|usd|only|budget|max|total|[.,;!]|$))/gi;
 
 /* ---------------------------------------------------------------------- */
 
 const MILESTONE = /\b(?:first|draft|demo|beta|phase|milestone|review|preview|prototype|mock-?ups?|wireframes?|sample|stage|round|initial|interim|photos?|content|copy|text|logo|assets?|feedback|meeting|call|payment|advance|invoice|kick[- ]?off|start(?:ing)?|begin|pilot|trial|test(?:ing)?)\b/i;
-const DATE_MARK = /(?:\b(?:by|before|until|till|deadline(?:\s+(?:is|to|by|on))?|due(?:\s+(?:on|by|date|to))?|(?:launch\w*|go[- ]live|live|deliver\w*|ready|finish\w*|complete\w*|need\w*|want\w*|done|submit\w*)(?:\s+it)?(?:\s+(?:by|on|before|to|till|until))?|(?:push\w*|move\w*|shift\w*|postpone\w*|extend\w*|prepone\w*|bring\w*)(?:\s+[\w']+){0,4}?\s+(?:to|till|until|by|on))\s*[:\-]?\s*(?:the\s+)?)$/i;
+const DATE_MARK = /(?:\b(?:(?:go[- ]live|launch|delivery|due|release|completion|handover)\s+date(?:\s+is)?|by|before|until|till|deadline(?:\s+(?:is|to|by|on))?|due(?:\s+(?:on|by|date|to))?|(?:launch\w*|go[- ]live|live|deliver\w*|ready|finish\w*|complete\w*|need\w*|want\w*|done|submit\w*)(?:\s+it)?(?:\s+(?:by|on|before|to|till|until))?|(?:push\w*|move\w*|shift\w*|postpone\w*|extend\w*|prepone\w*|bring\w*)(?:\s+[\w']+){0,4}?\s+(?:to|till|until|by|on))\s*[:\-]?\s*(?:the\s+)?)$/i;
 const MONEY_CUE = /\b(?:budget|spend|spending|afford|pay|paying|paid|cost|costs|price|priced|quote|charge|fees?|total|allocat\w*|ceiling|investment|invest|rate)\b/i;
 const AMT_BOUND = /\b(?:up to|upto|max(?:imum)?|at most|stretch|ideal(?:ly)?|min(?:imum)?|at least|starting|between|range|roughly|around|about|approx\w*|not more than|no more than)\b/i;
 const AMT_RECUR = /\b(?:from|per (?:month|year|hour|day|page)|monthly|yearly|annual\w*|\/(?:month|year|mo|yr)|maintenance|hosting|extra|additional|advance|deposit|instal+ments?|hourly|retainer|each|per)\b/i;

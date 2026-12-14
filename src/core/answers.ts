@@ -12,6 +12,8 @@ import {
   cueMatches,
   findVague,
   instructionAround,
+  questionAround,
+  ASKED_BACK,
   TOOL_ORDER,
   gapFor,
   hasDate,
@@ -297,6 +299,7 @@ export function verifyAnswer(replyText: string, item: AnswerItem, decision: Deci
   const nonAnswer = NON_ANSWER.test(quote) || NON_ANSWER_ANY.test(quote);
   const vague = findVague(decision, quote);
   if (!vague.includes(TOOL_ORDER) && instructionAround(replyText, span[0], span[1])) vague.push(TOOL_ORDER);
+  if (questionAround(replyText, span[1], decision)) vague.push(ASKED_BACK);
   const gap = nonAnswer ? "it is not an answer yet" : by === "cue" ? gapFor(decision, quote) : gapForAnswer(decision, quote);
   const g2ok = !nonAnswer && vague.length === 0 && gap === null;
   gates.G2 = {

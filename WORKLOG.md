@@ -15,6 +15,14 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 6 | Docs, PDF, freeze | not started |
 
 ## LOG (newest first)
+### Tue 15 Dec 2026 02:25 IST, phase 4
+- Blind set: 60 requests, 30 replies, 20 conflict texts, 20 change messages, written by a separate agent told not to read the engine. First run committed untouched (c8c1427) before any fix.
+- Fixed 5 real misses (b60 injection, b04 question, b14 'about', x11 go-live date, x08 amounts in words). One fix first broke the old eval (d16: 'Can you edit our wedding video?' became Unclear); narrowed it to deadline and budget, eval identical again.
+- Fuzz: 500 random inputs, 50 ten-reply threads, 200 change messages; every quote a slice of its source; worst 37.4 ms. API: 8 odd bodies get a plain 400. Load: 50 parallel, 30 x 200 and 20 x 429, slowest 327 ms. Saved data: clear, two tabs, 11th reply.
+- Self-score (my judgement): Technical quality 15 -> 17 (blind set with first run kept, fuzz, load); Honesty unchanged, the remaining misses are listed in TESTING.md.
+Gates: typecheck clean; 119 unit tests; build; 41 e2e; eval identical to baseline.
+Not done: Firefox/Safari matrix; the 12 remaining wrong confirms; change-check removals.
+
 ### Tue 15 Dec 2026 02:10 IST, phase 1
 Hostile-judge pass before (screenshots at 390 and 1360): (1) Replies, Conflicts and Changes looked empty with the default sample, so a judge saw none of the three improvements working; (2) on a phone the first screen held no product, only the header, headline and a 4-step explainer; (3) default Next.js 404 page; (4) 50 tap targets under 44 px on the phone first screen; (5) the Smart button is greyed with the reason only in a hover tooltip.
 

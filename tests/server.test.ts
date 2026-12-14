@@ -90,6 +90,27 @@ describe("/api/analyze", () => {
     expect(r).toMatchObject({ mode: "rules", reason: "not-configured" });
   });
 
+  it("rejects odd bodies with a plain 400 and never a stack trace", async () => {
+    const send = (body: BodyInit | null, type = "application/json") =>
+      POST(new Request("http://x/api/analyze", { method: "POST", headers: { "content-type": type, "x-forwarded-for": "9.9.9.9" }, body }));
+    for (const [body, type] of [
+      ["not json at all", "text/plain"],
+      ["text=Need+a+website+for+my+bakery", "application/x-www-form-urlencoded"],
+      [JSON.stringify({}), "application/json"],
+      [JSON.stringify({ text: 12345678901 }), "application/json"],
+      [JSON.stringify({ text: null }), "application/json"],
+      [JSON.stringify(["Need a website for my bakery"]), "application/json"],
+      [JSON.stringify({ text: "x".repeat(200_000) }), "application/json"],
+      [null, "application/json"],
+    ] as const) {
+      const res = await send(body, type);
+      expect(res.status, String(body).slice(0, 40)).toBe(400);
+      const j = (await res.json()) as { error: string };
+      expect(j.error).toBe("Send a request between 10 and 6000 characters.");
+      expect(JSON.stringify(j)).not.toMatch(/at \w+ \(|node_modules/);
+    }
+  });
+
   it("rejects too-short and too-long input", async () => {
     expect((await post("hi")).status).toBe(400);
     expect((await post("x".repeat(6001))).status).toBe(400);
