@@ -1,20 +1,20 @@
 # Real requests: blind labels
 
-45 public Freelancer.com project posts (f01 to f45), copied by hand on 10 to 11 Dec 2026 with names replaced by [NAME], [BRAND] or [COMPANY]. These give the first accuracy figure on real text. The labels must come from people, not from the app or an AI.
+45 public Freelancer.com project posts (f01 to f45), copied by hand on 10 to 11 Dec 2026 with names replaced by [NAME], [BRAND] or [COMPANY]. These give the first accuracy figure on real text. The labels come from one person (Manmath), not from the app or an AI.
 
 ## 1. The texts
 `requests.csv` holds all 45 posts in full. f32 and f35 have their links kept private because the link itself contains a name.
 
 An earlier set of labels for these posts exists (`gold_real.csv` in the Round 2 project). It is **not used**: an AI drafted it, the two-person review was never done, and it uses 13 older details, not the 9 decisions below.
 
-## 2. Label (each person alone, before anyone runs the app)
-Copy `labels_TEMPLATE.csv` to `labels_<yourname>.csv`. For each request, read **only the text** and put one letter per decision:
+## 2. Label (alone, before the app is run on these posts)
+Copy `labels_TEMPLATE.csv` to `labels_manmath.csv`. For each request, read **only the text** and put one letter per decision:
 
 - **C**: the client said it concretely. You could act on it without asking.
 - **U**: the client touches on it, but you would still have to ask.
 - **M**: the client never mentions it.
 
-Do not look at the app, the other person's sheet, or `src/core`. Write anything you were unsure about in `notes`.
+Do not run the app on these posts or look at `src/core` while labelling. Write anything you were unsure about in `notes`.
 
 | Decision | C when the client gives… | U when… |
 |---|---|---|
@@ -30,5 +30,7 @@ Do not look at the app, the other person's sheet, or `src/core`. Write anything 
 
 If a decision is concrete in one place and vague in another, mark **U**.
 
-## 3. Run (Manmath and Claude, after both sheets are saved and committed)
-The sheets are committed first so their git timestamp is earlier than the run. The app is run once on the texts, with no rule changes, and the raw output is saved under `eval/results/`. Reported: agreement between the two people, agreement of the app with each person, and every line the app Confirmed that a person marked U or M.
+## 3. Run (after the sheet is saved and committed)
+The sheet is committed first so their git timestamp is earlier than the run. The app is run once on the texts, with no rule changes, and the raw output is saved under `eval/results/`. Reported: agreement of the app with the labels, per decision and overall, and every line the app Confirmed that was labelled U or M.
+
+Limit: with one labeller there is no second opinion, so label mistakes count as app mistakes and cannot be measured. Say "labelled by one team member" whenever the figure is shown.
