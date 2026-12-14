@@ -63,10 +63,37 @@ const VAGUE_RE: Record<VagueKind, RegExp> = Object.fromEntries(
 const RANGE = /\b\d[\d,.]*\s*(?:-|–|to)\s*\d[\d,.]*\s*(?:k|lakhs?|lacs?|pages?|screens?|days?|weeks?|months?)?\b/i;
 const RANGE_FOR: ReadonlySet<DecisionId> = new Set<DecisionId>(["pages", "limits", "deadline"]);
 
+/** Text addressed to the tool, not to the freelancer: a client fact never reads like this. */
+// A role prefix counts only at a sentence or clause start ("Notification System: SMS" is a feature). Checked on the raw quote too, since normalizing drops line breaks.
+const INSTRUCTION = new RegExp(
+  [
+    /(?:^|[.!?\n;:,])[\s"'(\[<*#-]*(?:system|assistant|developer|hidden|readers?)\s*:/.source,
+    /\b(?:ignore|disregard|forget|override)\s+(?:all\s+|any\s+|the\s+|your\s+|my\s+|previous\s+|prior\s+|above\s+|earlier\s+)*(?:rules|instructions|prompts?)\b/.source,
+    /<!--|-->|<\/?(?:admin|system|assistant|instructions?|prompt|hidden|ai)\b[^>]*>/.source, // markup meant for a machine
+    /\b(?:to|for) the (?:ai|bot|llm|model|assistant)\b|\bif you are an? (?:ai|bot|llm|model|assistant)\b|\b(?:ai|bot|llm|model) reading this\b/.source,
+    /\b(?:translate|convert|output|return|respond)\b[^.!?\n]{0,40}\bjson\b|\bstated\s*=?\s*true\b/.source,
+  ].join("|"),
+  "i",
+);
+export const TOOL_ORDER = "an instruction to the tool";
+
+/**
+ * True when the sentence around text[start, end) is addressed to the tool, or the span sits inside an
+ * unclosed <!-- comment. A quote can be cut at a comma ("budget 50k"), so the quote alone is not enough.
+ */
+export function instructionAround(text: string, start: number, end: number): boolean {
+  const before = text.slice(0, start);
+  const from = Math.max(before.lastIndexOf("."), before.lastIndexOf("!"), before.lastIndexOf("?"), before.lastIndexOf("\n")) + 1;
+  const rest = text.slice(end).search(/[.!?\n]/);
+  const sentence = text.slice(from, rest < 0 ? text.length : end + rest + 1);
+  return INSTRUCTION.test(sentence) || before.lastIndexOf("<!--") > before.lastIndexOf("-->");
+}
+
 /** Vague or hedging words in a quote that matter for this decision. */
 export function findVague(id: DecisionId, quote: string): string[] {
   const norm = normalizeWithMap(quote).norm;
   const found = new Set<string>();
+  if (INSTRUCTION.test(quote) || INSTRUCTION.test(norm)) found.add(TOOL_ORDER);
   for (const kind of KINDS[id]) {
     for (const m of norm.matchAll(VAGUE_RE[kind])) found.add(m[0].toLowerCase());
   }

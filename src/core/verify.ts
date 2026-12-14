@@ -1,5 +1,5 @@
 import type { DecisionId } from "./decisions";
-import { G4_DECISIONS, cueMatches, findVague, gapFor } from "./lexicon";
+import { G4_DECISIONS, TOOL_ORDER, cueMatches, findVague, gapFor, instructionAround } from "./lexicon";
 import type { Proposal } from "./schema";
 import { locateQuote, numericTokens, stripQuoteWrap, type Span } from "./text";
 
@@ -111,6 +111,7 @@ export function verifyProposal(text: string, p: Proposal, id: string, opts: Veri
 
   // G2: vague, hedged or incomplete wording can never be Confirmed.
   const vague = findVague(p.decision, quote);
+  if (found && !vague.includes(TOOL_ORDER) && instructionAround(text, span[0], span[1])) vague.push(TOOL_ORDER);
   const gap = gapFor(p.decision, quote);
   const g2ok = off("G2") || (vague.length === 0 && gap === null);
   g.G2 = {

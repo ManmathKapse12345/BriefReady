@@ -28,3 +28,8 @@
 
 ## Secrets
 - Model settings come only from environment variables. `.env.example` has placeholders. No key is stored in the repository.
+
+## Checks added in the fork (14 Dec 2026)
+- This fork (ManmathKapse12345/BriefReady) added project notes for AI-assisted work (`CLAUDE.md`, `docs/index.md`, `docs/DESIGN.md`) and a security pass (`docs/SECURITY.md`). No app code changed in that step.
+- Tools used for those checks, in Claude Code: the ship-check skill (security pass and AI-look check), a skeptic-judge agent (hostile judge questions), gitleaks (secret scan), npm audit, and the built-in browser at 390 px. Plugins installed on the machine: superpowers, frontend-design, context7, playwright, security-guidance, hallmark, impeccable, diagram-design, ponytail.
+- The checklists come from the team's Hackathon Master Book (section 9.15) and playbook.
