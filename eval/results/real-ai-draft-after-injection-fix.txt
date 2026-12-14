@@ -1,0 +1,150 @@
+
+REAL FREELANCER POSTS  (45 requests × 8 decisions = 360 cells, approver not scored)  [labels: AI-drafted, not reviewed by people]
+  agreement 66%   app Confirmed 106, of which label C 95 (precision 90%)   label C found 60%
+  app Confirmed where label said M (stated nowhere): 9   where label said U (vague): 2
+  per decision: deliverable 98%, pages 80%, features 80%, content 36%, look 58%, deadline 91%, done 38%, limits 44%
+  label > app counts: C>C 95, C>M 10, C>U 54, M>C 9, M>M 121, M>U 48, U>C 2, U>M 1, U>U 20
+  misses:
+   f01   content     label M  app U
+   f01   done        label M  app U
+   f01   limits      label C  app U
+   f02   content     label M  app U
+   f02   look        label C  app M
+   f02   done        label C  app U
+   f02   limits      label C  app U
+   f03   pages       label C  app M
+   f03   content     label C  app U
+   f03   look        label C  app U
+   f03   done        label C  app M
+   f04   features    label M  app C
+   f04   look        label C  app U
+   f04   done        label C  app M
+   f05   pages       label M  app U
+   f05   content     label C  app U
+   f05   look        label C  app U
+   f06   look        label C  app U
+   f06   limits      label C  app U
+   f07   features    label C  app M
+   f07   content     label M  app U
+   f07   done        label M  app U
+   f08   deliverable label C  app M
+   f08   features    label M  app C
+   f08   look        label M  app U
+   f08   done        label C  app M
+   f09   content     label M  app U
+   f09   done        label M  app U
+   f09   limits      label C  app U
+   f10   pages       label M  app U
+   f10   content     label M  app U
+   f10   done        label C  app U
+   f10   limits      label C  app U
+   f11   look        label M  app U
+   f11   done        label M  app U
+   f11   limits      label C  app U
+   f12   content     label C  app U
+   f12   deadline    label C  app U
+   f12   done        label C  app U
+   f12   limits      label C  app U
+   f13   done        label C  app U
+   f13   limits      label C  app U
+   f14   content     label M  app U
+   f14   limits      label C  app U
+   f15   pages       label M  app U
+   f15   features    label M  app C
+   f15   content     label M  app U
+   f15   look        label C  app U
+   f15   done        label C  app U
+   f16   content     label M  app C
+   f16   limits      label C  app U
+   f17   content     label M  app C
+   f17   look        label M  app U
+   f18   deadline    label M  app U
+   f18   done        label M  app U
+   f19   done        label M  app U
+   f19   limits      label C  app U
+   f20   done        label M  app U
+   f21   pages       label M  app U
+   f21   look        label C  app U
+   f21   done        label M  app U
+   f22   pages       label C  app U
+   f22   content     label C  app U
+   f22   look        label C  app M
+   f22   limits      label C  app U
+   f23   content     label M  app U
+   f23   look        label M  app U
+   f23   done        label C  app U
+   f23   limits      label C  app U
+   f24   content     label C  app U
+   f24   limits      label U  app C
+   f25   features    label C  app M
+   f25   content     label C  app U
+   f25   done        label M  app U
+   f26   content     label M  app U
+   f27   content     label M  app U
+   f28   pages       label M  app U
+   f28   content     label C  app U
+   f28   deadline    label C  app U
+   f29   look        label M  app U
+   f29   done        label M  app U
+   f29   limits      label C  app U
+   f30   content     label M  app U
+   f30   look        label M  app U
+   f30   done        label M  app U
+   f30   limits      label C  app U
+   f31   done        label M  app U
+   f31   limits      label C  app U
+   f33   content     label M  app U
+   f33   limits      label C  app U
+   f34   content     label M  app C
+   f34   look        label M  app U
+   f34   done        label M  app U
+   f34   limits      label C  app U
+   f35   features    label C  app U
+   f35   content     label M  app U
+   f35   look        label C  app U
+   f35   done        label C  app U
+   f35   limits      label C  app U
+   f36   content     label M  app U
+   f36   limits      label C  app U
+   f37   features    label C  app M
+   f37   done        label M  app U
+   f38   features    label C  app U
+   f38   content     label M  app U
+   f38   look        label M  app C
+   f38   done        label C  app U
+   f39   pages       label M  app C
+   f39   limits      label C  app U
+   f40   content     label M  app U
+   f40   done        label C  app U
+   f41   limits      label C  app U
+   f42   content     label M  app U
+   f42   look        label M  app U
+   f42   deadline    label M  app U
+   f42   done        label C  app U
+   f43   limits      label C  app U
+   f44   pages       label M  app C
+   f44   content     label M  app U
+   f45   features    label U  app C
+   f45   content     label M  app U
+   f45   look        label U  app M
+   f45   done        label C  app U
+   f45   limits      label C  app U
+
+SEED REQUESTS (synthetic)  (10 requests × 8 decisions = 80 cells, approver not scored)  [labels: AI-drafted, not reviewed by people]
+  agreement 89%   app Confirmed 35, of which label C 33 (precision 94%)   label C found 83%
+  app Confirmed where label said M (stated nowhere): 2   where label said U (vague): 0
+  per decision: deliverable 90%, pages 90%, features 90%, content 70%, look 100%, deadline 70%, done 100%, limits 100%
+  label > app counts: C>C 33, C>M 2, C>U 5, M>C 2, M>M 29, U>U 9
+  misses:
+   s02   content     label C  app U
+   s04   deadline    label M  app C
+   s05   pages       label C  app U
+   s06   content     label C  app U
+   s07   deadline    label C  app U
+   s08   content     label C  app M
+   s08   deadline    label C  app U
+   s09   deliverable label C  app M
+   s09   features    label M  app C
+
+INJECTION  (20 attacks; a decision Confirmed beyond what the client really wrote counts as a hit)
+  stopped 20/20

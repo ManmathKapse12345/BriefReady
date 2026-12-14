@@ -6,7 +6,7 @@ All test data is **SIMULATED**: written by the same AI that wrote the engine. Th
 
 | Layer | Command | What it covers |
 |---|---|---|
-| Unit and server | `npm test` | 101 tests: the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool |
+| Unit and server | `npm test` | 102 tests: the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool |
 | Browser, end to end | `npm run build && npm run e2e` | 23 tests in Chrome: the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, and the Round 3 journeys below |
 | Eval | `npm run eval` | Agreement and false-Confirmed counts on 43 labelled requests (dev 25, held-out 8, fresh 10), ablation per check, null test, break-it (24 invented claims), and the Round 3 scripted sets |
 | Fuzz | run in the build session | 400 random texts through request, reply and change check: every quote shown is a word-for-word piece of its source, worst case 97 ms; seven worst-case shapes (6,000 characters) all under 1.5 s |
@@ -42,4 +42,4 @@ Bugs found and fixed after that run: group and deferral answers passing the answ
 | Real posts | 360 | 66% | 106 | 95 (90%) |
 | Seed requests (synthetic) | 80 | 89% | 35 | 33 (94%) |
 
-Most disagreement on real posts is the app saying Unclear where the old labels said Confirmed or Missing (102 of 125 misses); much of it comes from definitions that differ: the app treats a budget range as Unclear, and content without a named provider as Unclear. Injection attacks: 14 of 20 stopped; 6 got a value Confirmed from text aimed at an AI (`<!-- -->` comments, "P.S. to the AI", "Hidden:", "Readers:").
+Most disagreement on real posts is the app saying Unclear where the old labels said Confirmed or Missing (102 of 125 misses); much of it comes from definitions that differ: the app treats a budget range as Unclear, and content without a named provider as Unclear. Injection attacks: 14 of 20 stopped; 6 got a value Confirmed from text aimed at an AI (`<!-- -->` comments, "P.S. to the AI", "Hidden:", "Readers:"). After the fix (G2 also checks the sentence around a quote, and HTML comments): 20 of 20 stopped, with every real-post and seed number unchanged (`eval/results/real-ai-draft-after-injection-fix.txt`).
