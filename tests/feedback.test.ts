@@ -99,3 +99,17 @@ describe("tally", () => {
     expect(out).toContain("b.txt");
   });
 });
+
+describe("brief export", () => {
+  it("includes contradictions with the question that settles each", async () => {
+    const { analyzeThread } = await import("@/core/thread");
+    const { docToMarkdown, toDoc } = await import("@/core/compile");
+    const { DEMOS } = await import("@/core/demos");
+    const a = analyzeThread({ request: DEMOS.conflicts.request, replies: [] });
+    const md = docToMarkdown(toDoc(a.brief), DEMOS.conflicts.request, [], a.conflicts);
+    expect(a.conflicts).toHaveLength(2);
+    expect(md).toContain("## Contradictions");
+    for (const c of a.conflicts) expect(md).toContain(c.question);
+    expect(docToMarkdown(toDoc(a.brief), DEMOS.conflicts.request)).not.toContain("## Contradictions");
+  });
+});

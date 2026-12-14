@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Test it · BriefReady", description:
 export default function TestIt() {
   return (
     <main className="mx-auto max-w-[760px] px-4 pb-20 pt-6 sm:px-6">
-      <Link href="/" className="text-[14px] font-medium text-accent underline-offset-4 hover:underline">
+      <Link href="/" className="tap text-[14px] font-medium text-accent underline-offset-4 hover:underline">
         Back to the app
       </Link>
       <h1 className="mt-4 text-[30px] font-semibold tracking-tight">Test it on a real request</h1>

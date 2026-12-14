@@ -217,7 +217,8 @@ const tag = (l: DocLine) => `${l.doc ? ` (client reply ${l.doc})` : ""}${l.added
 const bullets = (ls: DocLine[], empty: string, fmt: (l: DocLine) => string) =>
   ls.length ? ls.map(fmt).join("\n") : empty;
 
-export function docToMarkdown(doc: Doc, original: string, replies: string[] = []): string {
+/** Conflicts are passed as plain sentences so this file does not depend on the conflict finder. */
+export function docToMarkdown(doc: Doc, original: string, replies: string[] = [], conflicts: { what: string; question: string }[] = []): string {
   const quoted = original
     .trim()
     .split("\n")
@@ -236,6 +237,7 @@ export function docToMarkdown(doc: Doc, original: string, replies: string[] = []
     "## Missing (not in the request)",
     bullets(doc.missing, "- Nothing missing.", (l) => `- **${l.label}:** ${l.text}${tag(l)}`),
     "",
+    ...(conflicts.length ? ["## Contradictions (the client said two different things)", ...conflicts.map((c) => `- ${c.what} Ask: ${c.question}`), ""] : []),
     "## Deliverables checklist",
     bullets(doc.checklist, "- Nothing listed.", (l) => `- [ ] ${l.text}${l.state === "ready" ? "" : l.state === "unclear" ? " (needs clarifying)" : ""}${tag(l)}`),
     "",

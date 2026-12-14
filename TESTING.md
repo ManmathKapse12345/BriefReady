@@ -49,3 +49,10 @@ Most disagreement on real posts is the app saying Unclear where the old labels s
 PLANNED: no results yet. Testers use `/test-it` on the live site and send back a result block by hand; `npx tsx scripts/tally-feedback.ts` counts the blocks saved in `eval/real-people/` and writes `eval/results/real-people.txt`. This section will quote only that file. The first tally is saved as `eval/results/real-people-first-tally.txt` before any fix.
 
 How the page keeps the text private (MEASURED by `e2e/testit.spec.ts` at 390 px): the result holds ratings and notes only unless the tester ticks "include the text"; emails and phone numbers are masked even then; and no network request made during the test carries the request text. The parser and tally have 5 unit tests in `tests/feedback.test.ts`, including 8 malformed blocks that are rejected whole.
+
+## First minute and accessibility (MEASURED)
+
+- Stranger test (`e2e/stranger.spec.ts`, visible labels only, no test ids): from first load, each Round 3 improvement opens with ready data in **1 click** at 390 px and at 1360 px (target was 3).
+- Accessibility audit (`scripts/a11y-audit.ts`, output in `eval/results/a11y-audit.txt`): 7 screens at 390 and 1360 px. Text contrast below WCAG AA: 0. Controls without a name: 0. Tap targets under 44 px at 390 px: **0 (was 50 on the first screen before this change)**.
+- States covered by `e2e/states.spec.ts` at 390 px: empty request, over 6,000 characters (said in words), a 400-character word (no sideways scroll), corrupt or old saved data, storage blocked, triple-click on a guide button, back and forward, the 404 page, arrow keys through the tabs with a visible focus ring, and the print view.
+- Not tested: screen readers (NVDA, VoiceOver), Firefox and Safari.

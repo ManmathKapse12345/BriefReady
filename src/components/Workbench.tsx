@@ -27,6 +27,17 @@ type Smart =
 type Tab = "brief" | "checklist" | "questions" | "replies" | "conflicts" | "changes" | "check";
 type Section = keyof Doc;
 
+/** One line under the tab row, so a stranger knows what each tab is for. */
+const TAB_HINT: Record<Tab, string> = {
+  brief: "What the client said, sorted into Confirmed, Unclear and Missing. Edit any line.",
+  checklist: "The same points as a list to tick before you quote.",
+  questions: "What to ask the client next, most important first.",
+  replies: "Paste the client's answers. They fill the brief, and vague ones stay Unclear.",
+  conflicts: "Places where the client says two different things.",
+  changes: "Check a later message against the brief you agreed.",
+  check: "Try to make the checks accept made-up lines, and see them refuse.",
+};
+
 const STORE_KEY = "briefready:v2";
 type Saved = {
   v: 2;
@@ -268,7 +279,7 @@ export function Workbench() {
 
   return (
     <div className="mx-auto max-w-[1320px] px-4 pb-16 pt-5 sm:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-3">
+      <header className="no-print flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden>
             <rect x="1.5" y="1.5" width="23" height="23" rx="6" fill="#16213a" />
@@ -315,20 +326,20 @@ export function Workbench() {
               Clear saved data
             </Button>
           )}
-          <Link href="/assurance" className="font-medium text-accent underline-offset-4 hover:underline">
+          <Link href="/assurance" className="tap font-medium text-accent underline-offset-4 hover:underline">
             Assurance
           </Link>
         </nav>
       </header>
 
-      <div className="mt-5 max-w-[68ch]">
+      <div className="no-print mt-5 max-w-[68ch]">
         <h1 className="text-[28px] font-semibold leading-tight tracking-tight sm:text-[34px]">A vague request goes in. A brief you can check comes out.</h1>
         <p className="mt-2 text-mute">
           Every line in the brief is the client's own words, quoted. Whatever is vague stays marked as unclear, and whatever was never said becomes a question. {mode === "rules" ? "Rules-only mode runs entirely in your browser." : "Smart mode adds an AI model, but code still checks every line."}
         </p>
       </div>
 
-      <section aria-labelledby="guide-title" className="mt-4 rounded-lg border border-line bg-paper px-3 py-2.5">
+      <section aria-labelledby="guide-title" className="no-print mt-4 rounded-lg border border-line bg-paper px-3 py-2.5">
         <h2 id="guide-title" className="text-[13px] font-semibold">
           See the three new things, with ready examples
         </h2>
@@ -358,7 +369,7 @@ export function Workbench() {
         </div>
       </section>
 
-      <ol className="mt-4 hidden gap-px overflow-hidden rounded-lg border border-line bg-line text-[13px] sm:grid sm:grid-cols-4" aria-label="How a line gets into the brief">
+      <ol className="no-print mt-4 hidden gap-px overflow-hidden rounded-lg border border-line bg-line text-[13px] sm:grid sm:grid-cols-4" aria-label="How a line gets into the brief">
         {[
           ["Paste", "Emails and phone numbers are hidden before anything leaves your browser."],
           ["Propose", "Rules find lines. In Smart mode an AI model proposes more."],
@@ -373,7 +384,7 @@ export function Workbench() {
       </ol>
 
       <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div className="space-y-3 lg:sticky lg:top-4">
+        <div className="no-print space-y-3 lg:sticky lg:top-4">
           <RequestPane text={text} onText={changeText} onReplace={replaceRequest} lines={requestLines} activeId={activeId} onActive={setActiveId} editing={editing} onEditing={setEditing} />
           <div className="flex flex-wrap items-center gap-3">
             {mode === "smart" ? (
@@ -397,7 +408,20 @@ export function Workbench() {
               <Chip>{c.questions} questions</Chip>
             </span>
           </header>
-          <div role="tablist" aria-label="Brief sections" className="flex gap-1 overflow-x-auto border-b border-line px-3 pt-2">
+          <div
+            role="tablist"
+            aria-label="Brief sections"
+            className="no-print flex gap-1 overflow-x-auto border-b border-line px-3 pt-2"
+            onKeyDown={(e) => {
+              const i = tabs.findIndex((t) => t.id === tab);
+              const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+              if (next === undefined) return;
+              e.preventDefault();
+              const t = tabs[(next + tabs.length) % tabs.length]!;
+              setTab(t.id);
+              document.getElementById(`tab-${t.id}`)?.focus();
+            }}
+          >
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -405,6 +429,7 @@ export function Workbench() {
                 id={`tab-${t.id}`}
                 aria-selected={tab === t.id}
                 aria-controls="panel"
+                tabIndex={tab === t.id ? 0 : -1}
                 onClick={() => setTab(t.id)}
                 className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm ${tab === t.id ? "border-ink font-semibold" : "border-transparent text-mute hover:text-ink"}`}
               >
@@ -412,7 +437,14 @@ export function Workbench() {
               </button>
             ))}
           </div>
+          <p className="no-print border-b border-line px-4 py-2 text-[13px] text-mute" data-testid="tab-hint">
+            {TAB_HINT[tab]}
+          </p>
           <div id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="p-4">
+            {deferred.trim() === "" && tab !== "check" ? (
+              <p className="rounded-md border border-dashed border-line px-4 py-6 text-center text-[14px] text-mute">Paste a client request to see its brief.</p>
+            ) : (
+              <>
             {tab === "brief" && (
               <div className="space-y-4">
                 {analysis.conflicts.length > 0 && (
@@ -421,13 +453,13 @@ export function Workbench() {
                   </button>
                 )}
                 <BriefPane doc={doc} activeId={activeId} onActive={setActiveId} onEdit={onEdit} onReset={onReset} onRemove={onRemove} onAdd={onAdd} />
-                <div className="flex flex-wrap gap-2 border-t border-line pt-3">
-                  <Button variant="primary" onClick={() => copy(docToMarkdown(doc, text, replies.map((r) => r.text)), "the brief")}>
+                <div className="no-print flex flex-wrap gap-2 border-t border-line pt-3">
+                  <Button variant="primary" onClick={() => copy(docToMarkdown(doc, text, replies.map((r) => r.text), analysis.conflicts), "the brief")}>
                     Copy brief
                   </Button>
                   <Button
                     onClick={() => {
-                      const blob = new Blob([docToMarkdown(doc, text, replies.map((r) => r.text))], { type: "text/markdown" });
+                      const blob = new Blob([docToMarkdown(doc, text, replies.map((r) => r.text), analysis.conflicts)], { type: "text/markdown" });
                       const a = document.createElement("a");
                       a.href = URL.createObjectURL(blob);
                       a.download = "draft-brief.md";
@@ -437,6 +469,7 @@ export function Workbench() {
                   >
                     Download .md
                   </Button>
+                  <Button onClick={() => window.print()}>Print or save as PDF</Button>
                 </div>
               </div>
             )}
@@ -462,12 +495,14 @@ export function Workbench() {
             {tab === "replies" && <RepliesPane analysis={analysis} replies={replies} askedNow={askedNow} onAdd={(r) => setReplies((rs) => [...rs, r])} onRemove={(i) => setReplies((rs) => rs.filter((_, k) => k !== i))} onMap={onMap} />}
             {tab === "conflicts" && <ConflictsPane conflicts={analysis.conflicts} onCopy={copy} />}
             {tab === "changes" && <ChangesPane analysis={analysis} frozen={frozen} onFreeze={setFrozen} message={changeMsg} onMessage={setChangeMsg} onCopy={copy} />}
+              </>
+            )}
             {tab === "check" && <BreakItPane text={text} />}
           </div>
         </section>
       </div>
 
-      <footer className="mt-10 border-t border-line pt-4 text-[13px] text-mute">
+      <footer className="no-print mt-10 border-t border-line pt-4 text-[13px] text-mute">
         Got a real client request?{" "}
         <Link href="/test-it" className="font-medium text-accent underline-offset-4 hover:underline">
           Test the app on it

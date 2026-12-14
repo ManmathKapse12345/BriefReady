@@ -7,14 +7,33 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | # | Phase | Status |
 |---|---|---|
 | 0 | Master setup: upstream, baseline gates, CLAUDE.md, WORKLOG, branch | done (Tue 15 Dec 01:50 IST) |
-| 1 | First minute | not started |
-| 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | items 1-5 built; waiting for PR merge, then testers |
+| 1 | First minute | done, pushed to r3-final (in PR #2) |
+| 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | built, PR #2 open; waiting for merge, then testers |
 | 3 | WhatsApp paste and wrong-number warning | not started |
 | 4 | Reliability (blind set) | not started |
 | 5 | Prior art, WHY_DIFFERENT.md | not started |
 | 6 | Docs, PDF, freeze | not started |
 
 ## LOG (newest first)
+### Tue 15 Dec 2026 02:10 IST, phase 1
+Hostile-judge pass before (screenshots at 390 and 1360): (1) Replies, Conflicts and Changes looked empty with the default sample, so a judge saw none of the three improvements working; (2) on a phone the first screen held no product, only the header, headline and a 4-step explainer; (3) default Next.js 404 page; (4) 50 tap targets under 44 px on the phone first screen; (5) the Smart button is greyed with the reason only in a hover tooltip.
+
+Done:
+- Guide strip under the headline: 3 buttons load made-up fixture data (`src/core/demos.ts`, from eval/round3) and open Replies, Conflicts or Changes. Explainer hidden on phones so the request box still starts on the first screen.
+- Stranger test: 1 click per improvement at both widths (MEASURED).
+- States: empty-request message, 6,000-character note, own 404 and error pages, all tested.
+- Accessibility: arrow keys, Home and End on the tab row with roving focus; tap targets 44 px on phones; contrast AA and control names checked by `scripts/a11y-audit.ts` (0 failures).
+- Page details: Open Graph and Twitter tags. Tab hints: one line under the tab row. Export: Markdown now includes contradictions; "Print or save as PDF" with a print stylesheet that shows only the brief.
+
+Self-score (my judgement, not a judge's; evidence in brackets):
+| Line | Before | After |
+|---|---|---|
+| Usability and real-world fit (20) | 11: improvements hidden, phone first screen empty [screenshots] | 15: 1 click each [stranger.spec], AA and 44 px [a11y-audit.txt]; no real users yet |
+| Completeness (25) | 19: all features built, default 404, no print | 21: own 404 and error page, print, export with conflicts [states.spec] |
+
+Gates: typecheck clean; 108 unit tests; build; 38 e2e; eval identical to baseline.
+Not done: the Smart button reason on phones (item 5 above); screen-reader and Firefox/Safari testing.
+
 ### Tue 15 Dec 2026, phase 2
 - Built `/test-it` (separate page, so the judge's main path is unchanged; quiet footer link on the main page). Rate each line Right/Wrong with a note, tick "it missed something" per Missing decision, rate questions Useful/Not useful, free note.
 - "Copy my test result": block `BRIEFREADY TEST v1` ... `END` (`src/core/feedback.ts`). Ratings and notes only; request text and quotes only if the tester ticks the box, and masked even then.
@@ -41,4 +60,4 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 - All test data is SIMULATED or AI-labelled. The real Freelancer labels were drafted by an AI and never reviewed by people.
 - On real posts, agreement is 66% against those labels, mostly because the app calls budget ranges and unnamed content providers Unclear.
 - Instruction detection is pattern-based; a new wording aimed at an AI could still get through.
-- The default Next.js 404 page is still in place.
+- The Smart button on phones is greyed with no visible reason (tooltip only).
