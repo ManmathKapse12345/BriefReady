@@ -15,6 +15,11 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 6 | Docs, PDF, freeze | items 1-5 done, pushed; freeze waits for Wed 16 Dec 14:00 IST |
 
 ## LOG (newest first)
+### Tue 15 Dec 2026 02:42 IST, PR #2 merged
+- Tejas merged PR #2 at 02:37 IST (merge commit 1b98f47). r3-final rebased onto upstream/main, now level with it.
+- Live check (MEASURED): /, /test-it and /assurance answer 200, an unknown page answers 404 with our own page; the guide strip, Print or save as PDF and og:title are in the live HTML; in the browser, the Contradictions guide button opens Conflicts (2) with both quotes.
+- Next: phase 3 (WhatsApp paste, wrong-number warning, Hinglish) and phase 5 (prior art).
+
 ### Tue 15 Dec 2026 02:30 IST, phase 6 (items 1-5; item 6, the freeze, waits for Wed 16 Dec)
 - README checked by doing it in a fresh folder: clone of r3-final, npm install 21 s, 119 unit, typecheck, build, 41 e2e, eval, npm run dev all fine (MEASURED). Added a 60-second judge path and real screenshots (docs/screens, phone and laptop). No WhatsApp import screenshot: phase 3 was not built.
 - TESTING counts brought up to date (119 / 41); known imperfections now list the blind-set misses, Chrome-only and the laptop-only load check. Real-people section stays PLANNED: no tally exists.
