@@ -5,7 +5,7 @@ Paste a vague client request, get a draft brief where every line is the client's
 ## Commands
 - Run: `npm run dev` (http://localhost:3000)
 - Test: `npm test` (Vitest, unit and server) and `npm run typecheck`
-- Browser tests: `npm run build && npm run e2e` (Playwright starts the built app itself). The config defaults to Linux Chrome; on Windows set `CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe"` or all 23 fail at launch.
+- Browser tests: `npm run build && npm run e2e` (Playwright starts the built app itself). The config defaults to Linux Chrome; on Windows set `CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe"` or every browser test fails at launch.
 - Eval: `npm run eval` (SIMULATED data, see DISCLOSURE.md)
 
 ## Map

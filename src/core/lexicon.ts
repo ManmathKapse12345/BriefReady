@@ -92,11 +92,11 @@ export function instructionAround(text: string, start: number, end: number): boo
 }
 
 /**
- * True when a deadline or budget sits in a sentence that ends in a question mark: "kal tak mil jayegi kya?" asks, it does not state.
- * Other decisions are often asked as questions ("Can you edit our wedding video?"), so they are left alone.
+ * True when a deadline sits in a sentence that ends in a question mark: "kal tak mil jayegi kya?" asks, it does not state.
+ * Other decisions are often asked as questions ("Can you fix my WordPress site?" still fixes the platform), so they are left alone.
  */
 export function questionAround(text: string, end: number, id: DecisionId): boolean {
-  if (id !== "deadline" && id !== "limits") return false;
+  if (id !== "deadline") return false;
   const rest = text.slice(end).search(/[.!?\n]/);
   return rest >= 0 && text[end + rest] === "?";
 }

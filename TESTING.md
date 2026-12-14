@@ -6,8 +6,8 @@ All test data is **SIMULATED**: written by the same AI that wrote the engine. Th
 
 | Layer | Command | What it covers |
 |---|---|---|
-| Unit and server | `npm test` | 102 tests: the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool |
-| Browser, end to end | `npm run build && npm run e2e` | 23 tests in Chrome: the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, and the Round 3 journeys below |
+| Unit and server | `npm test` | 119 tests (MEASURED, 15 Dec 2026): the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool, feedback blocks, seeded fuzz, odd API bodies, the blind-set fixes |
+| Browser, end to end | `npm run build && npm run e2e` | 41 tests in Chrome (MEASURED, 15 Dec 2026): the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, the Round 3 journeys below, the guide strip, the Test it page, error and empty states, keyboard, print and saved data |
 | Eval | `npm run eval` | Agreement and false-Confirmed counts on 43 labelled requests (dev 25, held-out 8, fresh 10), ablation per check, null test, break-it (24 invented claims), and the Round 3 scripted sets |
 | Fuzz | run in the build session | 400 random texts through request, reply and change check: every quote shown is a word-for-word piece of its source, worst case 97 ms; seven worst-case shapes (6,000 characters) all under 1.5 s |
 
@@ -31,6 +31,9 @@ Bugs found and fixed after that run: group and deferral answers passing the answ
 - Smart mode (model proposals) is tested against a mock server only; its accuracy is unmeasured and the live site has no key set.
 - The fresh labelled set still has 3 wrongly Confirmed lines of 36 Confirmed (arguable labels: "in 2 months", "in 6 weeks", "homepage only").
 - Conflict and change checks favour not inventing over finding everything. A contradiction without a clear marker ("a second call said 30 March") is not flagged.
+- Blind set after fixes: 12 wrongly Confirmed of 540 cells, conflicts 5 of 12 found, change check 17 of 28 right; details in the Blind set section below.
+- Tested in Chrome only (desktop and a 390 px phone viewport). Firefox, Safari and screen readers are not tested.
+- The load check ran on one laptop, not on the live Vercel site.
 - A reply answer with a wrong question number is placed under the wrong decision; the check still rejects vague text, and the dropdown fixes the match, but the app does not warn.
 
 ## Real Freelancer posts (labels AI-drafted, not reviewed)
