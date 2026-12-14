@@ -404,6 +404,14 @@ export function Workbench() {
         </section>
       </div>
 
+      <footer className="mt-10 border-t border-line pt-4 text-[13px] text-mute">
+        Got a real client request?{" "}
+        <Link href="/test-it" className="font-medium text-accent underline-offset-4 hover:underline">
+          Test the app on it
+        </Link>{" "}
+        and send us your ratings. Takes about 3 minutes.
+      </footer>
+
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-4 flex justify-center">
         {note && <div className="drop-in pointer-events-auto rounded-md bg-ink px-4 py-2 text-sm text-white shadow-lg">{note}</div>}
       </div>

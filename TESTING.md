@@ -43,3 +43,9 @@ Bugs found and fixed after that run: group and deferral answers passing the answ
 | Seed requests (synthetic) | 80 | 89% | 35 | 33 (94%) |
 
 Most disagreement on real posts is the app saying Unclear where the old labels said Confirmed or Missing (102 of 125 misses); much of it comes from definitions that differ: the app treats a budget range as Unclear, and content without a named provider as Unclear. Injection attacks: 14 of 20 stopped; 6 got a value Confirmed from text aimed at an AI (`<!-- -->` comments, "P.S. to the AI", "Hidden:", "Readers:"). After the fix (G2 also checks the sentence around a quote, and HTML comments): 20 of 20 stopped, with every real-post and seed number unchanged (`eval/results/real-ai-draft-after-injection-fix.txt`).
+
+## Real-people test
+
+PLANNED: no results yet. Testers use `/test-it` on the live site and send back a result block by hand; `npx tsx scripts/tally-feedback.ts` counts the blocks saved in `eval/real-people/` and writes `eval/results/real-people.txt`. This section will quote only that file. The first tally is saved as `eval/results/real-people-first-tally.txt` before any fix.
+
+How the page keeps the text private (MEASURED by `e2e/testit.spec.ts` at 390 px): the result holds ratings and notes only unless the tester ticks "include the text"; emails and phone numbers are masked even then; and no network request made during the test carries the request text. The parser and tally have 5 unit tests in `tests/feedback.test.ts`, including 8 malformed blocks that are rejected whole.

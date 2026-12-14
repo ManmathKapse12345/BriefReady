@@ -8,13 +8,22 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 |---|---|---|
 | 0 | Master setup: upstream, baseline gates, CLAUDE.md, WORKLOG, branch | done (Tue 15 Dec 01:50 IST) |
 | 1 | First minute | not started |
-| 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | not started |
+| 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | items 1-5 built; waiting for PR merge, then testers |
 | 3 | WhatsApp paste and wrong-number warning | not started |
 | 4 | Reliability (blind set) | not started |
 | 5 | Prior art, WHY_DIFFERENT.md | not started |
 | 6 | Docs, PDF, freeze | not started |
 
 ## LOG (newest first)
+### Tue 15 Dec 2026, phase 2
+- Built `/test-it` (separate page, so the judge's main path is unchanged; quiet footer link on the main page). Rate each line Right/Wrong with a note, tick "it missed something" per Missing decision, rate questions Useful/Not useful, free note.
+- "Copy my test result": block `BRIEFREADY TEST v1` ... `END` (`src/core/feedback.ts`). Ratings and notes only; request text and quotes only if the tester ticks the box, and masked even then.
+- `scripts/tally-feedback.ts` + `src/eval/tally.ts` write `eval/results/real-people.txt` (MEASURED, n, "too few to generalise" under 10). EXAMPLE blocks skipped, malformed blocks rejected whole.
+- `eval/real-people/`: README, EXAMPLE.txt (made up), TESTER_MESSAGE.txt (6 lines, live link).
+- TESTING.md: "Real-people test" section says PLANNED: no results yet.
+- Gates: typecheck clean; 107 unit tests (5 new); build; 24 e2e (1 new: phone-size tester path, asserts no request carries the text and no /api/analyze call); eval identical to baseline.
+- Not done: first-screen strip link to /test-it (phase 1 builds the strip).
+
 ### Tue 15 Dec 2026 01:50 IST, phase 0
 - Upstream `main` is fd3ce0a (merge of PR #1, which held the fork's commits 65bcd73..6793782). `r3-final` branches from it.
 - Baseline gates, all green:
