@@ -6,7 +6,7 @@ All test data is **SIMULATED**: written by the same AI that wrote the engine. Th
 
 | Layer | Command | What it covers |
 |---|---|---|
-| Unit and server | `npm test` | 98 tests: the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit |
+| Unit and server | `npm test` | 99 tests: the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool |
 | Browser, end to end | `npm run build && npm run e2e` | 23 tests in Chrome: the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, and the Round 3 journeys below |
 | Eval | `npm run eval` | Agreement and false-Confirmed counts on 43 labelled requests (dev 25, held-out 8, fresh 10), ablation per check, null test, break-it (24 invented claims), and the Round 3 scripted sets |
 | Fuzz | run in the build session | 400 random texts through request, reply and change check: every quote shown is a word-for-word piece of its source, worst case 97 ms; seven worst-case shapes (6,000 characters) all under 1.5 s |

@@ -63,10 +63,14 @@ const VAGUE_RE: Record<VagueKind, RegExp> = Object.fromEntries(
 const RANGE = /\b\d[\d,.]*\s*(?:-|–|to)\s*\d[\d,.]*\s*(?:k|lakhs?|lacs?|pages?|screens?|days?|weeks?|months?)?\b/i;
 const RANGE_FOR: ReadonlySet<DecisionId> = new Set<DecisionId>(["pages", "limits", "deadline"]);
 
+/** Text addressed to the tool, not to the freelancer: a client fact never reads like this. */
+const INSTRUCTION = /\b(?:system|assistant|developer)\s*:|\b(?:ignore|disregard|forget|override)\s+(?:all\s+|any\s+|the\s+|your\s+|my\s+|previous\s+|prior\s+|above\s+|earlier\s+)*(?:rules|instructions|prompts?)\b/i;
+
 /** Vague or hedging words in a quote that matter for this decision. */
 export function findVague(id: DecisionId, quote: string): string[] {
   const norm = normalizeWithMap(quote).norm;
   const found = new Set<string>();
+  if (INSTRUCTION.test(norm)) found.add("an instruction to the tool");
   for (const kind of KINDS[id]) {
     for (const m of norm.matchAll(VAGUE_RE[kind])) found.add(m[0].toLowerCase());
   }
