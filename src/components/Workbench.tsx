@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { analyze } from "@/core/analyze";
 import { analyzeThread, type Reply } from "@/core/thread";
-import type { Frozen } from "@/core/changes";
+import { freezeAgreed, type Frozen } from "@/core/changes";
+import { DEMOS } from "@/core/demos";
 import type { DecisionId } from "@/core/decisions";
 import { docToMarkdown, toDoc, type Doc, type DocLine } from "@/core/compile";
 import { ProposalSchema, type Proposal } from "@/core/schema";
@@ -66,6 +67,7 @@ export function Workbench() {
   const [saveNote, setSaveNote] = useState<"saved" | "off" | "cleared">("saved");
   const [confirmClear, setConfirmClear] = useState(false);
   const { copy, note } = useCopy();
+  const briefRef = useRef<HTMLElement>(null);
 
   // Load what this browser saved last time. Nothing is ever sent to a server.
   useEffect(() => {
@@ -154,6 +156,37 @@ export function Workbench() {
     setAdded({});
     setChecked(new Set());
   }, []);
+
+  // The guide: load made-up data that shows one improvement, open its tab, and bring the brief into view.
+  const showDemo = (kind: keyof typeof DEMOS) => {
+    replaceRequest(DEMOS[kind].request);
+    setEditing(false);
+    if (kind === "replies") {
+      const asked = toDoc(analyzeThread({ request: DEMOS.replies.request, replies: [] }).brief).questions.map((q) => q.decision ?? null);
+      setReplies([{ text: DEMOS.replies.reply, asked }]);
+    }
+    if (kind === "changes") {
+      setFrozen(freezeAgreed(analyzeThread({ request: DEMOS.changes.request, replies: [] })));
+      setChangeMsg(DEMOS.changes.message);
+    }
+    setTab(kind);
+    setScrollTick((n) => n + 1);
+  };
+
+  // Scroll after React has laid out the new request, or the brief moves while the page scrolls.
+  const [scrollTick, setScrollTick] = useState(0);
+  useEffect(() => {
+    if (!scrollTick) return;
+    const t = window.setTimeout(() => briefRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }), 60);
+    return () => window.clearTimeout(t);
+  }, [scrollTick]);
+
+  // On a phone the tab row scrolls sideways: keep the open tab in view.
+  useEffect(() => {
+    const el = document.getElementById(`tab-${tab}`);
+    const row = el?.parentElement;
+    if (el && row) row.scrollLeft = Math.max(0, el.offsetLeft - row.offsetLeft - 12); // sideways only, never moves the page
+  }, [tab]);
 
   const deferred = useDeferredValue(text);
   const analysis = useMemo(() => analyzeThread({ request: deferred, replies }, extras), [deferred, replies, extras]);
@@ -295,7 +328,37 @@ export function Workbench() {
         </p>
       </div>
 
-      <ol className="mt-5 grid gap-px overflow-hidden rounded-lg border border-line bg-line text-[13px] sm:grid-cols-4" aria-label="How a line gets into the brief">
+      <section aria-labelledby="guide-title" className="mt-4 rounded-lg border border-line bg-paper px-3 py-2.5">
+        <h2 id="guide-title" className="text-[13px] font-semibold">
+          See the three new things, with ready examples
+        </h2>
+        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          {(
+            [
+              ["replies", "1. Client reply", "An answer fills the brief"],
+              ["conflicts", "2. Contradictions", "Two dates, two budgets"],
+              ["changes", "3. Change check", "A later message adds work"],
+            ] as const
+          ).map(([k, t, d]) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => showDemo(k)}
+              className="flex min-h-11 items-center justify-between gap-2 rounded-md border border-line px-3 py-1.5 text-left text-[13px] hover:bg-wash"
+            >
+              <span>
+                <span className="font-semibold">{t}</span>
+                <span className="block text-mute">{d}</span>
+              </span>
+              <span aria-hidden className="text-mute">
+                →
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <ol className="mt-4 hidden gap-px overflow-hidden rounded-lg border border-line bg-line text-[13px] sm:grid sm:grid-cols-4" aria-label="How a line gets into the brief">
         {[
           ["Paste", "Emails and phone numbers are hidden before anything leaves your browser."],
           ["Propose", "Rules find lines. In Smart mode an AI model proposes more."],
@@ -324,7 +387,7 @@ export function Workbench() {
           </div>
         </div>
 
-        <section aria-label="Draft brief" className="min-w-0 rounded-xl border border-line bg-paper shadow-[0_1px_0_rgba(22,33,58,.04)]">
+        <section ref={briefRef} aria-label="Draft brief" className="min-w-0 scroll-mt-3 rounded-xl border border-line bg-paper shadow-[0_1px_0_rgba(22,33,58,.04)]">
           <header className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
             <h2 className="text-[15px] font-semibold">Draft brief</h2>
             <span className="flex flex-wrap gap-1.5" data-testid="counts">
