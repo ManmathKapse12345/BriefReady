@@ -35,6 +35,7 @@ export type Claim = {
 
 const NUM_WORDS: Record<string, number> = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, single: 1,
+  ek: 1, teen: 3, chaar: 4, char: 4, paanch: 5, panch: 5, chhe: 6, chhah: 6, saat: 7, aath: 8, nau: 9, das: 10,
 };
 const toNum = (w: string): number => (/^\d/.test(w) ? Number(w.replace(/,/g, "")) : (NUM_WORDS[w.toLowerCase()] ?? NaN));
 
@@ -116,14 +117,14 @@ export function parseAmounts(s: string): { value: number; span: Span }[] {
   for (const m of s.matchAll(MONEY_WORDS)) {
     const n = (m[1] as string).toLowerCase().split(/[\s-]+/).reduce((t, w) => t + (WORD_N[w] ?? 0), 0);
     const unit = (m[2] as string).toLowerCase();
-    add(n * (unit.startsWith("thousand") ? 1_000 : unit.startsWith("hundred") ? 100 : 100_000), m.index as number, (m.index as number) + m[0].length);
+    add(n * (/^(?:thousand|haz|haj)/.test(unit) ? 1_000 : unit.startsWith("hundred") ? 100 : 100_000), m.index as number, (m.index as number) + m[0].length);
   }
   return out.sort((a, b) => a.span[0] - b.span[0]);
 }
 
-const WORD_N: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const WORD_N: Record<string, number> = { ek: 1, do: 2, teen: 3, paanch: 5, das: 10, bees: 20, pachees: 25, tees: 30, chaalis: 40, chalis: 40, pachaas: 50, pachas: 50, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
 // Only before a currency word or the end of a phrase, so "five thousand visitors" is not money.
-const MONEY_WORDS = /\b((?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[\s-](?:one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen)\s+(thousand|lakhs?|lacs?|hundred)\b(?=\s*(?:rupees|rs\.?|inr|dollars|usd|only|budget|max|total|[.,;!]|$))/gi;
+const MONEY_WORDS = /\b((?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[\s-](?:one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|ek|do|teen|paanch|das|bees|pachees|tees|chaalis|chalis|pachaas|pachas)\s+(thousand|hazaa?r|hajaa?r|lakhs?|lacs?|hundred)\b(?=\s*(?:rupees|rs\.?|inr|dollars|usd|only|budget|max|total|tak|[.,;!]|$))/gi;
 
 /* ---------------------------------------------------------------------- */
 

@@ -162,6 +162,29 @@ export function typeBare(item: AnswerItem, asked: Asked[]): DecisionId | null {
   return null;
 }
 
+/** What an answer plainly is, by its form alone: a bare date, an amount, or a page count or list. Anything else: null. */
+export function looksLike(text: string): DecisionId | null {
+  const t = stripQuoteWrap(text).trim();
+  const words = t.split(/\s+/).length;
+  if (/\b(?:photos?|logo|text|content|copy|images?|pictures?)\b/i.test(t)) return null; // "photos by 10 January" is a content answer
+  if (MONEY_SIGNAL.test(t) && !hasDate(t) && words <= 8) return "limits";
+  if (PAGE_COUNT.test(t)) return "pages";
+  const items = t.split(/\s*(?:,|\band\b|&)\s*/).filter(Boolean);
+  if (items.length >= 3 && items.every((w) => PAGE_WORD.test(w.replace(/\.$/, "")))) return "pages";
+  if (hasDate(t) && words <= DATE_ONLY_WORDS) return "deadline";
+  return null;
+}
+
+/**
+ * A numbered answer that plainly belongs to another decision ("28 March 2027" typed under the budget question).
+ * Only a suggestion for the person to accept with a click; nothing is moved here.
+ */
+export function suggestMove(item: AnswerItem): DecisionId | null {
+  if (item.by !== "number" || item.manual || !item.decision) return null;
+  const k = looksLike(item.text);
+  return k && k !== item.decision ? k : null;
+}
+
 /* ---------------------------------------------------------------------- */
 /* Concreteness of a direct answer (G2 for answers)                         */
 /* ---------------------------------------------------------------------- */

@@ -21,7 +21,7 @@ Built for CodeElitePune, Round 3 (The Final Build). Team: Late Smashers. AI-assi
 |---|---|---|
 | <img src="docs/screens/phone-first.jpg" width="220" alt="Phone first screen with the three guide buttons"> | <img src="docs/screens/laptop-conflicts.jpg" width="300" alt="Two deadline dates and two budgets side by side"> | <img src="docs/screens/laptop-changes.jpg" width="260" alt="A later message marked changed and new"> |
 
-More screenshots, phone and laptop, in `docs/screens/` (Brief, Replies, Conflicts, Changes, Test it). All taken from the running app on this commit.
+Paste a WhatsApp chat export and the app asks which sender is the client, then uses only their words (`docs/screens/phone-whatsapp.jpg`). More screenshots, phone and laptop, in `docs/screens/` (Brief, Replies, Conflicts, Changes, Test it). All taken from the running app on this commit.
 
 ## What a judge can do in three minutes, alone
 

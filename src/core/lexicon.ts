@@ -120,7 +120,7 @@ export function findVague(id: DecisionId, quote: string): string[] {
 
 export const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
 export const WEEKDAY = "(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)";
-export const NUMWORD = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)";
+export const NUMWORD = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|ek|teen|chaar|char|paanch|panch|chhe|chhah|saat|aath|nau|das)";
 
 export const DATE_RE = new RegExp(
   [
@@ -137,14 +137,14 @@ export const DATE_RE = new RegExp(
 
 export const PAGE_COUNT = new RegExp(`\\b(?:${NUMWORD}|single)[\\s-]*(?:pages?|screens?|slides?|sections?|views?|pager)\\b`, "i");
 export const PAGE_NAMED = /\b(?:home|about|contact|pricing|services?|gallery|blog|faq|login|sign-?up|checkout|cart|products?|menu|careers|team|testimonials?|portfolio|booking|order)\s*(?:page|screen)s?\b/i;
-export const NUMBERISH = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|hundred|thousand|lakhs?|crores?)\b/i;
+export const NUMBERISH = /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|hundred|thousand|hazaa?r|hajaa?r|lakhs?|crores?)\b/i;
 export const TECH_LIMIT = /\b(?:must|only|has to|needs? to)\s+(?:use|work|run|be|support|integrate|load|open)\b|\b(?:wordpress|shopify|wix|react|next\.?js|php|laravel|django|flutter|android|ios|hosting|hosted|domain|gdpr|wcag|ssl|png|svg|pdf|mp4|jpe?g|existing (?:site|system|database|website))\b/i;
 export const PROVIDER = /\b(?:main|hum|mai) (?:bhej|de|dunga|denge)\w*|\bbhej (?:dunga|denge|dungi)\b|\bfrom (?:us|me)\b|\bby (?:us|me)\b|\b(?:we|i|you|client|they|our team|my team)\s*(?:will|'ll|shall|can|are going to|have|already have|should)\b|\b(?:will|'ll)\s+(?:send|provide|share|give|write|supply|upload|create)\b|\bprovided by\b|\bwe have\b|\b(?:is|are) ready\b|\battached\b|\bwill be (?:sent|provided|shared)\b/i;
 export const CONCRETE_LOOK = /\b(?:red|blue|green|yellow|orange|purple|pink|black|white|grey|gray|brown|gold|teal|navy|maroon|beige)\b|#[0-9a-f]{3,6}\b|\b(?:our|your|my|existing|attached)\s+(?:brand (?:colou?rs?|guidelines|book)|logo colou?rs?|style guide)\b|\blike (?:our|your|the|this|that|amazon|airbnb|instagram|apple|uber|zomato|swiggy|flipkart|notion|stripe)\b|https?:\/\//i;
 export const ACCEPTANCE = /\baccept(?:ed|ance)\b|\bsign[- ]?off\b|\bapproved\b|\b(?:done|finished|complete|ready|success)\s+(?:when|if|means)\b|\d\s?(?:%|percent\b|users\b|orders\b|customers\b|bookings\b|leads\b|sales\b)|\bat least \d|\bwithin \d/i;
 const PICK_FINAL = "(?:pick|choose|select|finali[sz]e)s?\\b[^.!?]{0,20}\\bfinal\\b";
-export const APPROVE_STRONG = new RegExp(`\\b(?:approv\\w*|sign(?:s|ed)?(?:\\s+(?:it|this|that|them))?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker)\\b|\\b${PICK_FINAL}`, "i");
-export const ROLE_REL = /\b(?:my|our|the)\s+(?:boss|manager|wife|husband|partner|director|board|ceo|cto|founders?|owner|client|father|mother|dad|mom|team|committee|principal|hod|professor)\b/i;
+export const APPROVE_STRONG = new RegExp(`\\b(?:approv\\w*|sign(?:s|ed)?(?:\\s+(?:it|this|that|them))?[- ]?off|final (?:say|decision|word|call|ok|okay)|decides?|decision[- ]maker|final kar(?:e|egi|ega|enge|ungi|unga|oge)|decide kar(?:e|egi|ega|enge|ungi|unga))\\b|\\b${PICK_FINAL}`, "i");
+export const ROLE_REL = /\b(?:my|our|the|mera|meri|mere|hamara|hamari|hamare)\s+(?:(?:bade|badi|chhote|chhoti)\s+)?(?:boss|manager|wife|husband|partner|director|board|ceo|cto|founders?|owner|client|father|mother|dad|mom|team|committee|principal|hod|professor|bhai|bhaiya|behen|didi|beta|beti|papa|mummy|pati|patni)\b|\b(?:didi|papa|bhaiya|mummy)\s+(?:hi\s+)?(?:final|decide|approv)|\b[A-Z][a-z]{2,}\s+(?:sir|madam|ji)\s+(?:hi\s+)?(?:final|decide|lenge|karenge|denge|approv)/i;
 export const NAMED = /\b(?!(?:She|They|Someone|People|Everyone|It|He|We|You|Please|Then|Also|Maybe|Just|Kindly|Can|Could|Would|Should|Must|And|But|So|Make|Need|Want|Our|Your|The)\b)(?:(?:Mr|Mrs|Ms|Dr)\.?\s+)?[A-Z][a-z]{2,}(?:\s*\([^)]{1,30}\))?(?:\s+from\s+(?:our|my|the)\s+(?:side|team|end|company))?\s+(?:(?:will|has to|have to|must|needs to|is going to|should)\s+)?(?:approv(?:e|es|ed)|sign(?:s|ed)?(?:\s+(?:it|this|that|them))?\s+off|decid(?:e|es)|reviews?|checks?|looks?\s+at|gives?|(?:pick|choose|select|finali[sz]e)s?)\b/;
 
 /** A person or role is named as the one acting (my wife, our manager, Rahul will ...). */
@@ -196,7 +196,7 @@ export const CUES: Record<DecisionId, RegExp> = {
     "i",
   ),
   done: /\b(?:done|complete\w*|finished|accept\w*|success\w*|goals?|objectives?|so that|in order to|kpi|sign[- ]?off|approved|(?:to|should) (?:increase|reduce|improve|grow|sell|attract|generate|get)|more (?:customers|sales|leads|orders|users|traffic|bookings)|conversion)\b/i,
-  approver: /\b(?:approv\w*|sign(?:s|ed)?(?:\s+(?:it|this|that|them))?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker|(?:look at|review|check|go through|decide)|review(?:s|ed)? (?:by|from)|feedback from|check with|(?:pick|choose|select|finali[sz]e)s?\b[^.!?]{0,20}\bfinal)\b/i,
+  approver: /\b(?:approv\w*|sign(?:s|ed)?(?:\s+(?:it|this|that|them))?[- ]?off|final (?:say|decision|word|call)|decides?|decision[- ]maker|(?:look at|review|check|go through|decide)|review(?:s|ed)? (?:by|from)|feedback from|check with|(?:pick|choose|select|finali[sz]e)s?\b[^.!?]{0,20}\bfinal|final (?:ok|okay|approval)|final kar(?:e|egi|ega|enge|ungi|unga|oge)|decide kar(?:e|egi|ega|enge|ungi|unga))\b/i,
   limits: /(?:₹|\brs\.?|\binr\b|\$|\busd\b|€|£)\s?\d|\b\d[\d,.]*\s?(?:k|lakhs?|lacs?|cr|crores?|rupees|dollars|usd|inr)\b|\b(?:budget|cost|price|pricing|afford\w*|cheap|expensive|low[- ]cost|spend|limit\w*|must (?:use|work|run|be|support|integrate|load|open)|only (?:use|on)|wordpress|shopify|wix|react|php|hosting|hosted|domain|compatible|gdpr|accessib\w+|performance|secure|security|existing (?:system|database|site|website)|integrat\w+ with|in-?house|stack|ios|android|png|svg|pdf|mp4|(?:india|uk|usa|europe|worldwide) only)\b/i,
 };
 

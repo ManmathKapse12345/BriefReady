@@ -127,3 +127,20 @@ describe("fixes from the blind set (each case was a miss in eval/results/blind-f
     expect(findConflicts(["Budget twenty thousand rupees. Landing page for our sale. Total budget 35k."]).map((c) => c.kind)).toContain("amount");
   });
 });
+
+describe("Hinglish vocabulary (each was a miss in eval/results/hinglish-first-run.txt)", () => {
+  it("approver phrasing, Hindi page counts and amounts in words", async () => {
+    const { analyze } = await import("@/core/analyze");
+    expect(analyze("Salon ke liye booking app chahiye. final approval meri partner Sneha degi.").brief.status.approver).toBe("confirmed");
+    expect(analyze("Boutique ki website chahiye. didi hi final karegi.").brief.status.approver).toBe("confirmed");
+    expect(analyze("Tuition ki website banani hai. paanch page: Home, Courses, Faculty, Results, Contact.").brief.status.pages).toBe("confirmed");
+    expect(analyze("Tiffin service ke liye app chahiye. pachees hazaar tak budget.").brief.status.limits).toBe("confirmed");
+  });
+  it("vague Hinglish stays open: no amount, no anchor", async () => {
+    const { analyze } = await import("@/core/analyze");
+    const st = analyze("bhai ek website bana do na business ke liye. jaldi chahiye. budget dekh lenge.").brief.status;
+    expect(st.deadline).not.toBe("confirmed");
+    expect(st.limits).not.toBe("confirmed");
+    expect(st.approver).toBe("missing");
+  });
+});

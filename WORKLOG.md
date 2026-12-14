@@ -9,12 +9,19 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 0 | Master setup: upstream, baseline gates, CLAUDE.md, WORKLOG, branch | done (Tue 15 Dec 01:50 IST) |
 | 1 | First minute | done, pushed to r3-final (in PR #2) |
 | 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | built, PR #2 open; waiting for merge, then testers |
-| 3 | WhatsApp paste and wrong-number warning | not started |
+| 3 | WhatsApp paste and wrong-number warning | done, pushed to r3-final |
 | 4 | Reliability (blind set) | done, pushed to r3-final (in PR #2) |
 | 5 | Prior art, WHY_DIFFERENT.md | not started |
 | 6 | Docs, PDF, freeze | items 1-5 done, pushed; freeze waits for Wed 16 Dec 14:00 IST |
 
 ## LOG (newest first)
+### Tue 15 Dec 2026 02:55 IST, phase 3
+- Wrong-number warning: suggestMove flags a numbered answer that is plainly a date, amount or page count/list under another question; one click moves it. 30 unit tests (every pair, no warning on the 14 good answers).
+- WhatsApp paste: src/core/whatsapp.ts + ChatImport.tsx. The raw chat is held in memory only until the person picks the client; nothing preselected for 2+ senders; phone-number senders become 'Contact N (number hidden)'; other side shown dimmed, never quoted; max 10 replies, extras counted. Unknown layouts fall back with a note. 12 unit tests incl. fuzz, 3 browser tests at 390 px.
+- Hinglish: 20 requests by a separate agent (I had already read lexicon.ts, so I did not write them). First run committed untouched (707af63): 72%, 5 wrongly Confirmed. Vocabulary-only fixes: 77%, still 5. Old eval and real posts unchanged; blind set +1 cell, replies +1.
+Gates: typecheck clean; 163 unit tests; build; 44 e2e; eval identical to baseline.
+Not done: a11y audit not re-run on the chat panel (radios and buttons are 44 px by the phone rule); no real chat exports tested.
+
 ### Tue 15 Dec 2026 02:42 IST, PR #2 merged
 - Tejas merged PR #2 at 02:37 IST (merge commit 1b98f47). r3-final rebased onto upstream/main, now level with it.
 - Live check (MEASURED): /, /test-it and /assurance answer 200, an unknown page answers 404 with our own page; the guide strip, Print or save as PDF and og:title are in the live HTML; in the browser, the Contradictions guide button opens Conflicts (2) with both quotes.
