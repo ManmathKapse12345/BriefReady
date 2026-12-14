@@ -12,9 +12,18 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 3 | WhatsApp paste and wrong-number warning | not started |
 | 4 | Reliability (blind set) | done, pushed to r3-final (in PR #2) |
 | 5 | Prior art, WHY_DIFFERENT.md | not started |
-| 6 | Docs, PDF, freeze | not started |
+| 6 | Docs, PDF, freeze | items 1-5 done, pushed; freeze waits for Wed 16 Dec 14:00 IST |
 
 ## LOG (newest first)
+### Tue 15 Dec 2026 02:30 IST, phase 6 (items 1-5; item 6, the freeze, waits for Wed 16 Dec)
+- README checked by doing it in a fresh folder: clone of r3-final, npm install 21 s, 119 unit, typecheck, build, 41 e2e, eval, npm run dev all fine (MEASURED). Added a 60-second judge path and real screenshots (docs/screens, phone and laptop). No WhatsApp import screenshot: phase 3 was not built.
+- TESTING counts brought up to date (119 / 41); known imperfections now list the blind-set misses, Chrome-only and the laptop-only load check. Real-people section stays PLANNED: no tally exists.
+- Found while auditing: the question rule from phase 4 also turned seed s09 'Can you fix my WordPress site?' Unclear on budget and limits (eval/real, not a gate). Narrowed to deadlines; real-posts, eval and blind outputs all identical to their saved files again. Lesson: eval/real/score.ts should be in the gates.
+- DISCLOSURE: final-round section; the builder's name is left as [ADD NAME] for Tejas to word.
+- PDF: BriefReady_Round3_Final_Product.pdf, 8 slides, built by scripts/build-pdf.mjs from real screenshots; most words on a slide 76; no clipping; every page opened and checked. No real-people slide: no tally.
+Gates: typecheck clean; 119 unit tests; build; 41 e2e; eval identical to baseline.
+Tejas must: merge PR #2; replace [ADD NAME] in DISCLOSURE.md; upload the PDF to Drive (Anyone with link, Viewer); pay the 399 fee; submit the form; at freeze, tag r3-final on main.
+
 ### Tue 15 Dec 2026 02:25 IST, phase 4
 - Blind set: 60 requests, 30 replies, 20 conflict texts, 20 change messages, written by a separate agent told not to read the engine. First run committed untouched (c8c1427) before any fix.
 - Fixed 5 real misses (b60 injection, b04 question, b14 'about', x11 go-live date, x08 amounts in words). One fix first broke the old eval (d16: 'Can you edit our wedding video?' became Unclear); narrowed it to deadline and budget, eval identical again.
