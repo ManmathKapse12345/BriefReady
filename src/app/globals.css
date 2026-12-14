@@ -47,3 +47,19 @@ mark.m-on { box-shadow: 0 0 0 2px var(--color-ink); background: color-mix(in okl
 @keyframes drop-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .drop-in { animation: drop-in .28s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .drop-in { animation: none; } mark.m { transition: none; } }
+
+/* Phones: every control is at least 44 px tall to tap. Links that stand alone get .tap; links inside a sentence stay inline. */
+@media (max-width: 639px) {
+  button, [role="tab"], select, textarea { min-height: 44px; }
+  summary { padding-block: 12px; }
+  .tap { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+}
+
+/* Print or save as PDF: only the draft brief, on white, full width. */
+@media print {
+  .no-print, [role="status"] { display: none !important; }
+  html, body { background: #fff; }
+  .lg\:grid-cols-\[minmax\(0\,5fr\)_minmax\(0\,6fr\)\] { grid-template-columns: 1fr !important; }
+  section { box-shadow: none !important; }
+  textarea { border: 0 !important; resize: none; }
+}

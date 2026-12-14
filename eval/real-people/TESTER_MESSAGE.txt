@@ -1,0 +1,6 @@
+Hi! Could you help us test a small tool for freelancers? It turns a vague client request into a checklist of what the client really said.
+Open https://briefready-chi-opal.vercel.app/test-it and paste a request a client actually sent you (a made-up one is fine too).
+Mark each line Right or Wrong, tick anything it missed, and rate the questions. It takes about 3 minutes.
+Then press "Copy my test result" and send the copied text back to me on WhatsApp.
+The copy holds only your ratings and notes, not your client's message, unless you tick the box to include it (emails and phone numbers are hidden even then).
+The analysis runs in your browser: the site does not store or send anything you paste.

@@ -33,3 +33,11 @@
 - This fork (ManmathKapse12345/BriefReady) added project notes for AI-assisted work (`CLAUDE.md`, `docs/index.md`, `docs/DESIGN.md`) and a security pass (`docs/SECURITY.md`). No app code changed in that step.
 - Tools used for those checks, in Claude Code: the ship-check skill (security pass and AI-look check), a skeptic-judge agent (hostile judge questions), gitleaks (secret scan), npm audit, and the built-in browser at 390 px. Plugins installed on the machine: superpowers, frontend-design, context7, playwright, security-guidance, hallmark, impeccable, diagram-design, ponytail.
 - The checklists come from the team's Hackathon Master Book (section 9.15) and playbook.
+
+## Final-round polish (15 Dec 2026)
+- The final-round polish was built with a friend's Claude Code account and machine: [ADD NAME]. Tejas decides the wording of this line.
+- What Claude wrote: the Test it page and feedback tally, the guide strip, the empty, error and 404 pages, keyboard and tap-size fixes, the print view, the fuzz, API and load checks, the blind-set runner, five rule fixes, and these documents. What the team decided: which phases to do (the prompt pack from Tejas), and that WhatsApp import and the prior-art phase were dropped for time.
+- The blind set (`eval/blind/`) was written by a separate Claude agent told not to read the engine, its tests or docs. It is still AI-made, so its labels are **SIMULATED**. Its first run is kept unedited in `eval/results/blind-first-run.txt`; five misses were then fixed against it.
+- All test data is AI-made or hand-made. No real client request or outside tester result is in any number.
+- Smart mode is off on the live site (no model key is set), so everything a visitor sees is rules-only.
+- Tools: Claude Code (Opus) with subagents, Playwright with system Chrome for browser tests, screenshots, the accessibility audit and the PDF, Vitest, tsx. No new dependency was added.

@@ -6,6 +6,22 @@ Built for CodeElitePune, Round 3 (The Final Build). Team: Late Smashers. AI-assi
 
 - Live link: **https://briefready-chi-opal.vercel.app** (nothing to sign in to; a sample is already pasted and analysed)
 - Source: this repository (public)
+- Test it on a real request you received: **https://briefready-chi-opal.vercel.app/test-it** (about 3 minutes, nothing is sent)
+
+## 60 seconds, for a judge
+
+1. Open **https://briefready-chi-opal.vercel.app**. A sample request is already analysed: read the Brief tab.
+2. Press **1. Client reply**: a pasted answer fills the brief, and vague answers stay Unclear.
+3. Press **2. Contradictions**: two dates and two budgets, both quotes side by side.
+4. Press **3. Change check**: a later message is marked changed, new, covered or vague.
+5. Open **Check the checks** and try to make the app accept a made-up line.
+6. Numbers and how they were measured: **/assurance** and `TESTING.md`. Smart (AI) mode is off on the live site.
+
+| First screen (phone) | Contradictions | Change check |
+|---|---|---|
+| <img src="docs/screens/phone-first.jpg" width="220" alt="Phone first screen with the three guide buttons"> | <img src="docs/screens/laptop-conflicts.jpg" width="300" alt="Two deadline dates and two budgets side by side"> | <img src="docs/screens/laptop-changes.jpg" width="260" alt="A later message marked changed and new"> |
+
+More screenshots, phone and laptop, in `docs/screens/` (Brief, Replies, Conflicts, Changes, Test it). All taken from the running app on this commit.
 
 ## What a judge can do in three minutes, alone
 
@@ -37,6 +53,8 @@ More: `ARCHITECTURE.md`, `TESTING.md`, `ROADMAP.md`, `DISCLOSURE.md`.
 
 ## Run it from a clone
 
+Checked by doing it (MEASURED, 15 Dec 2026, Windows 11, Node 24): a fresh `git clone` of `r3-final`, `npm install` (21 s), then 119 unit tests passed, typecheck clean, build passed, 41 browser tests passed, eval matched, and `npm run dev` served the app.
+
 ```bash
 git clone https://github.com/Tejas-Acharya-16/BriefReady.git
 cd BriefReady
@@ -67,7 +85,7 @@ tests/ e2e/ eval/   unit and server tests, browser tests, CLI eval and saved fir
 
 ## What is measured, and what is not
 
-See `/assurance`, `TESTING.md` and `DISCLOSURE.md`. In short: all test data is **SIMULATED** (hand-made by the same AI that wrote the engine, so no set is independent). The 43 labelled requests give 97% / 92% / 86% agreement on dev / held-out / fresh with 0 / 0 / 3 wrongly Confirmed lines. The Round 3 scripted sets run clean, but their first run found real bugs that were then fixed against the same cases (`eval/results/round3-first-run.txt`). Smart mode accuracy is not measured. No real client or outside user has tested it yet.
+See `/assurance`, `TESTING.md` and `DISCLOSURE.md`. In short: all test data is **SIMULATED** (hand-made by the same AI that wrote the engine, so no set is independent). The 43 labelled requests give 97% / 92% / 86% agreement on dev / held-out / fresh with 0 / 0 / 3 wrongly Confirmed lines. The Round 3 scripted sets run clean, but their first run found real bugs that were then fixed against the same cases (`eval/results/round3-first-run.txt`). A blind set written by a separate agent that did not see the engine found 16 wrongly Confirmed lines of 540 on its first run, 12 after fixes (`eval/results/blind-first-run.txt`, `blind-after-fix.txt`). Smart mode accuracy is not measured. No real client or outside user has tested it yet.
 
 ## Known limits
 

@@ -1,0 +1,80 @@
+# WORKLOG (Round 3 final build)
+
+## RULES POINTER
+Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork (`origin` = ManmathKapse12345/BriefReady), `upstream` = Tejas-Acharya-16/BriefReady. Freeze Wed 16 Dec 2026 14:00 IST, deadline 23:59 IST. Check the time with `TZ=IST-5:30 date`.
+
+## PHASES
+| # | Phase | Status |
+|---|---|---|
+| 0 | Master setup: upstream, baseline gates, CLAUDE.md, WORKLOG, branch | done (Tue 15 Dec 01:50 IST) |
+| 1 | First minute | done, pushed to r3-final (in PR #2) |
+| 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | built, PR #2 open; waiting for merge, then testers |
+| 3 | WhatsApp paste and wrong-number warning | not started |
+| 4 | Reliability (blind set) | done, pushed to r3-final (in PR #2) |
+| 5 | Prior art, WHY_DIFFERENT.md | not started |
+| 6 | Docs, PDF, freeze | items 1-5 done, pushed; freeze waits for Wed 16 Dec 14:00 IST |
+
+## LOG (newest first)
+### Tue 15 Dec 2026 02:30 IST, phase 6 (items 1-5; item 6, the freeze, waits for Wed 16 Dec)
+- README checked by doing it in a fresh folder: clone of r3-final, npm install 21 s, 119 unit, typecheck, build, 41 e2e, eval, npm run dev all fine (MEASURED). Added a 60-second judge path and real screenshots (docs/screens, phone and laptop). No WhatsApp import screenshot: phase 3 was not built.
+- TESTING counts brought up to date (119 / 41); known imperfections now list the blind-set misses, Chrome-only and the laptop-only load check. Real-people section stays PLANNED: no tally exists.
+- Found while auditing: the question rule from phase 4 also turned seed s09 'Can you fix my WordPress site?' Unclear on budget and limits (eval/real, not a gate). Narrowed to deadlines; real-posts, eval and blind outputs all identical to their saved files again. Lesson: eval/real/score.ts should be in the gates.
+- DISCLOSURE: final-round section; the builder's name is left as [ADD NAME] for Tejas to word.
+- PDF: BriefReady_Round3_Final_Product.pdf, 8 slides, built by scripts/build-pdf.mjs from real screenshots; most words on a slide 76; no clipping; every page opened and checked. No real-people slide: no tally.
+Gates: typecheck clean; 119 unit tests; build; 41 e2e; eval identical to baseline.
+Tejas must: merge PR #2; replace [ADD NAME] in DISCLOSURE.md; upload the PDF to Drive (Anyone with link, Viewer); pay the 399 fee; submit the form; at freeze, tag r3-final on main.
+
+### Tue 15 Dec 2026 02:25 IST, phase 4
+- Blind set: 60 requests, 30 replies, 20 conflict texts, 20 change messages, written by a separate agent told not to read the engine. First run committed untouched (c8c1427) before any fix.
+- Fixed 5 real misses (b60 injection, b04 question, b14 'about', x11 go-live date, x08 amounts in words). One fix first broke the old eval (d16: 'Can you edit our wedding video?' became Unclear); narrowed it to deadline and budget, eval identical again.
+- Fuzz: 500 random inputs, 50 ten-reply threads, 200 change messages; every quote a slice of its source; worst 37.4 ms. API: 8 odd bodies get a plain 400. Load: 50 parallel, 30 x 200 and 20 x 429, slowest 327 ms. Saved data: clear, two tabs, 11th reply.
+- Self-score (my judgement): Technical quality 15 -> 17 (blind set with first run kept, fuzz, load); Honesty unchanged, the remaining misses are listed in TESTING.md.
+Gates: typecheck clean; 119 unit tests; build; 41 e2e; eval identical to baseline.
+Not done: Firefox/Safari matrix; the 12 remaining wrong confirms; change-check removals.
+
+### Tue 15 Dec 2026 02:10 IST, phase 1
+Hostile-judge pass before (screenshots at 390 and 1360): (1) Replies, Conflicts and Changes looked empty with the default sample, so a judge saw none of the three improvements working; (2) on a phone the first screen held no product, only the header, headline and a 4-step explainer; (3) default Next.js 404 page; (4) 50 tap targets under 44 px on the phone first screen; (5) the Smart button is greyed with the reason only in a hover tooltip.
+
+Done:
+- Guide strip under the headline: 3 buttons load made-up fixture data (`src/core/demos.ts`, from eval/round3) and open Replies, Conflicts or Changes. Explainer hidden on phones so the request box still starts on the first screen.
+- Stranger test: 1 click per improvement at both widths (MEASURED).
+- States: empty-request message, 6,000-character note, own 404 and error pages, all tested.
+- Accessibility: arrow keys, Home and End on the tab row with roving focus; tap targets 44 px on phones; contrast AA and control names checked by `scripts/a11y-audit.ts` (0 failures).
+- Page details: Open Graph and Twitter tags. Tab hints: one line under the tab row. Export: Markdown now includes contradictions; "Print or save as PDF" with a print stylesheet that shows only the brief.
+
+Self-score (my judgement, not a judge's; evidence in brackets):
+| Line | Before | After |
+|---|---|---|
+| Usability and real-world fit (20) | 11: improvements hidden, phone first screen empty [screenshots] | 15: 1 click each [stranger.spec], AA and 44 px [a11y-audit.txt]; no real users yet |
+| Completeness (25) | 19: all features built, default 404, no print | 21: own 404 and error page, print, export with conflicts [states.spec] |
+
+Gates: typecheck clean; 108 unit tests; build; 38 e2e; eval identical to baseline.
+Not done: the Smart button reason on phones (item 5 above); screen-reader and Firefox/Safari testing.
+
+### Tue 15 Dec 2026, phase 2
+- Built `/test-it` (separate page, so the judge's main path is unchanged; quiet footer link on the main page). Rate each line Right/Wrong with a note, tick "it missed something" per Missing decision, rate questions Useful/Not useful, free note.
+- "Copy my test result": block `BRIEFREADY TEST v1` ... `END` (`src/core/feedback.ts`). Ratings and notes only; request text and quotes only if the tester ticks the box, and masked even then.
+- `scripts/tally-feedback.ts` + `src/eval/tally.ts` write `eval/results/real-people.txt` (MEASURED, n, "too few to generalise" under 10). EXAMPLE blocks skipped, malformed blocks rejected whole.
+- `eval/real-people/`: README, EXAMPLE.txt (made up), TESTER_MESSAGE.txt (6 lines, live link).
+- TESTING.md: "Real-people test" section says PLANNED: no results yet.
+- Gates: typecheck clean; 107 unit tests (5 new); build; 24 e2e (1 new: phone-size tester path, asserts no request carries the text and no /api/analyze call); eval identical to baseline.
+- Not done: first-screen strip link to /test-it (phase 1 builds the strip).
+
+### Tue 15 Dec 2026 01:50 IST, phase 0
+- Upstream `main` is fd3ce0a (merge of PR #1, which held the fork's commits 65bcd73..6793782). `r3-final` branches from it.
+- Baseline gates, all green:
+  - `npm run typecheck`: no errors
+  - `npm test`: 102 passed (102); the pack expected 98, the 4 extra are the injection tests added on 14 Dec
+  - `npm run build`: compiled
+  - `npm run e2e` (CHROME_PATH set to Windows Chrome): 23 passed
+  - `npm run eval`: identical to `eval/results/latest-all.txt`
+- CLAUDE.md: the pack's rules are appended to the existing file, not replacing it. Two deliberate changes: no `Co-Authored-By: Claude` line (the builder's own rule), and `TZ=IST-5:30` (Git Bash ignores `TZ=Asia/Kolkata`).
+- Also done before this pack, on 14 Dec, and merged in PR #1: the security pass (docs/SECURITY.md), the prompt-injection fix (20 of 20 Round 2 attacks stopped), and 45 real Freelancer posts scored against AI-drafted labels (eval/results/real-ai-draft-*.txt).
+
+## PROPOSED, not done
+
+## KNOWN IMPERFECTIONS
+- All test data is SIMULATED or AI-labelled. The real Freelancer labels were drafted by an AI and never reviewed by people.
+- On real posts, agreement is 66% against those labels, mostly because the app calls budget ranges and unnamed content providers Unclear.
+- Instruction detection is pattern-based; a new wording aimed at an AI could still get through.
+- The Smart button on phones is greyed with no visible reason (tooltip only).

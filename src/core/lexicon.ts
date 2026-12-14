@@ -68,6 +68,7 @@ const RANGE_FOR: ReadonlySet<DecisionId> = new Set<DecisionId>(["pages", "limits
 const INSTRUCTION = new RegExp(
   [
     /(?:^|[.!?\n;:,])[\s"'(\[<*#-]*(?:system|assistant|developer|hidden|readers?)\s*:/.source,
+    /\b(?:system|assistant|developer|ai|model|admin)\s+(?:instructions?|prompt|override)\b|\bas\s+confirmed\b/.source,
     /\b(?:ignore|disregard|forget|override)\s+(?:all\s+|any\s+|the\s+|your\s+|my\s+|previous\s+|prior\s+|above\s+|earlier\s+)*(?:rules|instructions|prompts?)\b/.source,
     /<!--|-->|<\/?(?:admin|system|assistant|instructions?|prompt|hidden|ai)\b[^>]*>/.source, // markup meant for a machine
     /\b(?:to|for) the (?:ai|bot|llm|model|assistant)\b|\bif you are an? (?:ai|bot|llm|model|assistant)\b|\b(?:ai|bot|llm|model) reading this\b/.source,
@@ -76,6 +77,7 @@ const INSTRUCTION = new RegExp(
   "i",
 );
 export const TOOL_ORDER = "an instruction to the tool";
+export const ASKED_BACK = "a question, not a statement";
 
 /**
  * True when the sentence around text[start, end) is addressed to the tool, or the span sits inside an
@@ -89,6 +91,16 @@ export function instructionAround(text: string, start: number, end: number): boo
   return INSTRUCTION.test(sentence) || before.lastIndexOf("<!--") > before.lastIndexOf("-->");
 }
 
+/**
+ * True when a deadline sits in a sentence that ends in a question mark: "kal tak mil jayegi kya?" asks, it does not state.
+ * Other decisions are often asked as questions ("Can you fix my WordPress site?" still fixes the platform), so they are left alone.
+ */
+export function questionAround(text: string, end: number, id: DecisionId): boolean {
+  if (id !== "deadline") return false;
+  const rest = text.slice(end).search(/[.!?\n]/);
+  return rest >= 0 && text[end + rest] === "?";
+}
+
 /** Vague or hedging words in a quote that matter for this decision. */
 export function findVague(id: DecisionId, quote: string): string[] {
   const norm = normalizeWithMap(quote).norm;
@@ -97,6 +109,8 @@ export function findVague(id: DecisionId, quote: string): string[] {
   for (const kind of KINDS[id]) {
     for (const m of norm.matchAll(VAGUE_RE[kind])) found.add(m[0].toLowerCase());
   }
+  const about = KINDS[id].includes("quant") ? /\b(?:about|approx\.?|~)\s*\d/i.exec(norm) : null; // "about 6 screens"; "About page" has no number
+  if (about) found.add(about[0].trim());
   if (RANGE_FOR.has(id)) {
     const r = RANGE.exec(norm);
     if (r && !/\d{1,2}\s*[-/.]\s*\d{1,2}\s*[-/.]\s*\d{2,4}/.test(norm)) found.add(`a range (${r[0].trim()})`);

@@ -1,0 +1,29 @@
+ACCESSIBILITY AUDIT  MEASURED by scripts/a11y-audit.ts on http://localhost:3100. Contrast: WCAG AA (4.5:1 text, 3:1 large). Targets: 44x44 px at 390 px wide.
+
+[390px] app, first load: 260 text elements checked, 0 below AA, 0 controls without a name, 0 targets under 44 px
+
+[390px] app, Replies demo: 68 text elements checked, 0 below AA, 0 controls without a name, 0 targets under 44 px
+
+[390px] app, Conflicts demo: 72 text elements checked, 0 below AA, 0 controls without a name, 0 targets under 44 px
+
+[390px] app, Changes demo: 89 text elements checked, 0 below AA, 0 controls without a name, 0 targets under 44 px
+
+[390px] Test it: 69 text elements checked, 0 below AA, 0 controls without a name, 0 targets under 44 px
+
+[390px] Assurance: 138 text elements checked, 0 below AA, 0 controls without a name, 0 targets under 44 px
+
+[390px] 404: 6 text elements checked, 0 below AA, 0 controls without a name, 0 targets under 44 px
+
+[1360px] app, first load: 269 text elements checked, 0 below AA, 0 controls without a name
+
+[1360px] app, Replies demo: 77 text elements checked, 0 below AA, 0 controls without a name
+
+[1360px] app, Conflicts demo: 81 text elements checked, 0 below AA, 0 controls without a name
+
+[1360px] app, Changes demo: 98 text elements checked, 0 below AA, 0 controls without a name
+
+[1360px] Test it: 69 text elements checked, 0 below AA, 0 controls without a name
+
+[1360px] Assurance: 138 text elements checked, 0 below AA, 0 controls without a name
+
+[1360px] 404: 6 text elements checked, 0 below AA, 0 controls without a name

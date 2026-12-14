@@ -1,0 +1,13 @@
+Made-up example of what a tester sends back. The script skips blocks whose first line says EXAMPLE.
+
+BRIEFREADY TEST v1 EXAMPLE
+line|deliverable|confirmed|right|
+line|pages|confirmed|right|
+line|deadline|confirmed|wrong|the 20th was the shoot date, not the deadline
+line|limits|unclear|right|
+missing|features|ok|
+missing|approver|missed|they said "my partner decides"
+question|limits|useful
+question|done|not-useful
+note|fast, I would use the questions
+END

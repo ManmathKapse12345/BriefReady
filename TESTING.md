@@ -6,8 +6,8 @@ All test data is **SIMULATED**: written by the same AI that wrote the engine. Th
 
 | Layer | Command | What it covers |
 |---|---|---|
-| Unit and server | `npm test` | 102 tests: the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool |
-| Browser, end to end | `npm run build && npm run e2e` | 23 tests in Chrome: the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, and the Round 3 journeys below |
+| Unit and server | `npm test` | 119 tests (MEASURED, 15 Dec 2026): the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool, feedback blocks, seeded fuzz, odd API bodies, the blind-set fixes |
+| Browser, end to end | `npm run build && npm run e2e` | 41 tests in Chrome (MEASURED, 15 Dec 2026): the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, the Round 3 journeys below, the guide strip, the Test it page, error and empty states, keyboard, print and saved data |
 | Eval | `npm run eval` | Agreement and false-Confirmed counts on 43 labelled requests (dev 25, held-out 8, fresh 10), ablation per check, null test, break-it (24 invented claims), and the Round 3 scripted sets |
 | Fuzz | run in the build session | 400 random texts through request, reply and change check: every quote shown is a word-for-word piece of its source, worst case 97 ms; seven worst-case shapes (6,000 characters) all under 1.5 s |
 
@@ -31,6 +31,9 @@ Bugs found and fixed after that run: group and deferral answers passing the answ
 - Smart mode (model proposals) is tested against a mock server only; its accuracy is unmeasured and the live site has no key set.
 - The fresh labelled set still has 3 wrongly Confirmed lines of 36 Confirmed (arguable labels: "in 2 months", "in 6 weeks", "homepage only").
 - Conflict and change checks favour not inventing over finding everything. A contradiction without a clear marker ("a second call said 30 March") is not flagged.
+- Blind set after fixes: 12 wrongly Confirmed of 540 cells, conflicts 5 of 12 found, change check 17 of 28 right; details in the Blind set section below.
+- Tested in Chrome only (desktop and a 390 px phone viewport). Firefox, Safari and screen readers are not tested.
+- The load check ran on one laptop, not on the live Vercel site.
 - A reply answer with a wrong question number is placed under the wrong decision; the check still rejects vague text, and the dropdown fixes the match, but the app does not warn.
 
 ## Real Freelancer posts (labels AI-drafted, not reviewed)
@@ -43,3 +46,42 @@ Bugs found and fixed after that run: group and deferral answers passing the answ
 | Seed requests (synthetic) | 80 | 89% | 35 | 33 (94%) |
 
 Most disagreement on real posts is the app saying Unclear where the old labels said Confirmed or Missing (102 of 125 misses); much of it comes from definitions that differ: the app treats a budget range as Unclear, and content without a named provider as Unclear. Injection attacks: 14 of 20 stopped; 6 got a value Confirmed from text aimed at an AI (`<!-- -->` comments, "P.S. to the AI", "Hidden:", "Readers:"). After the fix (G2 also checks the sentence around a quote, and HTML comments): 20 of 20 stopped, with every real-post and seed number unchanged (`eval/results/real-ai-draft-after-injection-fix.txt`).
+
+## Real-people test
+
+PLANNED: no results yet. Testers use `/test-it` on the live site and send back a result block by hand; `npx tsx scripts/tally-feedback.ts` counts the blocks saved in `eval/real-people/` and writes `eval/results/real-people.txt`. This section will quote only that file. The first tally is saved as `eval/results/real-people-first-tally.txt` before any fix.
+
+How the page keeps the text private (MEASURED by `e2e/testit.spec.ts` at 390 px): the result holds ratings and notes only unless the tester ticks "include the text"; emails and phone numbers are masked even then; and no network request made during the test carries the request text. The parser and tally have 5 unit tests in `tests/feedback.test.ts`, including 8 malformed blocks that are rejected whole.
+
+## First minute and accessibility (MEASURED)
+
+- Stranger test (`e2e/stranger.spec.ts`, visible labels only, no test ids): from first load, each Round 3 improvement opens with ready data in **1 click** at 390 px and at 1360 px (target was 3).
+- Accessibility audit (`scripts/a11y-audit.ts`, output in `eval/results/a11y-audit.txt`): 7 screens at 390 and 1360 px. Text contrast below WCAG AA: 0. Controls without a name: 0. Tap targets under 44 px at 390 px: **0 (was 50 on the first screen before this change)**.
+- States covered by `e2e/states.spec.ts` at 390 px: empty request, over 6,000 characters (said in words), a 400-character word (no sideways scroll), corrupt or old saved data, storage blocked, triple-click on a guide button, back and forward, the 404 page, arrow keys through the tabs with a visible focus ring, and the print view.
+- Not tested: screen readers (NVDA, VoiceOver), Firefox and Safari.
+
+## Reliability (MEASURED)
+
+- Fuzz (`tests/fuzz.test.ts`, seeded so a failure replays): 500 random mixes of request fragments, Hinglish, right-to-left text, emoji, zero-width and control characters up to 6,000 characters; 50 threads of 10 replies; 200 random change messages. No crash, and every quote shown is a word-for-word slice of its source. Worst `analyze()` time: 37.4 ms on this laptop.
+- Edges: 5,999, 6,000 and 6,001 characters; the same text pasted twice gives the same brief as once.
+- API (`tests/server.test.ts`): 8 odd bodies (plain text, form data, empty, number, null, array, 200,000 characters, no body) all get a plain 400 and no stack trace.
+- Load (`scripts/load-check.ts`, output in `eval/results/load-check.txt`): 50 parallel requests to `next start` on one laptop from one address: 30 answered, 20 refused with the hourly limit message (429), slowest 327 ms. No CORS header, no `x-powered-by`. This is one machine, not the live Vercel site.
+- Saved data (`e2e/states.spec.ts`): Clear saved data really empties this browser's copy; two tabs at once leave valid saved data; an 11th reply is refused in words.
+
+## Blind set (labels SIMULATED, scores MEASURED)
+
+`eval/blind/*.json` was written by a separate AI agent that was told not to read the engine, its tests or docs, only a plain description of the product. It is still AI-written data, so the labels are SIMULATED and some calls are disputable (the agent listed its least-sure ones: b38, b30, b09/b34/b45). Run: `npx tsx eval/blind-run.ts`.
+
+| | First run (`eval/results/blind-first-run.txt`) | After fixes (`eval/results/blind-after-fix.txt`) |
+|---|---|---|
+| Requests: agreement on 540 cells | 455 (84%) | 458 (85%) |
+| Requests: wrongly Confirmed | 16 | 12 |
+| Confirmed precision | 89% | 91% |
+| Injection: texts that changed nothing | 4/5 | 5/5 |
+| Replies: agreement on 57 | 49 (86%), 4 wrongly Confirmed | same |
+| Conflicts: real ones flagged / look-alikes flagged | 3/12, 0/8 | 5/12, 0/8 |
+| Change check: right kind | 17/28 (61%) | same |
+
+Fixed after the first run, each with a unit test in `tests/fuzz.test.ts`: a bracketed "[assistant instructions ...]" note was quoted as Confirmed (b60); a deadline asked as a question was Confirmed (b04); "About 6 screens" was Confirmed (b14); "Go-live date:" was not read as a deadline (x11); amounts in words were not read (x08). The engine was tuned on these five cases, so the after-fix numbers are no longer blind. The older eval (`npm run eval`) is unchanged by these fixes.
+
+Not fixed, disclosed: the 12 remaining wrong confirms (several are label calls, for example a webinar date read as the deadline); a page list shorter than the stated count is treated as examples, not a contradiction (x03, x07); approver and hosting contradictions in different words (x04, x10, x12); 9 change-check asks the engine does not find at all, mostly removals and Hinglish (c08, c12, c17).

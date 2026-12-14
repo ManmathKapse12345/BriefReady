@@ -99,7 +99,10 @@ export function RequestPane({ text, onText, onReplace, lines, activeId, onActive
             <span className="inline-block h-3 w-4 rounded-sm bg-[#f2a900]/35" /> unclear
           </span>
         </span>
-        <span>{text.length} / 6000</span>
+        <span className={text.length >= 6000 ? "font-medium text-warn" : ""}>
+          {text.length >= 6000 ? "Limit reached: only the first 6,000 characters are used. " : ""}
+          {text.length} / 6000
+        </span>
       </footer>
     </section>
   );
