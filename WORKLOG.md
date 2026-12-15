@@ -15,6 +15,13 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 6 | Docs, PDF, freeze | items 1-5 done, pushed; freeze waits for Wed 16 Dec 14:00 IST |
 
 ## LOG (newest first)
+### Tue 15 Dec 2026 16:01 IST, Firefox and WebKit (phase 4 item 7)
+- First run, tests unchanged: Firefox 40/44, WebKit 38/44 (eval/results/browsers-first-run.txt). 4 on each were a Chrome-only clipboard permission in the tests.
+- Real bug found: the effect that keeps the open tab in view also ran on first load, so on a phone a swiped tab row snapped back and the tap missed. One-line fix in Workbench.tsx; new test fails 5/5 without it (Chrome and WebKit) and passes with it.
+- After: 45/45 on Chrome, Firefox and WebKit, three runs each. Firefox and WebKit tests wait for the page to settle and capture copied text; Chrome runs strict. Real copy buttons checked by hand-written probe on both: they work.
+Gates: typecheck clean; 163 unit tests; build; 45 e2e; eval identical to baseline.
+Not done: Safari on a Mac or iPhone, screen readers.
+
 ### Tue 15 Dec 2026 14:35 IST, phase 5
 - Prior art: 16 searches, every tool in the table opened and read (public pages and abstracts only, no sign-ups). docs/WHY_DIFFERENT.md has the table, the NOT new / NEW / CANNOT CLAIM lists and the search log. Closest match: Briefance (paste email, brief, gaps, later-message check). Linked from README; two sentences on PDF slide 7.
 - qracorp.com answers 403 to curl but opens in a browser; the other links answer 200 to curl.

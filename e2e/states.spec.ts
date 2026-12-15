@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./helpers";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -95,6 +96,19 @@ test("keyboard only: arrow keys move through the tabs and focus is visible", asy
   await expect(page.getByRole("tab", { name: "Check the checks" })).toHaveAttribute("aria-selected", "true");
   const outline = await page.getByRole("tab", { name: "Check the checks" }).evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(outline).not.toBe("none");
+});
+
+test("a tab row swiped while the page is still starting stays where it was put", async ({ page }) => {
+  await page.addInitScript(() => {
+    const swipe = () => {
+      const row = document.querySelector("[role=tablist]");
+      if (row) row.scrollLeft = 120;
+      else requestAnimationFrame(swipe);
+    };
+    requestAnimationFrame(swipe);
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(await page.getByRole("tablist").evaluate((e) => e.scrollLeft)).toBe(120);
 });
 
 test("print view shows only the brief, and each tab has a one-line hint", async ({ page }) => {

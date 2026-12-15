@@ -7,7 +7,7 @@ All test data is **SIMULATED**: written by the same AI that wrote the engine. Th
 | Layer | Command | What it covers |
 |---|---|---|
 | Unit and server | `npm test` | 163 tests (MEASURED, 15 Dec 2026): the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool, feedback blocks, seeded fuzz, odd API bodies, the blind-set fixes, the wrong-number warning for every pair of decisions, WhatsApp chat parsing |
-| Browser, end to end | `npm run build && npm run e2e` | 44 tests in Chrome (MEASURED, 15 Dec 2026): the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, the Round 3 journeys below, the guide strip, the Test it page, error and empty states, keyboard, print, saved data, and the WhatsApp paste at phone width |
+| Browser, end to end | `npm run build && npm run e2e` | 45 tests in Chrome, and the same 45 in Playwright's Firefox and WebKit with `E2E_BROWSER=firefox` or `webkit` (MEASURED, 15 Dec 2026): the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, the Round 3 journeys below, the guide strip, the Test it page, error and empty states, keyboard, print, saved data, and the WhatsApp paste at phone width |
 | Eval | `npm run eval` | Agreement and false-Confirmed counts on 43 labelled requests (dev 25, held-out 8, fresh 10), ablation per check, null test, break-it (24 invented claims), and the Round 3 scripted sets |
 | Fuzz | run in the build session | 400 random texts through request, reply and change check: every quote shown is a word-for-word piece of its source, worst case 97 ms; seven worst-case shapes (6,000 characters) all under 1.5 s |
 
@@ -32,7 +32,8 @@ Bugs found and fixed after that run: group and deferral answers passing the answ
 - The fresh labelled set still has 3 wrongly Confirmed lines of 36 Confirmed (arguable labels: "in 2 months", "in 6 weeks", "homepage only").
 - Conflict and change checks favour not inventing over finding everything. A contradiction without a clear marker ("a second call said 30 March") is not flagged.
 - Blind set after fixes: 12 wrongly Confirmed of 540 cells, conflicts 5 of 12 found, change check 17 of 28 right; details in the Blind set section below.
-- Tested in Chrome only (desktop and a 390 px phone viewport). Firefox, Safari and screen readers are not tested.
+- Tested in Chrome, Firefox and WebKit on Windows (desktop and a 390 px phone viewport). WebKit is Safari's engine; Safari itself, real phones and screen readers are not tested.
+- A tap or keystroke in the first moment, before the page has finished starting, can be lost. Under load this was seen in WebKit. The Firefox and WebKit tests wait for the page to settle, so they do not cover it.
 - The load check ran on one laptop, not on the live Vercel site.
 - A reply answer with a wrong question number is flagged only when its form is plain (a bare date, an amount, a page count or list). A wrong number on a sentence answer is not flagged; the dropdown still fixes it.
 
@@ -58,7 +59,8 @@ How the page keeps the text private (MEASURED by `e2e/testit.spec.ts` at 390 px)
 - Stranger test (`e2e/stranger.spec.ts`, visible labels only, no test ids): from first load, each Round 3 improvement opens with ready data in **1 click** at 390 px and at 1360 px (target was 3).
 - Accessibility audit (`scripts/a11y-audit.ts`, output in `eval/results/a11y-audit.txt`): 8 screens at 390 and 1360 px, now including the WhatsApp panel. That panel first failed (the other sender's text was 2.80:1, the limit is 4.5:1) and was fixed. Disabled controls are skipped, as WCAG allows. Text contrast below WCAG AA: 0. Controls without a name: 0. Tap targets under 44 px at 390 px: **0 (was 50 on the first screen before this change)**.
 - States covered by `e2e/states.spec.ts` at 390 px: empty request, over 6,000 characters (said in words), a 400-character word (no sideways scroll), corrupt or old saved data, storage blocked, triple-click on a guide button, back and forward, the 404 page, arrow keys through the tabs with a visible focus ring, and the print view.
-- Not tested: screen readers (NVDA, VoiceOver), Firefox and Safari.
+- Not tested: screen readers (NVDA, VoiceOver), Safari on a Mac or iPhone.
+- Browser matrix: first run with the tests unchanged (`eval/results/browsers-first-run.txt`): Firefox 40 of 44, WebKit 38 of 44. Four failures on each were the tests asking for a clipboard permission only Chrome has. The other two on WebKit led to a real bug: on a phone the tab row snapped back while the page was starting, so an early tap could miss its tab. Chrome had it too. After the fix and a new test for it: 45 of 45 on each, three runs in a row (`eval/results/browsers-after-fix.txt`). In Firefox and WebKit the copied text is captured, not read from the real clipboard.
 
 ## Reliability (MEASURED)
 

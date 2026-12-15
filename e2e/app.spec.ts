@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { allowClipboard, expect, readClipboard, test } from "./helpers";
 
 test.describe("judge path: no sign-in, no walkthrough", () => {
   test("opens with a sample already analysed", async ({ page }) => {
@@ -19,14 +19,14 @@ test.describe("judge path: no sign-in, no walkthrough", () => {
   });
 
   test("edit a line, see the tag, reset it, and copy the brief", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await allowClipboard(context);
     await page.goto("/");
     const box = page.getByRole("textbox", { name: /^Features, editable/ }).first();
     await box.fill("“Customers can order cakes and pay by UPI” (client confirmed on call)");
     await expect(page.getByText("Edited by you").first()).toBeVisible();
     await page.getByRole("button", { name: "Copy brief" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Copied the brief" })).toBeVisible();
-    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    const clip = await readClipboard(page);
     expect(clip).toContain("# Draft brief");
     expect(clip).toContain("client confirmed on call");
     expect(clip).toContain("(edited by you)");
@@ -59,13 +59,13 @@ test.describe("judge path: no sign-in, no walkthrough", () => {
   });
 
   test("checklist can be ticked and the client message copied", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await allowClipboard(context);
     await page.goto("/");
     await page.getByRole("tab", { name: "Checklist" }).click();
     await page.getByRole("checkbox").first().check();
     await page.getByRole("tab", { name: "Questions" }).click();
     await page.getByRole("button", { name: "Copy as a message to the client" }).click();
-    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    const clip = await readClipboard(page);
     expect(clip).toContain("1. ");
     expect(clip).toContain("You wrote");
   });

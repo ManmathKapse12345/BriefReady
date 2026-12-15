@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { allowClipboard, expect, readClipboard, test } from "./helpers";
 
 const REQUEST = "We need a website for our bakery. We need it soon. Budget is flexible. 5 pages: Home, Menu, About, Gallery, Contact. Priya approves the final design.";
 
@@ -78,7 +78,7 @@ test.describe("round 3 journeys", () => {
   });
 
   test("changes: freeze, paste a later message, see old and new side by side", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await allowClipboard(context);
     await paste(page, "We need a website for our bakery. 5 pages: Home, Menu, About, Gallery, Contact. Launch by 20 March 2027. Budget is ₹60,000 at most. Priya approves the final design.");
     await page.getByRole("tab", { name: "Changes" }).click();
     await page.getByRole("button", { name: "Freeze as agreed" }).click();
@@ -91,7 +91,7 @@ test.describe("round 3 journeys", () => {
     await expect(rep).toContainText("New, not in the brief");
     await expect(rep).toContainText("Too vague to judge");
     await page.getByRole("button", { name: "Copy reply" }).click();
-    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    const clip = await readClipboard(page);
     expect(clip).toContain("Earlier we agreed");
   });
 

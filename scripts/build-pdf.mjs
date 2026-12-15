@@ -42,7 +42,7 @@ const slides = [
      <tr><td>Injection texts that changed nothing</td><td>4/5</td><td>5/5</td></tr>
      <tr><td>Real contradictions found (false flags)</td><td>3/12 (0/8)</td><td>5/12 (0/8)</td></tr>
    </table>
-   <p class="small">${tag("MEASURED")} 163 unit and 44 browser tests pass · fuzz, 500 random inputs, slowest 37.4 ms · 0 contrast or tap-size failures on 8 screens · eval/results/blind-first-run.txt, blind-after-fix.txt, a11y-audit.txt</p>`,
+   <p class="small">${tag("MEASURED")} 163 unit tests pass; 45 browser tests pass in Chrome, Firefox and WebKit · fuzz, 500 random inputs, slowest 37.4 ms · 0 contrast or tap-size failures on 8 screens · eval/results/blind-first-run.txt, blind-after-fix.txt, a11y-audit.txt, browsers-after-fix.txt</p>`,
   // 7. What is different (two sentences from docs/WHY_DIFFERENT.md)
   `<h1>The parts are known. The rule is strict.</h1>
    <p>The closest tools we read about already turn client messages into briefs, list the gaps and check later requests.</p>
@@ -55,7 +55,7 @@ const slides = [
      <li>All labelled data is AI-made ${tag("SIMULATED")}</li>
      <li>12 wrong confirms and 7 missed contradictions remain on the blind set</li>
      <li>Smart (AI) mode is off on the live site; its accuracy is unmeasured</li>
-     <li>Chrome only: Firefox, Safari and screen readers not tested</li>
+     <li>Safari on a real Mac or iPhone and screen readers not tested</li>
    </ul>`,
   // 9. Roadmap
   `<h1>Next ${tag("PLANNED")}</h1>

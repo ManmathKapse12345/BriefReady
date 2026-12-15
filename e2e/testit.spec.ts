@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, allowClipboard, readClipboard } from "./helpers";
 
 // Made-up request with a marker word, so any request text leaving the browser is easy to spot.
 const REQUEST = "Hi, need a 5 page website for my zqxbakery. Deadline 20 January. Budget around 15-20k. Mail me at riya@example.com";
@@ -6,7 +6,7 @@ const REQUEST = "Hi, need a 5 page website for my zqxbakery. Deadline 20 January
 test.use({ viewport: { width: 390, height: 844 } });
 
 test("a tester rates a request and copies a result, and the request text never leaves the browser", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await allowClipboard(context);
   const sent: string[] = [];
   page.on("request", (r) => sent.push(`${r.url()} ${r.postData() ?? ""}`));
 
@@ -25,7 +25,7 @@ test("a tester rates a request and copies a result, and the request text never l
   await expect(page.getByText(`${n} of ${n} lines rated.`)).toBeVisible();
 
   await page.getByRole("button", { name: "Copy my test result" }).click();
-  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  const clip = await readClipboard(page);
   expect(clip.startsWith("BRIEFREADY TEST v1")).toBe(true);
   expect(clip).toContain("|wrong|my test note");
   expect(clip).toContain("missing|approver|missed|");

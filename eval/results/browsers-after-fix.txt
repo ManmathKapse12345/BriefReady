@@ -1,0 +1,13 @@
+BROWSER MATRIX, AFTER FIXES  MEASURED 15 Dec 2026, Windows 11, Playwright 1.65.2. 45 tests (one added), each suite run 3 times (135).
+App: one fix, the phone tab row no longer snaps back while the page is starting (it did so in Chrome too).
+Tests: in Firefox and WebKit the copied text is captured instead of read from the real clipboard, and every page load waits until the page has settled. Chrome runs strict.
+WebKit is Safari's engine on Windows, not Safari on a Mac or iPhone.
+
+== firefox
+  135 passed (2.8m)
+
+== webkit
+  135 passed (1.5m)
+
+== chromium
+  135 passed (1.2m)

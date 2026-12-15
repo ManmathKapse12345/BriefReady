@@ -207,6 +207,7 @@ export function Workbench() {
 
   // On a phone the tab row scrolls sideways: keep the open tab in view.
   useEffect(() => {
+    if (!hydrated) return; // not on first load: a tap that has just swiped the row would lose its tab
     const el = document.getElementById(`tab-${tab}`);
     const row = el?.parentElement;
     if (el && row) row.scrollLeft = Math.max(0, el.offsetLeft - row.offsetLeft - 12); // sideways only, never moves the page
