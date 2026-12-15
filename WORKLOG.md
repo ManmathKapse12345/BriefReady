@@ -15,6 +15,11 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 6 | Docs, PDF, freeze | items 1-5 done, pushed; freeze waits for Wed 16 Dec 14:00 IST |
 
 ## LOG (newest first)
+### Wed 16 Dec 2026 00:05 IST, hand-label form for the 45 real posts
+- eval/real/label.html: shows each post, nine choices, saves in the browser, exports labels_manmath.csv. Tried at 390 and 1280 px: export matches the template, reload keeps answers, no request leaves the page.
+- Corrected README, TESTING, DISCLOSURE and eval/real/README: they said no real text was used, or that a person had labelled it. 45 real public posts are used; their labels are AI-drafted.
+- Next: Manmath labels from f01 on. Commit the sheet first, then write the scorer and save the first run unedited, whatever the number.
+
 ### Tue 15 Dec 2026 16:01 IST, Firefox and WebKit (phase 4 item 7)
 - First run, tests unchanged: Firefox 40/44, WebKit 38/44 (eval/results/browsers-first-run.txt). 4 on each were a Chrome-only clipboard permission in the tests.
 - Real bug found: the effect that keeps the open tab in view also ran on first load, so on a phone a swiped tab row snapped back and the tap missed. One-line fix in Workbench.tsx; new test fails 5/5 without it (Chrome and WebKit) and passes with it.

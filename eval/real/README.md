@@ -1,14 +1,17 @@
 # Real requests: blind labels
 
-45 public Freelancer.com project posts (f01 to f45), copied by hand on 10 to 11 Dec 2026 with names replaced by [NAME], [BRAND] or [COMPANY]. These give the first accuracy figure on real text. The labels come from one person (Manmath), not from the app or an AI.
+45 public Freelancer.com project posts (f01 to f45), copied by hand on 10 to 11 Dec 2026 with names replaced by [NAME], [BRAND] or [COMPANY]. **No person has labelled them yet:** `labels_manmath.csv` is still blank, so the only figure so far uses AI-drafted labels (below). One team member (Manmath) is due to label them by hand.
 
 ## 1. The texts
 `requests.csv` holds all 45 posts in full. f32 and f35 have their links kept private because the link itself contains a name.
 
 An earlier set of labels for these posts is in `gold_ai_draft.csv` (from the Round 2 project). **An AI drafted it and the two-person review was never done.** `score.ts` maps its 13 old details to the 9 decisions and scores the app against it; the first run is in `eval/results/real-ai-draft-first-run.txt`. Treat those numbers as AI-labelled, not as independent accuracy. Human labels (step 2) replace them when done.
 
-## 2. Label (alone, before the app is run on these posts)
-Copy `labels_TEMPLATE.csv` to `labels_manmath.csv`. For each request, read **only the text** and put one letter per decision:
+## 2. Label (alone, without seeing the app's results)
+
+The app has already been run on these posts against the AI-drafted labels, so say that when the human figure is shown. The labeller should not have opened those results.
+
+Open `label.html` in a browser: it shows each post without the app's result, saves as you go, and exports `labels_manmath.csv`. Posts are done in order from f01, so a partial set is not hand-picked. For each request, read **only the text** and put one letter per decision:
 
 - **C**: the client said it concretely. You could act on it without asking.
 - **U**: the client touches on it, but you would still have to ask.

@@ -87,7 +87,7 @@ tests/ e2e/ eval/   unit and server tests, browser tests, CLI eval and saved fir
 
 ## What is measured, and what is not
 
-See `/assurance`, `TESTING.md` and `DISCLOSURE.md`. In short: all test data is **SIMULATED** (hand-made by the same AI that wrote the engine, so no set is independent). The 43 labelled requests give 97% / 92% / 86% agreement on dev / held-out / fresh with 0 / 0 / 3 wrongly Confirmed lines. The Round 3 scripted sets run clean, but their first run found real bugs that were then fixed against the same cases (`eval/results/round3-first-run.txt`). A blind set written by a separate agent that did not see the engine found 16 wrongly Confirmed lines of 540 on its first run, 12 after fixes (`eval/results/blind-first-run.txt`, `blind-after-fix.txt`). Smart mode accuracy is not measured. No real client or outside user has tested it yet.
+See `/assurance`, `TESTING.md` and `DISCLOSURE.md`. In short: almost all test data is **SIMULATED** (AI-made, so no set is independent). On 45 real public job posts the app agrees with 66% of labels, but an AI drafted those labels and no person has checked them. The 43 labelled requests give 97% / 92% / 86% agreement on dev / held-out / fresh with 0 / 0 / 3 wrongly Confirmed lines. The Round 3 scripted sets run clean, but their first run found real bugs that were then fixed against the same cases (`eval/results/round3-first-run.txt`). A blind set written by a separate agent that did not see the engine found 16 wrongly Confirmed lines of 540 on its first run, 12 after fixes (`eval/results/blind-first-run.txt`, `blind-after-fix.txt`). Smart mode accuracy is not measured. No real client or outside user has tested it yet.
 
 ## Known limits
 

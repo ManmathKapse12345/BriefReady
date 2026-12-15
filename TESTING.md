@@ -1,6 +1,6 @@
 # Testing
 
-All test data is **SIMULATED**: written by the same AI that wrote the engine. These tests show the engine does what its authors intended and that it does not invent text. They do not show how real clients write.
+Almost all test data is **SIMULATED**: written by AI, mostly the same one that wrote the engine. The one exception is 45 real Freelancer.com posts, and their labels were drafted by an AI too (see below). These tests show the engine does what its authors intended and that it does not invent text. They do not show how real clients write.
 
 ## What was run, and how
 
@@ -27,7 +27,7 @@ Bugs found and fixed after that run: group and deferral answers passing the answ
 
 ## Known imperfections
 
-- No test used a real client message or a person outside the team.
+- The 45 real posts are public job posts with AI-drafted labels. No private client message, no human-made labels and no tester outside the team are in any number yet.
 - Smart mode (model proposals) is tested against a mock server only; its accuracy is unmeasured and the live site has no key set.
 - The fresh labelled set still has 3 wrongly Confirmed lines of 36 Confirmed (arguable labels: "in 2 months", "in 6 weeks", "homepage only").
 - Conflict and change checks favour not inventing over finding everything. A contradiction without a clear marker ("a second call said 30 March") is not flagged.

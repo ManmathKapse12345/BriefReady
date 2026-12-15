@@ -9,7 +9,7 @@
 
 ## What is not claimed
 - No accuracy figure for Smart mode (the AI model path). It is built and tested against a mock server only.
-- No result on real client requests, and no testing by anyone outside the team. That is still missing.
+- No human-labelled result on real client requests, and no testing by anyone outside the team. That is still missing.
 - The Round 3 scripted tests were written by the same AI that wrote the engine, and the engine was fixed against them after their first run, so they are not an independent measure (`eval/results/round3-first-run.txt` has the first run).
 - Smart mode is not running on the live site (no model key is set there), so the live app is rules-only.
 - No claim of independent evaluation or third-party review.
@@ -38,6 +38,6 @@
 - The final-round polish was built with a friend's Claude Code account and machine: [ADD NAME]. Tejas decides the wording of this line.
 - What Claude wrote: the Test it page and feedback tally, the guide strip, the empty, error and 404 pages, keyboard and tap-size fixes, the print view, the fuzz, API and load checks, the blind-set runner, five rule fixes, the WhatsApp paste and wrong-number warning, the prior-art search (`docs/WHY_DIFFERENT.md`), and these documents. What the team decided: which phases to do (the prompt pack from Tejas). The optional "scope receipt" was left out.
 - The blind set (`eval/blind/`) was written by a separate Claude agent told not to read the engine, its tests or docs. It is still AI-made, so its labels are **SIMULATED**. Its first run is kept unedited in `eval/results/blind-first-run.txt`; five misses were then fixed against it.
-- All test data is AI-made or hand-made. No real client request or outside tester result is in any number.
+- Test data is AI-made, except 45 public Freelancer.com posts (`eval/real/`, names replaced), whose labels an AI drafted. No outside tester result is in any number.
 - Smart mode is off on the live site (no model key is set), so everything a visitor sees is rules-only.
 - Tools: Claude Code (Opus) with subagents, Playwright with system Chrome for browser tests, screenshots, the accessibility audit and the PDF, Vitest, tsx. No new dependency was added.
