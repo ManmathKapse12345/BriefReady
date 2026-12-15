@@ -42,8 +42,13 @@ const slides = [
      <tr><td>Injection texts that changed nothing</td><td>4/5</td><td>5/5</td></tr>
      <tr><td>Real contradictions found (false flags)</td><td>3/12 (0/8)</td><td>5/12 (0/8)</td></tr>
    </table>
-   <p class="small">${tag("MEASURED")} 119 unit and 41 browser tests pass · fuzz, 500 random inputs, slowest 37.4 ms · 0 contrast or tap-size failures on 7 screens · eval/results/blind-first-run.txt, blind-after-fix.txt, a11y-audit.txt</p>`,
-  // 7. Not done
+   <p class="small">${tag("MEASURED")} 163 unit and 44 browser tests pass · fuzz, 500 random inputs, slowest 37.4 ms · 0 contrast or tap-size failures on 8 screens · eval/results/blind-first-run.txt, blind-after-fix.txt, a11y-audit.txt</p>`,
+  // 7. What is different (two sentences from docs/WHY_DIFFERENT.md)
+  `<h1>The parts are known. The rule is strict.</h1>
+   <p>The closest tools we read about already turn client messages into briefs, list the gaps and check later requests.</p>
+   <p>What BriefReady adds is a strict rule for small client jobs: <b>a line is the client's own words, or it is a question.</b></p>
+   <p class="note">We compared public pages, not the products themselves, and claim no accuracy win over any of them. Table, links and all 16 searches: docs/WHY_DIFFERENT.md</p>`,
+  // 8. Not done
   `<h1>What is not done</h1>
    <ul>
      <li>No real client or outside tester yet. The Test it page is ready; ${tag("PLANNED")}</li>
@@ -52,14 +57,14 @@ const slides = [
      <li>Smart (AI) mode is off on the live site; its accuracy is unmeasured</li>
      <li>Chrome only: Firefox, Safari and screen readers not tested</li>
    </ul>`,
-  // 8. Roadmap
+  // 9. Roadmap
   `<h1>Next ${tag("PLANNED")}</h1>
    <ol>
      <li><b>Real requests, two freelancers labelling blind.</b> Replaces every SIMULATED number.</li>
      <li><b>Measure Smart mode</b> on those same labels.</li>
      <li><b>Hindi and Kannada script</b>, for mixed-language clients.</li>
      <li><b>Share a brief by link</b>: needs storage and a privacy review.</li>
-     <li><b>Import email and WhatsApp threads</b>, reply by reply.</li>
+     <li><b>Import email threads</b>, reply by reply. WhatsApp paste is built, tested only on made-up chats.</li>
    </ol>
    <p class="note">Not planned: letting a model write brief lines directly.</p>`,
 ];

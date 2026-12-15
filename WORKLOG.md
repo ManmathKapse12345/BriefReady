@@ -8,13 +8,24 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 |---|---|---|
 | 0 | Master setup: upstream, baseline gates, CLAUDE.md, WORKLOG, branch | done (Tue 15 Dec 01:50 IST) |
 | 1 | First minute | done, pushed to r3-final (in PR #2) |
-| 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | built, PR #2 open; waiting for merge, then testers |
-| 3 | WhatsApp paste and wrong-number warning | done, pushed to r3-final |
+| 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | live since PR #2; waiting for tester results |
+| 3 | WhatsApp paste and wrong-number warning | done, in PR #3 (open) |
 | 4 | Reliability (blind set) | done, pushed to r3-final (in PR #2) |
-| 5 | Prior art, WHY_DIFFERENT.md | not started |
+| 5 | Prior art, WHY_DIFFERENT.md | done, in PR #3 (open) |
 | 6 | Docs, PDF, freeze | items 1-5 done, pushed; freeze waits for Wed 16 Dec 14:00 IST |
 
 ## LOG (newest first)
+### Tue 15 Dec 2026 14:35 IST, phase 5
+- Prior art: 16 searches, every tool in the table opened and read (public pages and abstracts only, no sign-ups). docs/WHY_DIFFERENT.md has the table, the NOT new / NEW / CANNOT CLAIM lists and the search log. Closest match: Briefance (paste email, brief, gaps, later-message check). Linked from README; two sentences on PDF slide 7.
+- qracorp.com answers 403 to curl but opens in a browser; the other links answer 200 to curl.
+- Accessibility audit now covers the WhatsApp panel and counts faded text. It found one real failure, the other sender's text at 2.80:1; fixed, 0 failures on 8 screens.
+- Corrected DISCLOSURE, which still said WhatsApp import and prior art were dropped. PDF rebuilt: 9 slides, 163 / 44 tests, WhatsApp no longer listed as planned.
+- Scope receipt (optional item 4) left out: see PROPOSED.
+- Self-score: no new number. The documentation line gains a prior-art page with links and limits; whether that is worth points is for a judge to say.
+Gates: typecheck clean; 163 unit tests; build; 44 e2e; eval identical to baseline; real-posts scoring identical. A first e2e run failed because an old server of mine still held port 3100 with the previous build; stopped it and re-ran clean.
+Not done: none of the compared products was used, only read about. No outside tester results yet.
+Tejas must: merge PR #3 (phases 3 and 5); send eval/real-people/TESTER_MESSAGE.txt to testers; replace [ADD NAME] in DISCLOSURE.md.
+
 ### Tue 15 Dec 2026 02:55 IST, phase 3
 - Wrong-number warning: suggestMove flags a numbered answer that is plainly a date, amount or page count/list under another question; one click moves it. 30 unit tests (every pair, no warning on the 14 good answers).
 - WhatsApp paste: src/core/whatsapp.ts + ChatImport.tsx. The raw chat is held in memory only until the person picks the client; nothing preselected for 2+ senders; phone-number senders become 'Contact N (number hidden)'; other side shown dimmed, never quoted; max 10 replies, extras counted. Unknown layouts fall back with a note. 12 unit tests incl. fuzz, 3 browser tests at 390 px.
@@ -84,6 +95,7 @@ Not done: the Smart button reason on phones (item 5 above); screen-reader and Fi
 - Also done before this pack, on 14 Dec, and merged in PR #1: the security pass (docs/SECURITY.md), the prompt-injection fix (20 of 20 Round 2 attacks stopped), and 45 real Freelancer posts scored against AI-drafted labels (eval/results/real-ai-draft-*.txt).
 
 ## PROPOSED, not done
+- Scope receipt (phase 5, optional): copy the frozen lines with a SHA-256. Left out because a hash is easy to mistake for proof of date or a signature.
 
 ## KNOWN IMPERFECTIONS
 - All test data is SIMULATED or AI-labelled. The real Freelancer labels were drafted by an AI and never reviewed by people.

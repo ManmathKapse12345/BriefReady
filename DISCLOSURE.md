@@ -36,7 +36,7 @@
 
 ## Final-round polish (15 Dec 2026)
 - The final-round polish was built with a friend's Claude Code account and machine: [ADD NAME]. Tejas decides the wording of this line.
-- What Claude wrote: the Test it page and feedback tally, the guide strip, the empty, error and 404 pages, keyboard and tap-size fixes, the print view, the fuzz, API and load checks, the blind-set runner, five rule fixes, and these documents. What the team decided: which phases to do (the prompt pack from Tejas), and that WhatsApp import and the prior-art phase were dropped for time.
+- What Claude wrote: the Test it page and feedback tally, the guide strip, the empty, error and 404 pages, keyboard and tap-size fixes, the print view, the fuzz, API and load checks, the blind-set runner, five rule fixes, the WhatsApp paste and wrong-number warning, the prior-art search (`docs/WHY_DIFFERENT.md`), and these documents. What the team decided: which phases to do (the prompt pack from Tejas). The optional "scope receipt" was left out.
 - The blind set (`eval/blind/`) was written by a separate Claude agent told not to read the engine, its tests or docs. It is still AI-made, so its labels are **SIMULATED**. Its first run is kept unedited in `eval/results/blind-first-run.txt`; five misses were then fixed against it.
 - All test data is AI-made or hand-made. No real client request or outside tester result is in any number.
 - Smart mode is off on the live site (no model key is set), so everything a visitor sees is rules-only.

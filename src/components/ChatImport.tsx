@@ -28,7 +28,7 @@ export function ChatImport({ chat, onPick, onCancel }: { chat: Chat; onPick: (cl
       </fieldset>
       <ol className="mt-3 max-h-64 space-y-1 overflow-y-auto rounded border border-line bg-white p-2 text-[13px]" aria-label="Messages in the chat">
         {chat.messages.map((m, i) => (
-          <li key={i} className={client && m.sender !== client ? "text-mute opacity-60" : ""} data-client={client === m.sender || undefined}>
+          <li key={i} className={client && m.sender !== client ? "text-mute" : ""} data-client={client === m.sender || undefined}>
             <span className="font-medium">{m.sender}:</span> <span className="whitespace-pre-wrap">{m.text}</span>
           </li>
         ))}

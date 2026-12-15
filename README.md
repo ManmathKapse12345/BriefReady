@@ -49,6 +49,8 @@ agreed brief + new message -> claims + clauses -> change-request check
 - **Rules-only mode** runs entirely in the browser with no network call. **Smart mode** adds an AI model as a second proposer when a key is set on the server; its output goes through the same four checks. If it fails, the app falls back to rules-only and says so on screen. The live site currently runs rules-only (no key set).
 - No database, no accounts, no analytics, no cookies. The server stores nothing and does not log request text. The browser keeps your work in `localStorage` only.
 
+The parts of this idea already exist elsewhere; `docs/WHY_DIFFERENT.md` lists the closest tools, what is not new, and what we cannot claim.
+
 More: `ARCHITECTURE.md`, `TESTING.md`, `ROADMAP.md`, `DISCLOSURE.md`.
 
 ## Run it from a clone

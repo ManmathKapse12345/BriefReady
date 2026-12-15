@@ -56,7 +56,7 @@ How the page keeps the text private (MEASURED by `e2e/testit.spec.ts` at 390 px)
 ## First minute and accessibility (MEASURED)
 
 - Stranger test (`e2e/stranger.spec.ts`, visible labels only, no test ids): from first load, each Round 3 improvement opens with ready data in **1 click** at 390 px and at 1360 px (target was 3).
-- Accessibility audit (`scripts/a11y-audit.ts`, output in `eval/results/a11y-audit.txt`): 7 screens at 390 and 1360 px. Text contrast below WCAG AA: 0. Controls without a name: 0. Tap targets under 44 px at 390 px: **0 (was 50 on the first screen before this change)**.
+- Accessibility audit (`scripts/a11y-audit.ts`, output in `eval/results/a11y-audit.txt`): 8 screens at 390 and 1360 px, now including the WhatsApp panel. That panel first failed (the other sender's text was 2.80:1, the limit is 4.5:1) and was fixed. Disabled controls are skipped, as WCAG allows. Text contrast below WCAG AA: 0. Controls without a name: 0. Tap targets under 44 px at 390 px: **0 (was 50 on the first screen before this change)**.
 - States covered by `e2e/states.spec.ts` at 390 px: empty request, over 6,000 characters (said in words), a 400-character word (no sideways scroll), corrupt or old saved data, storage blocked, triple-click on a guide button, back and forward, the 404 page, arrow keys through the tabs with a visible focus ring, and the print view.
 - Not tested: screen readers (NVDA, VoiceOver), Firefox and Safari.
 
