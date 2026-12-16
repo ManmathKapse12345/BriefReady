@@ -8,13 +8,48 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 |---|---|---|
 | 0 | Master setup: upstream, baseline gates, CLAUDE.md, WORKLOG, branch | done (Tue 15 Dec 01:50 IST) |
 | 1 | First minute | done, pushed to r3-final (in PR #2) |
-| 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | built, PR #2 open; waiting for merge, then testers |
-| 3 | WhatsApp paste and wrong-number warning | not started |
+| 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | live since PR #2; waiting for tester results |
+| 3 | WhatsApp paste and wrong-number warning | done, in PR #3 (open) |
 | 4 | Reliability (blind set) | done, pushed to r3-final (in PR #2) |
-| 5 | Prior art, WHY_DIFFERENT.md | not started |
+| 5 | Prior art, WHY_DIFFERENT.md | done, in PR #3 (open) |
 | 6 | Docs, PDF, freeze | items 1-5 done, pushed; freeze waits for Wed 16 Dec 14:00 IST |
 
 ## LOG (newest first)
+### Wed 16 Dec 2026 00:05 IST, hand-label form for the 45 real posts
+- eval/real/label.html: shows each post, nine choices, saves in the browser, exports labels_manmath.csv. Tried at 390 and 1280 px: export matches the template, reload keeps answers, no request leaves the page.
+- Corrected README, TESTING, DISCLOSURE and eval/real/README: they said no real text was used, or that a person had labelled it. 45 real public posts are used; their labels are AI-drafted.
+- Next: Manmath labels from f01 on. Commit the sheet first, then write the scorer and save the first run unedited, whatever the number.
+
+### Tue 15 Dec 2026 16:01 IST, Firefox and WebKit (phase 4 item 7)
+- First run, tests unchanged: Firefox 40/44, WebKit 38/44 (eval/results/browsers-first-run.txt). 4 on each were a Chrome-only clipboard permission in the tests.
+- Real bug found: the effect that keeps the open tab in view also ran on first load, so on a phone a swiped tab row snapped back and the tap missed. One-line fix in Workbench.tsx; new test fails 5/5 without it (Chrome and WebKit) and passes with it.
+- After: 45/45 on Chrome, Firefox and WebKit, three runs each. Firefox and WebKit tests wait for the page to settle and capture copied text; Chrome runs strict. Real copy buttons checked by hand-written probe on both: they work.
+Gates: typecheck clean; 163 unit tests; build; 45 e2e; eval identical to baseline.
+Not done: Safari on a Mac or iPhone, screen readers.
+
+### Tue 15 Dec 2026 14:35 IST, phase 5
+- Prior art: 16 searches, every tool in the table opened and read (public pages and abstracts only, no sign-ups). docs/WHY_DIFFERENT.md has the table, the NOT new / NEW / CANNOT CLAIM lists and the search log. Closest match: Briefance (paste email, brief, gaps, later-message check). Linked from README; two sentences on PDF slide 7.
+- qracorp.com answers 403 to curl but opens in a browser; the other links answer 200 to curl.
+- Accessibility audit now covers the WhatsApp panel and counts faded text. It found one real failure, the other sender's text at 2.80:1; fixed, 0 failures on 8 screens.
+- Corrected DISCLOSURE, which still said WhatsApp import and prior art were dropped. PDF rebuilt: 9 slides, 163 / 44 tests, WhatsApp no longer listed as planned.
+- Scope receipt (optional item 4) left out: see PROPOSED.
+- Self-score: no new number. The documentation line gains a prior-art page with links and limits; whether that is worth points is for a judge to say.
+Gates: typecheck clean; 163 unit tests; build; 44 e2e; eval identical to baseline; real-posts scoring identical. A first e2e run failed because an old server of mine still held port 3100 with the previous build; stopped it and re-ran clean.
+Not done: none of the compared products was used, only read about. No outside tester results yet.
+Tejas must: merge PR #3 (phases 3 and 5); send eval/real-people/TESTER_MESSAGE.txt to testers; replace [ADD NAME] in DISCLOSURE.md.
+
+### Tue 15 Dec 2026 02:55 IST, phase 3
+- Wrong-number warning: suggestMove flags a numbered answer that is plainly a date, amount or page count/list under another question; one click moves it. 30 unit tests (every pair, no warning on the 14 good answers).
+- WhatsApp paste: src/core/whatsapp.ts + ChatImport.tsx. The raw chat is held in memory only until the person picks the client; nothing preselected for 2+ senders; phone-number senders become 'Contact N (number hidden)'; other side shown dimmed, never quoted; max 10 replies, extras counted. Unknown layouts fall back with a note. 12 unit tests incl. fuzz, 3 browser tests at 390 px.
+- Hinglish: 20 requests by a separate agent (I had already read lexicon.ts, so I did not write them). First run committed untouched (707af63): 72%, 5 wrongly Confirmed. Vocabulary-only fixes: 77%, still 5. Old eval and real posts unchanged; blind set +1 cell, replies +1.
+Gates: typecheck clean; 163 unit tests; build; 44 e2e; eval identical to baseline.
+Not done: a11y audit not re-run on the chat panel (radios and buttons are 44 px by the phone rule); no real chat exports tested.
+
+### Tue 15 Dec 2026 02:42 IST, PR #2 merged
+- Tejas merged PR #2 at 02:37 IST (merge commit 1b98f47). r3-final rebased onto upstream/main, now level with it.
+- Live check (MEASURED): /, /test-it and /assurance answer 200, an unknown page answers 404 with our own page; the guide strip, Print or save as PDF and og:title are in the live HTML; in the browser, the Contradictions guide button opens Conflicts (2) with both quotes.
+- Next: phase 3 (WhatsApp paste, wrong-number warning, Hinglish) and phase 5 (prior art).
+
 ### Tue 15 Dec 2026 02:30 IST, phase 6 (items 1-5; item 6, the freeze, waits for Wed 16 Dec)
 - README checked by doing it in a fresh folder: clone of r3-final, npm install 21 s, 119 unit, typecheck, build, 41 e2e, eval, npm run dev all fine (MEASURED). Added a 60-second judge path and real screenshots (docs/screens, phone and laptop). No WhatsApp import screenshot: phase 3 was not built.
 - TESTING counts brought up to date (119 / 41); known imperfections now list the blind-set misses, Chrome-only and the laptop-only load check. Real-people section stays PLANNED: no tally exists.
@@ -72,6 +107,7 @@ Not done: the Smart button reason on phones (item 5 above); screen-reader and Fi
 - Also done before this pack, on 14 Dec, and merged in PR #1: the security pass (docs/SECURITY.md), the prompt-injection fix (20 of 20 Round 2 attacks stopped), and 45 real Freelancer posts scored against AI-drafted labels (eval/results/real-ai-draft-*.txt).
 
 ## PROPOSED, not done
+- Scope receipt (phase 5, optional): copy the frozen lines with a SHA-256. Left out because a hash is easy to mistake for proof of date or a signature.
 
 ## KNOWN IMPERFECTIONS
 - All test data is SIMULATED or AI-labelled. The real Freelancer labels were drafted by an AI and never reviewed by people.

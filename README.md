@@ -21,7 +21,7 @@ Built for CodeElitePune, Round 3 (The Final Build). Team: Late Smashers. AI-assi
 |---|---|---|
 | <img src="docs/screens/phone-first.jpg" width="220" alt="Phone first screen with the three guide buttons"> | <img src="docs/screens/laptop-conflicts.jpg" width="300" alt="Two deadline dates and two budgets side by side"> | <img src="docs/screens/laptop-changes.jpg" width="260" alt="A later message marked changed and new"> |
 
-More screenshots, phone and laptop, in `docs/screens/` (Brief, Replies, Conflicts, Changes, Test it). All taken from the running app on this commit.
+Paste a WhatsApp chat export and the app asks which sender is the client, then uses only their words (`docs/screens/phone-whatsapp.jpg`). More screenshots, phone and laptop, in `docs/screens/` (Brief, Replies, Conflicts, Changes, Test it). All taken from the running app on this commit.
 
 ## What a judge can do in three minutes, alone
 
@@ -48,6 +48,8 @@ agreed brief + new message -> claims + clauses -> change-request check
 - A reply never silently replaces a Confirmed line. Contradictions are flagged, and every quote shown is cut from the client's own text.
 - **Rules-only mode** runs entirely in the browser with no network call. **Smart mode** adds an AI model as a second proposer when a key is set on the server; its output goes through the same four checks. If it fails, the app falls back to rules-only and says so on screen. The live site currently runs rules-only (no key set).
 - No database, no accounts, no analytics, no cookies. The server stores nothing and does not log request text. The browser keeps your work in `localStorage` only.
+
+The parts of this idea already exist elsewhere; `docs/WHY_DIFFERENT.md` lists the closest tools, what is not new, and what we cannot claim.
 
 More: `ARCHITECTURE.md`, `TESTING.md`, `ROADMAP.md`, `DISCLOSURE.md`.
 
@@ -85,7 +87,7 @@ tests/ e2e/ eval/   unit and server tests, browser tests, CLI eval and saved fir
 
 ## What is measured, and what is not
 
-See `/assurance`, `TESTING.md` and `DISCLOSURE.md`. In short: all test data is **SIMULATED** (hand-made by the same AI that wrote the engine, so no set is independent). The 43 labelled requests give 97% / 92% / 86% agreement on dev / held-out / fresh with 0 / 0 / 3 wrongly Confirmed lines. The Round 3 scripted sets run clean, but their first run found real bugs that were then fixed against the same cases (`eval/results/round3-first-run.txt`). A blind set written by a separate agent that did not see the engine found 16 wrongly Confirmed lines of 540 on its first run, 12 after fixes (`eval/results/blind-first-run.txt`, `blind-after-fix.txt`). Smart mode accuracy is not measured. No real client or outside user has tested it yet.
+See `/assurance`, `TESTING.md` and `DISCLOSURE.md`. In short: almost all test data is **SIMULATED** (AI-made, so no set is independent). On 45 real public job posts the app agrees with 66% of labels, but an AI drafted those labels and no person has checked them. The 43 labelled requests give 97% / 92% / 86% agreement on dev / held-out / fresh with 0 / 0 / 3 wrongly Confirmed lines. The Round 3 scripted sets run clean, but their first run found real bugs that were then fixed against the same cases (`eval/results/round3-first-run.txt`). A blind set written by a separate agent that did not see the engine found 16 wrongly Confirmed lines of 540 on its first run, 12 after fixes (`eval/results/blind-first-run.txt`, `blind-after-fix.txt`). Smart mode accuracy is not measured. No real client or outside user has tested it yet.
 
 ## Known limits
 

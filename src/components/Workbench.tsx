@@ -10,7 +10,9 @@ import type { DecisionId } from "@/core/decisions";
 import { docToMarkdown, toDoc, type Doc, type DocLine } from "@/core/compile";
 import { ProposalSchema, type Proposal } from "@/core/schema";
 import { SAMPLES } from "@/core/samples";
+import { chatToThread, parseChat, type Chat } from "@/core/whatsapp";
 import { BreakItPane } from "./BreakItPane";
+import { ChatImport } from "./ChatImport";
 import { BriefPane } from "./BriefPane";
 import { ChecklistPane, QuestionsPane } from "./ListPanes";
 import { RequestPane } from "./RequestPane";
@@ -148,14 +150,25 @@ export function Workbench() {
       .catch(() => setLlmReady(false));
   }, []);
 
+  // A pasted WhatsApp export is held in memory only, never shown or saved raw, until the person picks the client.
+  // Lines that start like chat time stamps, in a layout parseChat does not read.
+  const chatLike = useMemo(() => (text.match(/^\W{0,3}\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4},?\s+\d{1,2}[:.]\d{2}/gm)?.length ?? 0) >= 2 && !parseChat(text), [text]);
+  const [imported, setImported] = useState<{ client: string; replies: number; dropped: number } | null>(null);
+  const [chat, setChat] = useState<{ chat: Chat; raw: string; dropped?: number } | null>(null);
   const changeText = useCallback((t: string) => {
+    const c = t.length > text.length + 40 ? parseChat(t) : null;
+    if (c) return setChat({ chat: c, raw: t });
     setText(t);
     setExtras([]);
     setSmart({ status: "idle" });
-  }, []);
+  }, [text]);
 
   // A different request starts a different thread: replies and the frozen brief belong to the old one.
   const replaceRequest = useCallback((t: string) => {
+    const c = parseChat(t);
+    if (c) return setChat({ chat: c, raw: t });
+    setChat(null);
+    setImported(null);
     setText(t);
     setExtras([]);
     setSmart({ status: "idle" });
@@ -194,6 +207,7 @@ export function Workbench() {
 
   // On a phone the tab row scrolls sideways: keep the open tab in view.
   useEffect(() => {
+    if (!hydrated) return; // not on first load: a tap that has just swiped the row would lose its tab
     const el = document.getElementById(`tab-${tab}`);
     const row = el?.parentElement;
     if (el && row) row.scrollLeft = Math.max(0, el.offsetLeft - row.offsetLeft - 12); // sideways only, never moves the page
@@ -385,6 +399,34 @@ export function Workbench() {
 
       <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div className="no-print space-y-3 lg:sticky lg:top-4">
+          {chat && (
+            <ChatImport
+              chat={chat.chat}
+              onCancel={() => {
+                const raw = chat.raw;
+                setChat(null);
+                setText(raw);
+              }}
+              onPick={(client) => {
+                const t = chatToThread(chat.chat, client);
+                replaceRequest(t.request);
+                setReplies(t.replies);
+                setEditing(false);
+                setImported({ client, replies: t.replies.length, dropped: t.dropped });
+              }}
+            />
+          )}
+          {imported && !chat && (
+            <p className="rounded-md bg-accent/5 px-3 py-2 text-[13px]" role="status" data-testid="chat-imported">
+              Read from the chat: {imported.client}&apos;s first messages as the request{imported.replies ? `, and ${imported.replies} later ${imported.replies === 1 ? "message" : "messages"} as replies (Replies tab)` : ""}.
+              {imported.dropped ? ` ${imported.dropped} later ${imported.dropped === 1 ? "message was" : "messages were"} left out: the limit is 10 replies.` : ""}
+            </p>
+          )}
+          {!chat && !imported && chatLike && (
+            <p className="rounded-md bg-warn-wash px-3 py-2 text-[13px]" role="status" data-testid="chat-unrecognised">
+              This looks like a chat, but its format was not recognised, so it is read as one request, every sender included. Copy only the client&apos;s messages if you can.
+            </p>
+          )}
           <RequestPane text={text} onText={changeText} onReplace={replaceRequest} lines={requestLines} activeId={activeId} onActive={setActiveId} editing={editing} onEditing={setEditing} />
           <div className="flex flex-wrap items-center gap-3">
             {mode === "smart" ? (

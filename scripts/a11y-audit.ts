@@ -31,12 +31,13 @@ async function audit(page: Page) {
     const seen = new Set<string>();
     for (const el of Array.from(document.querySelectorAll("body *"))) {
       const own = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent!.trim());
-      if (!own) continue;
+      if (!own || el.closest(":disabled")) continue; // WCAG 1.4.3 exempts inactive controls
       const st = getComputedStyle(el);
       const r = el.getBoundingClientRect();
       if (st.visibility === "hidden" || st.display === "none" || r.width === 0 || st.opacity === "0") continue;
       const fg = parse(st.color);
-      const fa = fg.length > 3 ? fg[3]! : 1;
+      let fa = fg.length > 3 ? fg[3]! : 1;
+      for (let e: Element | null = el; e; e = e.parentElement) fa *= Number(getComputedStyle(e).opacity); // faded text has less contrast
       const bg = bgOf(el);
       const f = [0, 1, 2].map((i) => fg[i]! * fa + bg[i]! * (1 - fa));
       const [l1, l2] = [lum(f), lum(bg)].sort((a, b) => b - a);
@@ -53,7 +54,7 @@ async function audit(page: Page) {
     }
     const small: string[] = [];
     for (const el of Array.from(document.querySelectorAll("button, a[href], [role=tab], select, input, textarea, summary"))) {
-      const box = (el as HTMLInputElement).type === "checkbox" ? (el.closest("label") ?? el) : el; // a checkbox is tapped through its label
+      const box = ["checkbox", "radio"].includes((el as HTMLInputElement).type) ? (el.closest("label") ?? el) : el; // a checkbox or radio is tapped through its label
       const r = box.getBoundingClientRect();
       if (r.width === 0 || getComputedStyle(el).visibility === "hidden") continue;
       const inline = el.tagName === "A" && getComputedStyle(el).display === "inline";
@@ -82,6 +83,7 @@ for (const width of [390, 1360]) {
     ["app, Replies demo", "/", "Client reply"],
     ["app, Conflicts demo", "/", "Contradictions"],
     ["app, Changes demo", "/", "Change check"],
+    ["app, WhatsApp chat panel", "/", "Paste your own"],
     ["Test it", "/test-it", null],
     ["Assurance", "/assurance", null],
     ["404", "/no-such-page", null],
@@ -90,6 +92,10 @@ for (const width of [390, 1360]) {
     await page.evaluate(() => window.localStorage.clear());
     if (act) await page.getByRole("button", { name: new RegExp(act) }).click();
     if (path === "/test-it") await page.getByLabel("Client request", { exact: true }).fill("Need a 5 page website by 20 March 2027. Budget around 20k.");
+    if (act === "Paste your own") {
+      await page.getByRole("textbox", { name: /Paste the client.s request/ }).fill("12/12/2026, 10:03 pm - Riya: Need a website for our bakery\n12/12/2026, 10:05 pm - Arjun: What is the budget?\n12/12/2026, 10:09 pm - Riya: 1. 20 March 2027");
+      await page.getByRole("radio", { name: "Riya" }).check(); // the other sender is shown dimmed
+    }
     await page.waitForTimeout(300);
     const r = await audit(page);
     out.push(`\n[${width}px] ${name}: ${r.checked} text elements checked, ${r.low.length} below AA, ${r.unnamed.length} controls without a name${width === 390 ? `, ${r.small.length} targets under 44 px` : ""}`);

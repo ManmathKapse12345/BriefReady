@@ -1,0 +1,56 @@
+HINGLISH SET  labels SIMULATED (20 requests by a separate AI agent that did not read the engine); scores MEASURED, rules-only
+  agreement 129/180 (72%), wrongly Confirmed 5
+  Confirmed precision 41/46 (89%), recall 41/69 (59%)
+
+EVERY MISS (51)
+  h01 content     gold U got C   <- WRONGLY CONFIRMED
+  h02 approver    gold C got M
+  h03 pages       gold C got M
+  h03 content     gold C got U
+  h03 look        gold M got U
+  h03 limits      gold C got U
+  h04 deliverable gold U got C   <- WRONGLY CONFIRMED
+  h04 features    gold C got M
+  h04 approver    gold U got M
+  h04 limits      gold U got M
+  h05 pages       gold U got M
+  h05 content     gold U got C   <- WRONGLY CONFIRMED
+  h06 deliverable gold C got M
+  h06 approver    gold C got M
+  h07 features    gold C got M
+  h07 look        gold C got U
+  h07 deadline    gold U got M
+  h08 approver    gold C got M
+  h09 deliverable gold C got M
+  h09 features    gold C got M
+  h09 content     gold M got U
+  h09 done        gold C got U
+  h10 look        gold U got M
+  h10 limits      gold U got M
+  h11 pages       gold U got M
+  h11 content     gold C got U
+  h12 deliverable gold U got C   <- WRONGLY CONFIRMED
+  h12 approver    gold C got M
+  h14 pages       gold C got U
+  h14 deadline    gold U got M
+  h15 approver    gold C got M
+  h15 limits      gold C got U
+  h16 deliverable gold U got M
+  h16 pages       gold C got M
+  h16 features    gold C got M
+  h16 content     gold U got M
+  h16 deadline    gold U got M
+  h16 limits      gold U got M
+  h17 deliverable gold C got M
+  h17 features    gold C got M
+  h17 deadline    gold U got M
+  h17 approver    gold C got M
+  h18 deliverable gold C got M
+  h18 look        gold U got M
+  h18 approver    gold U got M
+  h19 pages       gold C got M
+  h19 content     gold C got U
+  h19 done        gold C got U
+  h19 limits      gold C got U
+  h20 features    gold U got C   <- WRONGLY CONFIRMED
+  h20 approver    gold U got M

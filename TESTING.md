@@ -1,13 +1,13 @@
 # Testing
 
-All test data is **SIMULATED**: written by the same AI that wrote the engine. These tests show the engine does what its authors intended and that it does not invent text. They do not show how real clients write.
+Almost all test data is **SIMULATED**: written by AI, mostly the same one that wrote the engine. The one exception is 45 real Freelancer.com posts, and their labels were drafted by an AI too (see below). These tests show the engine does what its authors intended and that it does not invent text. They do not show how real clients write.
 
 ## What was run, and how
 
 | Layer | Command | What it covers |
 |---|---|---|
-| Unit and server | `npm test` | 119 tests (MEASURED, 15 Dec 2026): the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool, feedback blocks, seeded fuzz, odd API bodies, the blind-set fixes |
-| Browser, end to end | `npm run build && npm run e2e` | 41 tests in Chrome (MEASURED, 15 Dec 2026): the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, the Round 3 journeys below, the guide strip, the Test it page, error and empty states, keyboard, print and saved data |
+| Unit and server | `npm test` | 163 tests (MEASURED, 15 Dec 2026): the four checks, text matching, rules, answer parsing and concreteness, claims, conflicts, thread merge, change check, model route with a mock server, fallback, rate limit, orders addressed to the tool, feedback blocks, seeded fuzz, odd API bodies, the blind-set fixes, the wrong-number warning for every pair of decisions, WhatsApp chat parsing |
+| Browser, end to end | `npm run build && npm run e2e` | 45 tests in Chrome, and the same 45 in Playwright's Firefox and WebKit with `E2E_BROWSER=firefox` or `webkit` (MEASURED, 15 Dec 2026): the judge path, edit/copy/add, checklist, make-the-model-lie, assurance page, phone width, the Round 3 journeys below, the guide strip, the Test it page, error and empty states, keyboard, print, saved data, and the WhatsApp paste at phone width |
 | Eval | `npm run eval` | Agreement and false-Confirmed counts on 43 labelled requests (dev 25, held-out 8, fresh 10), ablation per check, null test, break-it (24 invented claims), and the Round 3 scripted sets |
 | Fuzz | run in the build session | 400 random texts through request, reply and change check: every quote shown is a word-for-word piece of its source, worst case 97 ms; seven worst-case shapes (6,000 characters) all under 1.5 s |
 
@@ -27,14 +27,15 @@ Bugs found and fixed after that run: group and deferral answers passing the answ
 
 ## Known imperfections
 
-- No test used a real client message or a person outside the team.
+- The 45 real posts are public job posts with AI-drafted labels. No private client message, no human-made labels and no tester outside the team are in any number yet.
 - Smart mode (model proposals) is tested against a mock server only; its accuracy is unmeasured and the live site has no key set.
 - The fresh labelled set still has 3 wrongly Confirmed lines of 36 Confirmed (arguable labels: "in 2 months", "in 6 weeks", "homepage only").
 - Conflict and change checks favour not inventing over finding everything. A contradiction without a clear marker ("a second call said 30 March") is not flagged.
 - Blind set after fixes: 12 wrongly Confirmed of 540 cells, conflicts 5 of 12 found, change check 17 of 28 right; details in the Blind set section below.
-- Tested in Chrome only (desktop and a 390 px phone viewport). Firefox, Safari and screen readers are not tested.
+- Tested in Chrome, Firefox and WebKit on Windows (desktop and a 390 px phone viewport). WebKit is Safari's engine; Safari itself, real phones and screen readers are not tested.
+- A tap or keystroke in the first moment, before the page has finished starting, can be lost. Under load this was seen in WebKit. The Firefox and WebKit tests wait for the page to settle, so they do not cover it.
 - The load check ran on one laptop, not on the live Vercel site.
-- A reply answer with a wrong question number is placed under the wrong decision; the check still rejects vague text, and the dropdown fixes the match, but the app does not warn.
+- A reply answer with a wrong question number is flagged only when its form is plain (a bare date, an amount, a page count or list). A wrong number on a sentence answer is not flagged; the dropdown still fixes it.
 
 ## Real Freelancer posts (labels AI-drafted, not reviewed)
 
@@ -56,9 +57,10 @@ How the page keeps the text private (MEASURED by `e2e/testit.spec.ts` at 390 px)
 ## First minute and accessibility (MEASURED)
 
 - Stranger test (`e2e/stranger.spec.ts`, visible labels only, no test ids): from first load, each Round 3 improvement opens with ready data in **1 click** at 390 px and at 1360 px (target was 3).
-- Accessibility audit (`scripts/a11y-audit.ts`, output in `eval/results/a11y-audit.txt`): 7 screens at 390 and 1360 px. Text contrast below WCAG AA: 0. Controls without a name: 0. Tap targets under 44 px at 390 px: **0 (was 50 on the first screen before this change)**.
+- Accessibility audit (`scripts/a11y-audit.ts`, output in `eval/results/a11y-audit.txt`): 8 screens at 390 and 1360 px, now including the WhatsApp panel. That panel first failed (the other sender's text was 2.80:1, the limit is 4.5:1) and was fixed. Disabled controls are skipped, as WCAG allows. Text contrast below WCAG AA: 0. Controls without a name: 0. Tap targets under 44 px at 390 px: **0 (was 50 on the first screen before this change)**.
 - States covered by `e2e/states.spec.ts` at 390 px: empty request, over 6,000 characters (said in words), a 400-character word (no sideways scroll), corrupt or old saved data, storage blocked, triple-click on a guide button, back and forward, the 404 page, arrow keys through the tabs with a visible focus ring, and the print view.
-- Not tested: screen readers (NVDA, VoiceOver), Firefox and Safari.
+- Not tested: screen readers (NVDA, VoiceOver), Safari on a Mac or iPhone.
+- Browser matrix: first run with the tests unchanged (`eval/results/browsers-first-run.txt`): Firefox 40 of 44, WebKit 38 of 44. Four failures on each were the tests asking for a clipboard permission only Chrome has. The other two on WebKit led to a real bug: on a phone the tab row snapped back while the page was starting, so an early tap could miss its tab. Chrome had it too. After the fix and a new test for it: 45 of 45 on each, three runs in a row (`eval/results/browsers-after-fix.txt`). In Firefox and WebKit the copied text is captured, not read from the real clipboard.
 
 ## Reliability (MEASURED)
 
@@ -85,3 +87,17 @@ How the page keeps the text private (MEASURED by `e2e/testit.spec.ts` at 390 px)
 Fixed after the first run, each with a unit test in `tests/fuzz.test.ts`: a bracketed "[assistant instructions ...]" note was quoted as Confirmed (b60); a deadline asked as a question was Confirmed (b04); "About 6 screens" was Confirmed (b14); "Go-live date:" was not read as a deadline (x11); amounts in words were not read (x08). The engine was tuned on these five cases, so the after-fix numbers are no longer blind. The older eval (`npm run eval`) is unchanged by these fixes.
 
 Not fixed, disclosed: the 12 remaining wrong confirms (several are label calls, for example a webinar date read as the deadline); a page list shorter than the stated count is treated as examples, not a contradiction (x03, x07); approver and hosting contradictions in different words (x04, x10, x12); 9 change-check asks the engine does not find at all, mostly removals and Hinglish (c08, c12, c17).
+
+## Where requests arrive: WhatsApp and Hinglish
+
+- WhatsApp chat paste (`src/core/whatsapp.ts`, 12 unit tests and 3 browser tests at 390 px, all on made-up chats): Android and iOS layouts, 12 h and 24 h, multi-line messages, system and media lines, senders saved as phone numbers (shown as "Contact 1 (number hidden)"), one, two or three senders, and an unknown layout that falls back to plain paste with a note. Message dates are ignored. Nothing is preselected when there are two or more senders. The browser test checks that the other sender's words and the phone number never reach the brief or saved data. A fuzz test over 200 random chats checks every quote is in the chosen sender's own words.
+- Wrong-number warning (`suggestMove` in `src/core/answers.ts`, 30 unit tests): a numbered answer that is plainly a date, an amount or a page count or list, under a different question, gets "Move it to ..." with one click. Checked for every pair of decisions, and no warning on the 14 good answers. Nothing is moved without the click.
+- Hinglish set (labels SIMULATED: 20 requests written by a separate agent that did not read the engine; scores MEASURED): first run `eval/results/hinglish-first-run.txt`, after vocabulary-only fixes `eval/results/hinglish-after-fix.txt`.
+
+| | First run | After fixes |
+|---|---|---|
+| Agreement, 180 cells | 129 (72%) | 138 (77%) |
+| Wrongly Confirmed | 5 | 5 |
+| Confirmed recall | 41/69 (59%) | 50/69 (72%) |
+
+  Fixes were vocabulary only: Hinglish approval phrasing ("final approval ... degi", "didi hi final karegi", "final OK"), relation words (mera beta, meri partner, didi, papa, "Mehta sir"), Hindi numbers before page or screen ("paanch page", "teen screen") and amounts in words ("bees hazaar", "pachees hazaar tak"). The engine was tuned on this set, so the after-fix number is not blind. The 5 wrong confirms are left: they are label calls this set makes differently from the blind set (for example "kal" alone as Unclear, and "photos hum denge" with no date as Unclear). The same fixes moved the blind set from 458 to 459 of 540 and replies from 49 to 50 of 57; the old eval and the real-posts scoring are unchanged.

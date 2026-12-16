@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { suggestMove } from "@/core/answers";
 import { checkChange, freezeAgreed, type ChangeKind, type Frozen } from "@/core/changes";
 import { DECISION_IDS, DECISIONS, type DecisionId } from "@/core/decisions";
 import type { Conflict } from "@/core/conflicts";
@@ -124,6 +125,17 @@ export function RepliesPane({ analysis, replies, askedNow, onAdd, onRemove, onMa
                           </Chip>
                         ))}
                       </div>
+                      {(() => {
+                        const to = suggestMove(it);
+                        return to ? (
+                          <p className="mt-1.5 flex flex-wrap items-center gap-2 rounded bg-warn-wash px-2 py-1 text-[13px]" role="status" data-testid="move-hint">
+                            This looks like an answer about {DECISIONS[to].short}, but it is numbered as question {it.n}.
+                            <Button className="min-h-7 px-2 text-xs" onClick={() => onMap(i, it.key, to)}>
+                              Move it to {DECISIONS[to].short}
+                            </Button>
+                          </p>
+                        ) : null;
+                      })()}
                     </li>
                   );
                 })}

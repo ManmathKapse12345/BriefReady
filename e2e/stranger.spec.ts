@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./helpers";
 
 // A stranger on first load, using only what is visible (roles and text, no test ids). Clicks are counted and printed.
 for (const viewport of [{ width: 390, height: 844 }, { width: 1360, height: 800 }]) {
