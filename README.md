@@ -36,6 +36,8 @@ Everything is saved in your browser only (**Clear saved data** removes it). Refr
 
 ## How it works
 
+![The model proposes, code decides: inputs, proposer, four checks, and the refusal path back to the client](docs/screens/architecture.png)
+
 ```
 request -> mask emails/phones -> PROPOSE -> VERIFY (four checks, in code) -> brief
 reply   -> parse answers ------> PROPOSE -> VERIFY (same four checks)   -> brief (merged)

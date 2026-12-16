@@ -1,5 +1,5 @@
 /**
- * Emails and phone numbers are replaced by tokens before any text leaves the browser.
+ * Emails and phone numbers are replaced by tokens on our server, before the text goes to a model.
  * Quotes that come back are un-masked before they are checked against the original.
  */
 export type Masked = { masked: string; table: Record<string, string>; count: number };
