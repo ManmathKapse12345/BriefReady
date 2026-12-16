@@ -19,7 +19,7 @@ Pitch line: paste a vague project request, get a draft brief where every line is
   - G4 the quote is about the decision it is claimed for (applies to model output), else DROPPED.
 - A brief line shows the quote, never the model's paraphrase. Missing = a decision with no kept line.
 - Fail-closed: LLM down, slow, or malformed output means rules-only, said on screen. Nothing is invented.
-- Emails and phones are masked before any text leaves the browser. No database. No request bodies in logs. The browser keeps your work in localStorage only.
+- Emails and phones are masked on our server before any text goes to a model. Rules-only mode sends nothing. No database. No request bodies in logs. The browser keeps your work in localStorage only.
 
 ## Round 3 (built)
 1. Answer-back loop: paste the client's reply; each answer is matched to its question (number, label, or typed), checked by the same four gates, and either confirms the line with the reply quote or keeps it Unclear and sharpens the question. A Confirmed line is never silently replaced.

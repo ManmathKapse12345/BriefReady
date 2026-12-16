@@ -385,7 +385,7 @@ export function Workbench() {
 
       <ol className="no-print mt-4 hidden gap-px overflow-hidden rounded-lg border border-line bg-line text-[13px] sm:grid sm:grid-cols-4" aria-label="How a line gets into the brief">
         {[
-          ["Paste", "Emails and phone numbers are hidden before anything leaves your browser."],
+          ["Paste", "Emails and phone numbers are hidden before any AI model sees them."],
           ["Propose", "Rules find lines. In Smart mode an AI model proposes more."],
           ["Check", "Four checks in code decide what stays. The model never decides."],
           ["Brief", "Confirmed, Unclear, Missing, a checklist and questions. Edit it, copy it."],

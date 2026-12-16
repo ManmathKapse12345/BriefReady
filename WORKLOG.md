@@ -15,11 +15,12 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 6 | Docs, PDF, freeze | done; Tejas tags `r3-final` on main |
 
 ## LOG (newest first)
-### Wed 16 Dec 2026 19:17 IST, PDF redrawn (documents only, no app code)
+### Wed 16 Dec 2026 19:17 IST, PDF redrawn, one privacy line corrected
 - 10 slides, a drawing or a real screenshot on each: 46 to 100 words, type 16 px or larger. scripts/build-pdf.mjs now fails if a slide breaks those limits or something leaves the page.
 - New numbers on slide 7 are sums of the saved rows in eval/results/latest-all.txt (DEV + HELD-OUT + FRESH): 245 made-up lines, Confirmed 245 / 172 / 39 / 23 / 0 / 0.
 - Slide 3 is real engine output, checked line by line. Close-ups taken from the live site by scripts/deck-shots.mjs.
-- Found: the Paste card says emails and phones are hidden "before anything leaves your browser". In Smart mode the masking runs on our server, before the model. Not reachable on the live site (Smart is off). Not changed: code is frozen.
+- Found: the Paste card says emails and phones are hidden "before anything leaves your browser". In Smart mode the masking runs on our server, before the model. Not reachable on the live site (Smart is off).
+- Fixed at 19:24 IST, the one code change after the freeze, approved by the builder: the card now says "hidden before any AI model sees them". SPEC.md and the note in mask.ts corrected, laptop screenshot retaken. Gates after it: typecheck clean, 163 unit, build, 45 e2e, eval identical.
 
 ### Wed 16 Dec 2026 16:50 IST, freeze
 - Tejas merged PR #3 at 16:45 IST (aa5c403), after the planned 14:00 freeze; all code in it was finished before the freeze.
