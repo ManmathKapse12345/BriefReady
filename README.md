@@ -57,7 +57,7 @@ More: `ARCHITECTURE.md`, `TESTING.md`, `ROADMAP.md`, `DISCLOSURE.md`.
 
 ## Run it from a clone
 
-Checked by doing it (MEASURED, 15 Dec 2026, Windows 11, Node 24): a fresh `git clone` of `r3-final`, `npm install` (21 s), then 119 unit tests passed, typecheck clean, build passed, 41 browser tests passed, eval matched, and `npm run dev` served the app.
+Checked by doing it (MEASURED, 16 Dec 2026, Windows 11, Node 24): a fresh `git clone` at commit `c7a7450`, `npm install` (21 s), then 173 unit tests passed, typecheck clean, build passed, 46 browser tests passed, eval matched, and `npm run dev` served the app.
 
 ```bash
 git clone https://github.com/Tejas-Acharya-16/BriefReady.git
