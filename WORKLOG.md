@@ -9,12 +9,19 @@ Rules: `CLAUDE.md` ("Round 3 final-build rules"). Branch `r3-final` in the fork 
 | 0 | Master setup: upstream, baseline gates, CLAUDE.md, WORKLOG, branch | done (Tue 15 Dec 01:50 IST) |
 | 1 | First minute | done, pushed to r3-final (in PR #2) |
 | 2 | Real-people test (needs PR by Tue 15 Dec 08:00 IST) | live since PR #2; waiting for tester results |
-| 3 | WhatsApp paste and wrong-number warning | done, in PR #3 (open) |
+| 3 | WhatsApp paste and wrong-number warning | done, live since PR #3 |
 | 4 | Reliability (blind set) | done, pushed to r3-final (in PR #2) |
-| 5 | Prior art, WHY_DIFFERENT.md | done, in PR #3 (open) |
-| 6 | Docs, PDF, freeze | items 1-5 done, pushed; freeze waits for Wed 16 Dec 14:00 IST |
+| 5 | Prior art, WHY_DIFFERENT.md | done, live since PR #3 |
+| 6 | Docs, PDF, freeze | done; Tejas tags `r3-final` on main |
 
 ## LOG (newest first)
+### Wed 16 Dec 2026 16:50 IST, freeze
+- Tejas merged PR #3 at 16:45 IST (aa5c403), after the planned 14:00 freeze; all code in it was finished before the freeze.
+- Live site (MEASURED): 45 of 45 browser tests passed against it at 16:46 IST. Repo opens without signing in.
+- Gates on aa5c403: typecheck clean; 163 unit tests; build; 45 e2e; eval and real-posts scoring identical to the saved files.
+- Documentation only after that: the builder's name in DISCLOSURE.md, as Tejas gave it, and this file.
+- Not done: no outside tester results; the 45 real posts are not labelled by a person.
+
 ### Wed 16 Dec 2026 00:05 IST, hand-label form for the 45 real posts
 - eval/real/label.html: shows each post, nine choices, saves in the browser, exports labels_manmath.csv. Tried at 390 and 1280 px: export matches the template, reload keeps answers, no request leaves the page.
 - Corrected README, TESTING, DISCLOSURE and eval/real/README: they said no real text was used, or that a person had labelled it. 45 real public posts are used; their labels are AI-drafted.
